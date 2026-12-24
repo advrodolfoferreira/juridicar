@@ -110,12 +110,12 @@ footer{border-top:1px solid var(--lin);padding-block:18px 34px;font-size:14px;co
 </style>
 <form id="busca" hidden><div><label for="bn">Número do processo</label><input id="bn" class="mono" inputmode="numeric" autocomplete="off" placeholder="0000000-00.0000.8.26.0000"></div><button class="bt">Consultar</button></form>
 <div id="recusa" class="adm" aria-live="assertive"></div>
-<nav id="abas" aria-label="Telas"><button id="abL" class="adm">Clientes</button><button id="abP">Processos</button><button id="abC">Calendário</button><button id="abT" class="adm">Contatos</button><button id="abF" class="adm">Finanças</button></nav>
+<nav id="abas" aria-label="Telas"><button id="abL" class="adm">Clientes</button><button id="abP">Processos</button><button id="abC" class="adm">Calendário</button><button id="abT" class="adm">Contatos</button><button id="abF" class="adm">Finanças</button></nav>
 <form id="filtros" aria-label="Filtros" onsubmit="return false">
 <div><label for="fb">Buscar</label><input id="fb" type="search" placeholder="Número, nome, vara ou assunto" autocomplete="off"></div>
 <div><label for="fs">Situação</label><select id="fs"></select></div>
 <div><label for="fm">Última modificação</label><select id="fm"><option value="">Qualquer data</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option><option value="-90">Parado há mais de 90 dias</option><option value="-180">Parado há mais de 180 dias</option></select></div>
-<div><label for="fp">Data para resposta</label><select id="fp"><option value="">Todas</option><option value="7">Vence em até 7 dias</option><option value="30">Vence em até 30 dias</option><option value="v">Vencida nos últimos 30 dias</option><option value="n">Sem data identificada</option></select></div>
+<div class="adm"><label for="fp">Data para resposta</label><select id="fp"><option value="">Todas</option><option value="7">Vence em até 7 dias</option><option value="30">Vence em até 30 dias</option><option value="v">Vencida nos últimos 30 dias</option><option value="n">Sem data identificada</option></select></div>
 <div><label for="fo">Mostrar</label><select id="fo"><option value="">Todos</option><option value="nov">Só com novidades</option><option value="con">Só com o juiz para decidir</option></select></div>
 <div><label for="fz">Ordenar por</label><select id="fz"><option value="mod">Modificação mais recente</option><option value="pz">Data para resposta mais próxima</option><option value="ant">Modificação mais antiga</option><option value="ap">Nome</option></select></div>
 <button class="bt g" type="button" id="fl">Limpar filtros</button></form>
@@ -339,9 +339,16 @@ function limpaFicha(f){f=f&&typeof f==='object'?f:{};const so=(l,L)=>(Array.isAr
 const DIAS_INV=60,INV_OQUE='Apresentar os cálculos (execução invertida, a cargo do devedor)';
 function prazosDe(x){const l=x.ficha.prazos,inv=!!x.ficha.inv;return{inv,l:inv&&!l.length?[{n:DIAS_INV,corridos:false,atos:[]}]:l}}
 const maiu=t=>t?t[0].toUpperCase()+t.slice(1):'';
+/* Datas citadas em uma publicação. Em "Próximos Julgados", são da sessão de julgamento; o par 00:01 e 23:59 é o começo e o fim dela. */
+const SESSAO='sessão de julgamento';
+function eventosPub(x){const pauta=/julgados|\bpauta\b/.test(sem(x.documento||'')),l=x.ficha.datas.map((v,i)=>({i,d:v.d,h:v.h,t:pauta&&v.t==='data citada na publicação'?SESSAO:v.t,ate:''})),o=[];
+ for(const v of l){if(v.t!==SESSAO||!/^00:0[01]$|^23:59$/.test(v.h)){o.push(v);continue}
+  const a=o[o.length-1];if(v.h==='23:59'&&a&&a.ini&&!a.ate&&v.d>=a.d){a.ate=v.d;continue}o.push({...v,ini:v.h!=='23:59',h:''})}
+ return o}
+const evtTxt=v=>maiu(v.t)+(v.ate?`, de ${br(v.d)} a ${br(v.ate)}`:v.h?', às '+v.h:'');
 function fichaTxt(x){const f=x.ficha,o=[];if(f.res.length)o.push(maiu(listaE(f.res))+'.');if(f.inv)o.push('Execução invertida: cálculos a cargo do devedor.');
  for(const z of f.prazos.slice(0,3))o.push(`Prazo de ${z.n} dia${z.n>1?'s':''}${z.corridos?' corridos':''}${z.atos.length?' para '+listaE(z.atos):''}.`);
- for(const d of f.datas)o.push(`${maiu(d.t)}: ${br(d.d)}${d.h?', às '+d.h:''}.`);
+ for(const d of eventosPub(x))o.push(d.ate?evtTxt(d)+'.':`${maiu(d.t)}: ${br(d.d)}${d.h?', às '+d.h:''}.`);
  if(f.semData.length)o.push(`Cita ${listaE(f.semData)}, mas a data não foi reconhecida: confira no documento oficial.`);
  if(!f.prazos.length&&f.pede)o.push(`Pede providência${f.atos.length?': '+listaE(f.atos):''}, sem prazo em dias no texto.`);if(f.horas)o.push('Traz prazo em horas.');
  return o.join(' ')||'Sem decisão ou prazo reconhecido automaticamente.'}
@@ -362,13 +369,19 @@ function datas(p){ // {id,data,desc,estimado,feito,manual}
  for(const x of p.pubs){const{l,inv}=prazosDe(x),d=iso(x.data);if(!l.length||!d)continue;
   const id='e'+x.id,c=detalhaPrazo(d,l[0].n,l[0].corridos,cal);o.push({id,data:aj[id]||c.fim,calc:c,disp:d,inv,oque:inv?INV_OQUE:l[0].atos.length?maiu(listaE(l[0].atos)):'Ato não reconhecido: veja no documento oficial',link:x.link,nota:nt[id]||'',estimado:!aj[id],feito:ft.includes(id),
    desc:`${inv?'Execução invertida: prazo':'Prazo'} de ${l[0].n} dia${l[0].n>1?'s':''}${l[0].corridos?' corridos':''} (${x.documento||x.tipo||'publicação'} de ${br(d)})`,varios:l.length>1})}
- for(const x of p.pubs)x.ficha.datas.forEach((v,i)=>{const id='v'+x.id+'_'+i,lim=v.t.startsWith('data-limite');o.push({id,data:aj[id]||v.d,evento:true,tipo:lim?'prazo':'outra',desc:maiu(v.t)+(v.h?', às '+v.h:'')+` (${x.documento||x.tipo||'publicação'} de ${br(x.data)})`,link:x.link,nota:nt[id]||'',estimado:!aj[id],feito:ft.includes(id)})});
+ // a mesma data sai em várias publicações (uma por destinatário): mostra uma vez, na que a equipe já tratou ou na mais recente
+ const ev=[];for(const x of [...p.pubs].sort((a,b)=>String(b.data).localeCompare(String(a.data))))for(const v of eventosPub(x)){const id='v'+x.id+'_'+v.i,tocado=!!(aj[id]||nt[id]||ft.includes(id)),
+   k=ev.find(e=>e.v.t===v.t&&e.v.d===v.d&&(e.v.h===v.h&&e.v.ate===v.ate||v.t===SESSAO&&!e.v.h&&!v.h&&(!e.v.ate||!v.ate)));
+  if(!k)ev.push({id,x,v,tocado});else{const ate=k.v.ate||v.ate;if(tocado&&!k.tocado)Object.assign(k,{id,x,v,tocado});k.v={...k.v,ate}}}
+ for(const{id,x,v}of ev){const d=aj[id]||v.d,w=d===v.d?v:{...v,ate:''};o.push({id,data:d,ate:w.ate,evento:true,tipo:v.t.startsWith('data-limite')?'prazo':'outra',desc:evtTxt(w)+` (${x.documento||x.tipo||'publicação'} de ${br(x.data)})`,link:x.link,nota:nt[id]||'',estimado:!aj[id],feito:ft.includes(id)})}
  for(const x of z.manual||[])o.push({...x,estimado:false,manual:true,nota:nt[x.id]||'',feito:ft.includes(x.id)});
  return o.sort((a,b)=>a.data.localeCompare(b.data))}
 // publicação recente que pede ato ou decide, sem prazo escrito: a lei pode fixar o prazo (recurso, embargos), e a página não o presume
 const semPrazo=(p,h=hojeIso())=>{const v=new Set((p.prazos||{}).vistos||[]);return p.pubs.filter(x=>iso(x.data)>=soma(h,-45)&&(/senten|decis|ac[oó]rd/i.test(x.documento||x.tipo||'')||x.ficha.pede)&&!prazosDe(x).l.length&&!v.has(String(x.id)))};
 function proxima(p,h=hojeIso()){const l=datas(p).filter(x=>!x.feito&&x.tipo!=='outra');return l.find(x=>x.data>=h)||l.filter(x=>x.data>=soma(h,-30)).pop()||null}
 const quando=(d,h=hojeIso())=>{const n=Math.round((Date.parse(d)-Date.parse(h))/864e5);return n===0?'hoje':n===1?'amanhã':n>1?`em ${n} dias`:n===-1?'venceu ontem':`venceu há ${-n} dias`};
+// audiência, sessão ou reunião não vence: acontece
+const quandoEv=(x,h=hojeIso())=>x.ate&&x.data<=h&&h<=x.ate?'em andamento':x.ate&&h>x.ate?quando(x.ate,h).replace('venceu','terminou'):x.tipo==='outra'?quando(x.data,h).replace('venceu','foi'):quando(x.data,h);
 const modificado=p=>[...p.movs,...p.pubs].map(x=>iso(x.data)).sort().pop()||'';
 /* ---------- sigilo ----------
  * segredoCerto(): a plataforma não trabalha com estes: o cadastro é recusado e, se o sinal surgir depois, tudo para
@@ -432,7 +445,7 @@ function resumo(p){
  if(m[0])o.push(`Último andamento: ${nomeC(m[0])}, em ${br(m[0].data)} (${ha(dias(m[0].data))}).`);
  if(d)o.push(`Última decisão publicada (${br(d.data)}): ${fichaTxt(d)}`);
  else if(b[0])o.push(`Última publicação: ${b[0].tipo||'comunicação'}, em ${br(b[0].data)}. Nenhuma decisão identificada entre as publicações.`);
- const ev=datas(p).find(x=>!x.feito&&x.tipo==='outra'&&x.data>=hojeIso());if(ev)o.push(`Próxima data: ${br(ev.data)} (${quando(ev.data)}). ${ev.desc}${ev.estimado?', a confirmar':''}.`);
+ const ev=datas(p).find(x=>!x.feito&&x.tipo==='outra'&&(x.ate||x.data)>=hojeIso());if(ev)o.push(`Próxima data: ${br(ev.data)} (${quandoEv(ev)}). ${ev.desc}${ev.estimado?', a confirmar':''}.`);
  const z=proxima(p);if(z)o.push(`Data para resposta: ${br(z.data)} (${quando(z.data)}). ${z.desc||'Data incluída '+quem}${z.estimado?'. Data calculada, ainda não confirmada '+quem+'.':'.'}${z.oque?` O que responder: ${z.oque[0].toLowerCase()+z.oque.slice(1)}.`:''}${z.nota?` Providência: ${z.nota}.`:''}`);
  const n=novos(p);if(n)o.push(`Novidades: ${n} desde a última leitura.`);
  return o}
@@ -579,7 +592,7 @@ function filtrados(){
 const donos=n=>CL.filter(x=>x.numero===n),cliP=p=>{const l=donos(p.numero);return l.length?l[0].cliente+(l.length>1?` e mais ${l.length-1}`:''):''};
 const nomeP=p=>cliP(p)||p.apelido||masc(p.numero),titP=p=>cliP(p)||p.apelido||p.capas[0]?.classe||'Processo';
 function eventos(){const o=[];for(const p of P){if(segredoCerto(p))continue;
- if(ver.prazo)for(const x of datas(p))o.push({p,data:x.data,t:x.manual?'data':x.estimado&&!x.feito?'calc':'prazo',txt:x.desc+(x.estimado?' – a confirmar':''),feito:x.feito,nota:x.nota});
+ if(ver.prazo)for(const x of datas(p))o.push({p,data:x.data,t:x.manual?'data':x.estimado&&!x.feito?'calc':'prazo',txt:x.desc+(x.estimado?' – a confirmar':''),feito:x.feito,nota:x.nota},...(x.ate>x.data?[{p,data:x.ate,t:x.estimado&&!x.feito?'calc':'prazo',txt:'Fim: '+x.desc+(x.estimado?' – a confirmar':''),feito:x.feito,nota:x.nota}]:[]));
  if(ver.pub)for(const x of p.pubs)o.push({p,data:iso(x.data),t:'pub',txt:'Publicação: '+(x.documento||x.tipo||'comunicação')});
  if(ver.mov)for(const x of p.movs)if(relevante(x))o.push({p,data:iso(x.data),t:'mov',txt:'Andamento: '+nomeC(x)})}
  const k={prazo:0,calc:0,data:1,pub:2,mov:3};return o.filter(e=>e.data).sort((a,b)=>a.data.localeCompare(b.data)||k[a.t]-k[b.t])}
@@ -592,7 +605,7 @@ function pintaCal(){
  let g='';for(let i=0;i<42;i++){const d=soma(a,i);if(i>=35&&i%7===0&&d.slice(0,7)!==mes)break;const l=dd[d]||[];
   g+=`<div class="d${d.slice(0,7)!==mes?' o':''}${d===h?' h':''}${d===diaSel?' s':''}" onclick="verDia('${d}')"><button class="nd" aria-label="${br(d)}, ${l.length} registro(s)" aria-pressed="${d===diaSel}">${+d.slice(8)}</button>${l.slice(0,3).map(e=>elo(e,`ev ${e.t}${e.feito?' ft':''}`)).join('')}${l.length>3?`<span class="mais">+${l.length-3}</span>`:''}</div>`}
  const it=(e,c)=>`<div class="it">${elo(e)}<small>${c?`<b class="pz">${br(e.data)}, ${quando(e.data)}</b> · `:''}${esc(e.txt)}${e.feito?' (cumprido)':''}${e.nota?`<br>Providência: ${esc(e.nota)}`:''}</small></div>`;
- const px=P.flatMap(p=>datas(p).filter(x=>!x.feito&&x.data>=h).map(x=>({p,data:x.data,txt:x.desc+(x.estimado?' – a confirmar':''),nota:x.nota}))).sort((a,b)=>a.data.localeCompare(b.data)).slice(0,10),L=dd[diaSel]||[];
+ const px=P.flatMap(p=>datas(p).filter(x=>!x.feito&&(x.ate||x.data)>=h).map(x=>({p,data:x.data,txt:x.desc+(x.estimado?' – a confirmar':''),nota:x.nota}))).sort((a,b)=>a.data.localeCompare(b.data)).slice(0,10),L=dd[diaSel]||[];
  $('cal').innerHTML=`<div><div class="cb"><h2>${new Date(ini+'T12:00:00Z').toLocaleDateString('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'})}</h2><button class="bt g" onclick="mudaMes(-1)">Anterior</button><button class="bt g" onclick="verDia(hojeIso())">Hoje</button><button class="bt g" onclick="mudaMes(1)">Próximo</button></div>
  <div class="lg">${[['prazo','Prazos e datas'],['pub','Publicações'],['mov','Andamentos']].map(([k,t])=>`<label class="ck"><input type="checkbox" ${ver[k]?'checked':''} onchange="ver.${k}=this.checked;pinta()"> ${t}</label>`).join('')}</div>
  <p class="mut" style="font-size:14px;margin:0 0 8px">Borda tracejada: data calculada, a confirmar. Fundo cheio: data confirmada ou incluída ${quem}.</p><div class="gd">${['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(x=>`<span>${x}</span>`).join('')}${g}</div></div>
@@ -645,10 +658,10 @@ function dadosMsg(p){const u=ultimaPub(p),c=opcoes.andamentos&&p.capas.find(x=>x
 function sugere(c,p){const u=ultimaPub(p),o=[];if(opcoes.andamentos&&p.movs.length)o.push(maiu(situTxt(p).toLowerCase())+'.');
  if(u){o.push(`Em ${br(u.data)}, foi disponibilizada uma publicação no Diário de Justiça (${(u.documento||u.tipo||'comunicação').toLowerCase()}).`);if(u.ficha.res.length)o.push(maiu(listaE(u.ficha.res))+'.')}
  return o.join(' ')}
-function datasMsg(c,p){const cli=c.tipo==='cliente',h=hojeIso(),o=[],D=datas(p).filter(x=>!x.feito&&x.data>=h);
+function datasMsg(c,p){const cli=c.tipo==='cliente',h=hojeIso(),o=[],D=datas(p).filter(x=>!x.feito&&(x.ate||x.data)>=h);
  for(const x of D){if(cli&&(x.estimado||x.manual&&x.tipo==='outra')||c.tipo==='advogado'&&x.manual&&x.tipo==='outra')continue;
-  const nome=x.inv?'Prazo do devedor para apresentar os cálculos':x.manual?(x.tipo==='outra'?x.desc:'Prazo para resposta'):x.evento?x.desc.replace(/ \([^()]*\)$/,''):'Prazo para resposta'+(!cli&&!/^Ato não/.test(x.oque)?' ('+x.oque[0].toLowerCase()+x.oque.slice(1)+')':''),hr=(nome.match(/, às (\d\d:\d\d)$/)||[])[1];
-  o.push(`- ${hr?nome.replace(/, às .*$/,''):nome}: ${br(x.data)}${hr?', às '+hr:''}${x.estimado?' (estimativa, ainda não confirmada)':''}`)}
+  const nome=x.inv?'Prazo do devedor para apresentar os cálculos':x.manual?(x.tipo==='outra'?x.desc:'Prazo para resposta'):x.evento?x.desc.replace(/ \([^()]*\)$/,'').replace(/, de \d\d\/.*$/,''):'Prazo para resposta'+(!cli&&!/^Ato não/.test(x.oque)?' ('+x.oque[0].toLowerCase()+x.oque.slice(1)+')':''),hr=(nome.match(/, às (\d\d:\d\d)$/)||[])[1];
+  o.push(`- ${hr?nome.replace(/, às .*$/,''):nome}: ${x.ate?`de ${br(x.data)} a ${br(x.ate)}`:br(x.data)}${hr?', às '+hr:''}${x.estimado?' (estimativa, ainda não confirmada)':''}`)}
  return{t:o.length?'*Datas:*\n'+o.join('\n'):'',fora:D.filter(x=>cli&&x.estimado).length}}
 const monta=(p,sit,dt,q,top)=>{const v={duracao:duracao(p,opcoes.andamentos)+'.',dados:dadosMsg(p),processo:masc(p.numero),situacao:sit.trim(),datas:dt,link:esaj(p.numero),remetente:q.nome,funcao:q.funcao,oab:q.oab||''};return (top?TOPICOS:modelo||MODELO).trim().replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m).replace(/\n{3,}/g,'\n\n')};
 const guardaEnvio=(rem,mod,t,w=whats)=>faz(async()=>{const x=await api('envio',{remetentes:rem,modelo:mod,whats:w});R=x.remetentes;modelo=x.modelo;whats=x.whats||'';aviso(t)});
@@ -769,9 +782,9 @@ $('fX').onclick=()=>$('df').close();$('abF').onclick=()=>{vista='fin';pinta()};
 
 /* ================= telas ================= */
 function pinta(){
- if(['ctt','fin','cli'].includes(vista)&&cfg.modo==='visita')vista='proc';if(vista!=='cli')$('cli').innerHTML='';$('cli').hidden=vista!=='cli';$('abL').setAttribute('aria-current',vista==='cli');$('form').hidden=vista!=='proc';if(vista!=='fin')$('fin').innerHTML='';$('fin').hidden=vista!=='fin';$('abF').setAttribute('aria-current',vista==='fin');$('ctt').hidden=vista!=='ctt';$('abT').setAttribute('aria-current',vista==='ctt');
+ if(['ctt','fin','cli','cal'].includes(vista)&&cfg.modo==='visita')vista='proc';if(vista!=='cli')$('cli').innerHTML='';$('cli').hidden=vista!=='cli';$('abL').setAttribute('aria-current',vista==='cli');$('form').hidden=vista!=='proc';if(vista!=='fin')$('fin').innerHTML='';$('fin').hidden=vista!=='fin';$('abF').setAttribute('aria-current',vista==='fin');$('ctt').hidden=vista!=='ctt';$('abT').setAttribute('aria-current',vista==='ctt');
  $('abP').setAttribute('aria-current',vista==='proc');$('abC').setAttribute('aria-current',vista==='cal');
- $('area').hidden=vista!=='proc';$('filtros').hidden=vista!=='proc'||!P.length;$('cal').hidden=vista!=='cal';
+ $('area').hidden=vista!=='proc';$('filtros').hidden=vista!=='proc'||!P.length||cfg.modo==='visita'&&porNumero;$('cal').hidden=vista!=='cal';
  const so=$('fs').value,ss=[...new Set(P.map(p=>situacao(p).s))].sort();$('fs').innerHTML='<option value="">Todas</option>'+ss.map(x=>`<option>${esc(x)}</option>`).join('');$('fs').value=ss.includes(so)?so:'';
  if(vista==='cal')pintaCal();if(vista==='ctt')pintaContatos();if(vista==='fin')pintaFin();if(vista==='cli')pintaCli();const V=filtrados();
  document.body.classList.toggle('visita',cfg.modo==='visita');quem=cfg.modo==='visita'?'pelo responsável':'por você';$('cfgB').textContent=cfg.modo==='visita'?'Entrar com código':'Conexão';
@@ -779,13 +792,14 @@ function pinta(){
  if(cfg.modo==='visita'&&porNumero)M[0]='<b>Consulta aberta.</b> Digite o número do processo para consultar.';$('modoT').innerHTML=M[0];$('busca').hidden=!(cfg.modo==='visita'&&porNumero);$('modoB').textContent=M[1];
  if(!V.some(p=>p.numero===sel))sel=V[0]?.numero||null;
  $('lista').innerHTML=`<div class="topo"><h2>Processos (${V.length<P.length?V.length+' de ':''}${P.length})</h2>${P.length?'<button class="bt g adm" onclick="todos()">Atualizar todos</button>':''}</div>`+V.map(p=>{if(segredoCerto(p))return`<button class="pst" aria-current="${p.numero===sel}" onclick="abrir('${p.numero}')"><b>${esc(titP(p))}</b><span class="mono">${masc(p.numero)}</span><span class="fl">! Segredo de justiça: não atendido</span></button>`;const s=situacao(p),u=modificado(p),n=novos(p),z=proxima(p);
-  return`<button class="pst" aria-current="${p.numero===sel}" onclick="abrir('${p.numero}')"><b>${esc(titP(p))}</b><span class="mono">${masc(p.numero)}</span><span class="st">${esc(s.s)}${s.concluso?' (concluso)':''}</span><span>${u?`Modificado em ${br(u)}`:'Ainda sem registros'}</span>${z?`<span class="pz">Resposta: ${br(z.data)} (${quando(z.data)})${z.estimado?', a confirmar':''}</span>`:''}${!u?'<span class="fl">! Sem informações disponíveis</span>':p.movs.length?'':'<span class="fl">! Andamentos indisponíveis</span>'}${cfg.modo!=='visita'&&!visivel(p)?'<span class="fl">! Oculto na consulta pública</span>':''}${n?`<span class="nv">${n} ${n>1?'novidades':'novidade'}</span>`:''}</button>`}).join('');
+  return`<button class="pst" aria-current="${p.numero===sel}" onclick="abrir('${p.numero}')"><b>${esc(titP(p))}</b><span class="mono">${masc(p.numero)}</span><span class="st">${esc(s.s)}${s.concluso?' (concluso)':''}</span><span>${u?`Modificado em ${br(u)}`:'Ainda sem registros'}</span>${z&&cfg.modo!=='visita'?`<span class="pz">Resposta: ${br(z.data)} (${quando(z.data)})${z.estimado?', a confirmar':''}</span>`:''}${!u?'<span class="fl">! Sem informações disponíveis</span>':p.movs.length||cfg.modo==='visita'?'':'<span class="fl">! Andamentos indisponíveis</span>'}${cfg.modo!=='visita'&&!visivel(p)?'<span class="fl">! Oculto na consulta pública</span>':''}${n?`<span class="nv">${n} ${n>1?'novidades':'novidade'}</span>`:''}</button>`}).join('');
  const p=P.find(x=>x.numero===sel);
  if(!p&&P.length){$('det').innerHTML='<h2>Nenhum processo com esses filtros</h2>'+falta('Nada a mostrar aqui','Mude ou limpe os filtros acima.');return}
  if(!p){$('det').innerHTML=`<h2>Nenhum processo ${cfg.modo==='visita'?'disponível para consulta':'cadastrado'}</h2>${cfg.modo==='visita'?(semP?falta('Informação não disponível nesta consulta','Esta página não pesquisa todo o TJSP: mostra só parte dos processos acompanhados pela equipe. Confira o número ou consulte a fonte oficial.',LK(semP).tj+LK(semP).dj):porNumero?'<p>Digite o número do processo acima. A consulta mostra só parte dos processos acompanhados pela equipe, e não todos os do TJSP.</p>':''):'<p>Clique em Novo cliente e processo para começar.</p>'}`;return}
  if(segredoCerto(p)){ // só chega aqui quem tem o código: visitante nunca recebe este processo
   $('det').innerHTML=`<h2>${esc(titP(p))}</h2><p class="mono" style="margin:6px 0 14px">${masc(p.numero)}</p>${falta('Processo em segredo de justiça',`${MSG_SEGREDO} Sinal encontrado: ${esc(segredoCerto(p))}. As consultas, as datas e os avisos deste processo foram interrompidos. Recomendo excluir o registro.`,`<a href="https://esaj.tjsp.jus.br/cpopg/open.do" target="_blank" rel="noopener">Site do TJSP</a>`)}<div class="ac"><button class="bt" id="aEx">Excluir registro</button></div>`;
   $('aEx').onclick=e=>excluir(p.numero,e.target);return}
+ if(cfg.modo==='visita'){telaVisita(p);return}
  const s=situacao(p),m=[...p.movs].sort(ordem),b=[...p.pubs].sort(ordem),lm=soRel?m.filter((x,i)=>!i||relevante(x)):m,z=proxima(p),D=datas(p),hj=hojeIso(),at=p.capas.map(c=>c.atualizado).filter(dia).sort().pop();
  const N='<span class="nv">novo</span>';
  $('det').innerHTML=`<h2>${esc(titP(p))}</h2><p style="margin:6px 0 0"><span class="mono">${masc(p.numero)}</span> · <a href="${esaj(p.numero)}" target="_blank" rel="noopener">Abrir no site do TJSP</a> · <a href="${djenUrl(p.numero)}" target="_blank" rel="noopener">Publicações no DJEN (CNJ)</a></p>
@@ -794,7 +808,7 @@ function pinta(){
  ${consultaAberta(p)}
  <div class="ac"><button class="bt adm" id="aAt">Atualizar agora</button>${novos(p)?'<button class="bt g adm" id="aLi">Marcar como lido</button>':''}<button class="bt g" id="aCo">Copiar resumo para o Claude</button><button class="bt g adm" id="aRs">Enviar resumo</button><button class="bt g adm" id="aPa">Resumir decisão</button>${self===top?'<button class="bt g" onclick="print()">Imprimir</button>':''}<button class="bt g adm" id="aEx">Excluir</button></div>
  ${Object.keys(s.graus).length>1?`<h3>Por instância</h3>${Object.entries(s.graus).map(([g,x])=>`<p style="margin:0 0 4px"><b>${esc(GR[g]||g)}:</b> ${g!=='G1'&&g!=='JE'&&x.s==='Arquivado'?'baixado, com devolução à origem':esc(x.s.toLowerCase())}${x.concluso?', concluso':''}</p>`).join('')}`:''}
- <h3>Prazos e datas</h3>${blocoCal(p)}${D.filter(x=>x.manual||x.data>=soma(hj,-30)).map(linhaData).join('')||falta('Nenhum prazo recente identificado','Isso não quer dizer que não haja prazo correndo. '+(b.length?'As publicações guardadas não trazem prazo recente em dias.':porque.pub(p)),LK(p.numero).dj+LK(p.numero).tj)}${(v=>v.length?`<details><summary>Prazos mais antigos (${v.length})</summary>${v.map(linhaData).join('')}</details>`:'')(D.filter(x=>!x.manual&&x.data<soma(hj,-30)))}
+ <h3>Prazos e datas</h3>${blocoCal(p)}${D.filter(x=>x.manual||(x.ate||x.data)>=soma(hj,-30)).map(linhaData).join('')||falta('Nenhum prazo recente identificado','Isso não quer dizer que não haja prazo correndo. '+(b.length?'As publicações guardadas não trazem prazo recente em dias.':porque.pub(p)),LK(p.numero).dj+LK(p.numero).tj)}${(v=>v.length?`<details><summary>Prazos mais antigos (${v.length})</summary>${v.map(linhaData).join('')}</details>`:'')(D.filter(x=>!x.manual&&(x.ate||x.data)<soma(hj,-30)))}
  ${b.filter(x=>!iso(x.data)||x.ficha.semData.length&&iso(x.data)>=soma(hj,-120)).map(x=>`${falta(!iso(x.data)?'Data de disponibilização indisponível':'Data não reconhecida: '+esc(listaE(x.ficha.semData)),`${esc(x.documento||x.tipo||'Publicação')} de ${br(x.data)}. ${!iso(x.data)?'Sem ela, o prazo não pôde ser calculado.':'A publicação cita este ato, mas a data não pôde ser lida com segurança.'}`,x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener">Ler o documento oficial</a>`:LK(p.numero).dj)}`).join('')}
  ${b.some(x=>iso(x.data)>=soma(hj,-15)&&x.ficha.horas)?falta('Prazo em horas não calculado','Uma publicação recente fala em prazo contado em horas. Leia o documento oficial.',LK(p.numero).dj):''}
  ${semPrazo(p).map(x=>`<div class="falta"><b>Prazo não calculado: ${esc(x.documento||x.tipo)} de ${br(x.data)}</b><p style="margin:0">A publicação não traz o prazo em dias, mas a lei pode fixá-lo, como em recurso, embargos ou manifestação. Confira no documento oficial.</p>${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener">Ler o documento oficial</a>`:LK(p.numero).dj}<button class="lk adm" data-z="" data-a="ed">Incluir data</button><button class="lk adm" data-z="${esc(x.id)}" data-a="vi">Já verifiquei</button></div>`).join('')}
@@ -808,6 +822,16 @@ function pinta(){
 const lista=l=>(l||[]).map(d=>d.length>5?br(d):d.slice(3)+'/'+d.slice(0,2)).join('\n');
 function leDias(t){const o=[],e=[];for(const x of t.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean)){const m=x.match(/^(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?$/),d=m&&`${m[3]||'2028'}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
  if(!m||isNaN(Date.parse(d+'T12:00:00Z'))||soma(d,0)!==d)e.push(x);else o.push(m[3]?d:d.slice(5))}return{o:[...new Set(o)],e}}
+/* tela do visitante: só a linha do tempo, sem prazos, datas para resposta, decisões nem resumo das publicações (pedido do responsável).
+ * Sem os andamentos do DataJud, que vêm desligados, usa o título e a data das publicações. */
+function linhaTempo(p){if(p.movs.length){const m=[...p.movs].sort(ordem);return{l:(soRel?m.filter((x,i)=>!i||relevante(x)):m).map(x=>({t:nomeC(x),d:x.data,s:GR[x.grau]||x.grau,im:regra(x)||DEC.test(sem(x.nome))})),rel:m.filter((x,i)=>!i||relevante(x)).length,tot:m.length}}
+ const v=new Set(),l=[];for(const x of [...p.pubs].sort(ordem)){const n=x.documento||x.tipo||'Publicação',k=iso(x.data)+'|'+sem(n);if(v.has(k))continue;v.add(k);l.push({t:n===n.toUpperCase()?maiu(n.toLowerCase()):n,d:x.data,s:x.orgao||'Diário de Justiça',im:/senten|ac[oó]rd|decis/i.test(n)})}
+ return{l}}
+function telaVisita(p){const T=linhaTempo(p),s=situacao(p),u=modificado(p);
+ $('det').innerHTML=`<h2>${esc(titP(p))}</h2><p style="margin:6px 0 14px"><span class="mono">${masc(p.numero)}</span> · <a href="${esaj(p.numero)}" target="_blank" rel="noopener">Abrir no site do TJSP</a> · <a href="${djenUrl(p.numero)}" target="_blank" rel="noopener">Publicações no DJEN (CNJ)</a></p>
+ <div class="res">${p.movs.length?`<p><b>Situação deduzida:</b> ${esc(s.s.toLowerCase())}.</p>`:''}<p><b>Duração:</b> ${esc(duracao(p,true))}.</p><p><b>Última modificação:</b> ${u?`${br(u)} (${ha(dias(u))})`:'indisponível'}.</p>${p.consultado?`<p class="mut">Consultado em ${new Date(p.consultado).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}.</p>`:''}</div>
+ <h3>Linha do tempo</h3>${T.tot?`<label class="ck"><input type="checkbox" id="rl" ${soRel?'checked':''}> Mostrar só os andamentos relevantes (${T.rel} de ${T.tot})</label>`:''}${T.l.length?`<ul class="tl">${T.l.map(x=>`<li class="${x.im?'im':''}"><b>${esc(x.t)}</b> <span>${br(x.d)} · ${esc(x.s)}</span></li>`).join('')}</ul><p class="mut" style="font-size:14px">${T.tot?'':'Mostra o que saiu no Diário de Justiça, e não todos os andamentos. '}Para o conteúdo completo, consulte o site do TJSP.</p>`:falta('Linha do tempo indisponível','Nenhum registro disponível nesta consulta.',LK(p.numero).tj)}`;
+ if($('rl'))$('rl').onchange=e=>{soRel=e.target.checked;pinta()}}
 /* por que o processo não aparece na consulta pública e o que fazer; só para quem tem o código */
 const consultaAberta=p=>{if(cfg.modo==='visita')return'';const v=visivel(p),r=reservado(p),b=`<button class="lk adm" id="aVi">${v?'Ocultar dos visitantes':'Mostrar aos visitantes'}</button>`;
  if(v)return`<p class="adm">Consulta pública: <b>visível para quem digita o número</b>. ${b}</p>`;
@@ -832,7 +856,7 @@ const porque={
 const faltas=p=>[p.capas.length?'':'classe e vara',p.movs.length?'':'andamentos',p.pubs.length?'':'publicações',p.pubs.some(x=>!iso(x.data)||x.ficha.semData.length)?'data citada em publicação':''].filter(Boolean);
 const datasPub=(p,x)=>{const d=iso(x.data);if(!d)return'Data de disponibilização não informada';const c=calDe(p),z=prazosDe(x).l[0],k=detalhaPrazo(d,z?z.n:1,z&&z.corridos,c);return`Disponibilizado em <b>${br(d)}</b> · publicado em <b>${br(k.pub)}</b>${z?` · prazo de <b>${br(k.ini)}</b> a <b>${br(k.fim)}</b>`:''}`};
 const linhaData=x=>{const B=(a,t)=>`<button class="lk" data-z="${esc(x.id)}" data-a="${a}">${t}</button>`,e=x.feito?'cumprido':x.estimado?(x.evento?'lida na publicação, a confirmar':'calculada, a confirmar'):x.manual?'incluída '+quem:'confirmada '+quem;
- return`<div class="dt${x.feito?' f':''}"><p class="dh"><b>${br(x.data)}</b> · ${x.feito?'':quando(x.data)+' · '}<span class="${x.estimado&&!x.feito?'ec':'eo'}">${e}</span></p><p>${esc(x.desc)}</p>${x.oque?`<q><b>O que responder:</b> ${esc(x.oque)}. ${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener">Ler o documento oficial</a>`:''}</q>`:''}${x.varios?'<p class="pz">A publicação cita mais de um prazo. A data usa o menor: veja qual é o seu.</p>':''}
+ return`<div class="dt${x.feito?' f':''}"><p class="dh"><b>${br(x.data)}</b> · ${x.feito?'':quandoEv(x)+' · '}<span class="${x.estimado&&!x.feito?'ec':'eo'}">${e}</span></p><p>${esc(x.desc)}</p>${x.oque?`<q><b>O que responder:</b> ${esc(x.oque)}. ${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener">Ler o documento oficial</a>`:''}</q>`:''}${x.varios?'<p class="pz">A publicação cita mais de um prazo. A data usa o menor: veja qual é o seu.</p>':''}
  ${x.calc?`<small>Disponibilizado em ${br(x.disp)}, publicado em ${br(x.calc.pub)}, contagem de ${br(x.calc.ini)} a ${br(x.calc.fim)}.${x.data!==x.calc.fim?' A data acima foi definida '+quem+'.':''}</small>`:''}${x.nota?`<p><b>Providência:</b> ${esc(x.nota)}</p>`:''}
  <div class="adm">${x.estimado&&!x.feito?B('cf','Confirmar data'):''}${B('ed','Corrigir data ou anotar providência')}${B('ok',x.feito?'Reabrir':'Marcar como cumprido')}${x.manual?B('ex','Excluir'):''}</div></div>`};
 const djenUrl=n=>`https://comunica.pje.jus.br/consulta?siglaTribunal=TJSP&numeroProcesso=${n}`;
