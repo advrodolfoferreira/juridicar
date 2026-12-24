@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<!-- Juridicar. Copyright (c) 2026 Rodolfo Ferreira. Todos os direitos reservados.
+     Proibido usar, copiar, modificar, hospedar ou distribuir sem autorização por escrito. Veja o arquivo LICENSE. -->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<!-- logo RF, modelo A -->
+<link rel="icon" type="image/png" sizes="48x48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAIfklEQVR4AexZDVRUxxX+3oJEEdhdFgXkR4kSARGh/lWtQaNiaYLWaFSEaLQ5tg0NntSfVk8qmqYGiS3KiWirtYSjogQl+NMYIzlqTFUUQeIPKCr/AkL4lRiBfb3z1n3ylsfCLgdDT7Pn3Zl778y9c++b2blz5ykg81Pb2Pg6KG1Xa1TKFI1aWeKgVvI/BLCxmQ1kyypmk4ypMHSgLwlFKywV2VAoYjgOcznARU7wWfDY2MwGsuVDZpNGabuJxu1DID4KPaZW9/fTqO2ySegPHMdZ6Pm9pWY2cQrFWgeV8qJK1d9fb5feAWsL3uIwB264vqHX1hwCLGGRQvb1IYDggEZltwkcN5Qx/ieAbNWolX9mtirsbW0nEPI2Qbtn2kRPxG+cg8QtC2UhIWYBtqwNwTvLXsTMyc948nh+Ndk+UaGw5FbQ+hJmAga/9P/cxva95zHWz10E635W+Cjxa8QT/+vMe5g6YSiWL/wptv5pNo7tWgZHB1sDLT1DMps5C265AjznZWyI67fLJc31DY+QkVOMC9mF2HUwA4tXHhDbhw52wK6/zBPpHkc4eCl4DkPQjR9z8LPTuaIGT48BCPrZCyLdswjnpeAAZXcHyb1bIVHhOcRBQvcUwWyXXfumDtjcopWI0PqU0D1JdOoAR252ZoCfl7OkS05emYTuSaJTB3je+PCujkr8/MWn+8Dtew9wNuOecSGZVqXtczLczlmdOmBMhc8wR+z9W6jYpfh+DSLf+xTW1lZYFBIAFic6iiF6ftLWMGQdfQeTRnuIekxBzHJg7Eg33Dy5Bofil8BxgB3uV9ZhVfRRBC3ZhYLSGjQ1Pcb+o1k4l1kgxg8WS+4UVgsxhMURBiyWnM24i+aWVlNslvQ1y4FL3xTj/e2nREXOA5WYPc0XLrScRCYheXeku1NxeZ0QQ1gcYcBiyY795/G7qFTqbd5jlgNsqH1pV5B5rYShAkwe64H9tByGDtYItCkFc6bpu2ZTRMS+ZjvANGyKT2eVCAM1NvjX5oVgf2yR2UXk9MU7Xewp7dYtB27kV+D0hXyJxgH2/bEnZj483Owl/J4iuuUAM+r97el49L10+t2c1UjeFg5XJxVOnM1l3ToE54F20Kj6ddjeWUO3HSitqMObaz9BfeN3krFsbPpifWQQWBzZsvs0xQbabZrb7zYzJnnC0tJSImsK0akDIzydnujTVYNd1TqkTcn+zAsi9+KLc3ltuDo0ONALq96cgoARgwhcsHTuWCF3GO/vjhVvTMba306jXErX15xSYUzopQnD8Fb4BFzKKRKhlLbCjSuC8IKH9MBWUFJDQSwNo2fFYumag1j34b/x13+eQcKhS0g7dQ1Z18vgoLbGVMofwmYHICJ8IubMGCEMz2ZJQMwojDrw5fl8RESlYvGqAxKI2nYSt+5VyQ7X9KhZyBVSv7gGFgfmzRxJb94VdjbP4cCxbImeKWE7cehETs/NgKyFJjLZf8HdWQV/Hxc4UdQ2FN/7aaYhyyTa6AyYpKkLneVOtrl3H6D8QUMXpOW7PFMH5E3oHvdHB7r3/rov/f87A25OKozxdTX6Cgc5Se8LHOmwZ0xgiIsa/t6DjHVp12b2DMya7oOPNr6KlO2LKStbJLm52x+ry7I2RM6UDPj6nDFCIpQc97qkP8vOUne+gT2b52PJ3DESmc4Isx1gN3BH0q9TYErCW+sPY2vCV2BZFoONcScREBKL8a/GScZfvDIJ3kExQvbG+jGISziH1dHHMec3CTifVYSaOumZSqJAhjDLgQCfQci+WYZ9aZkIpdy3vvERrlwrFbOtPErs2ViM3/akWkIHP8YvKqsV+16mpKiiqgGTxwzBGcoJUj7LQegr4u05624UzHJgbrAf0uioUFhaC3c6Ovex7FhNYVmNYEBrq5Zy53oBlyuCp3jj5LlbYDmGj6cjLNiVm1xHA17HIxt01JPDKGW8mV+JVi0vsA4ez8ZrwaMEXK4ouV8rsAsp2RcQmYJtBhlXi8SWI6du4OWp3iJtDDHZgfDZo5FMRuuV3qCsbPjzAzp8Y2UVurfOEnq9jGEdMs0HR9NviGx2aRA4vmufK0xyYLCLCsXltXQNohUHYwgb/JWXfBjaDsqrGgVeeaXOEYFoU/jQ3VLunaczqm86QhvEdEp29HRHtUkOhM36CZLovsdQGfsjsgTFkM/o6pqHrEJVra4WiDbFgpdHIYWO1G1YAnrm4l2wDywCYaRQgOcrjLSLTSOHO0Gj7g9fytDG+bnBEMroDbPbOFHgCVLboNsWGx9+/4TztBo3yh1WVpYIoKO2oT5G19Q2IaSDmRW0kO3s+0C2QHRSsC8zv6Cd4uMtoZCDiPBJsKWkxVANS+wZz8O1/X2RDV1B/nKGr6w+NsbS18bBzrYvE5cF+raRTUuI65IDF7OLsHxdMgpKvm2nrLK6Ee9R8Pp70gWx7Xl3e2yIDMK7EdMF3nxaKrHvzsIob2eBZoUu4zuMoic7FePpoZJiw/rYExRrruhZMjWXreBatHtoGbWfX7T/fXW5AMHLdmNeRCKitn2O6J1f0iemJASGxiPpmO492Cv7IZE+CjLjmRNt82mNyhorfxUoHCP0Zx7mxMwl/8D8txOxIe5zfLAjHWG/34fARTvwCQW19lboODzPP25u5XcrqhoabhErmqDLD/uslHz8Kj4+fBlsy2sr+C0dBQxzaDmaRfK2ct/klePgsatITM0UonrbNlmc46Lq6+vzaQmBdoj6TTz49ncispK9gMkjq7qmLoZZIjhAyGOO1/6a6l7/0NJpbUHLMjJUCEZ6B2gWGs9U1dRZ8VrtB6wTdehVD7OJBzZX19b3q619qPvDkYWiA4Szp7m6rmGdtkXrD612NV04HSKhUtbwQwAbm9lAtqxhNtGy+SPZIbmI/S8AAAD//2K1r0kAAAAGSURBVAMAGx1MZUSQHg0AAAAASUVORK5CYII=">
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJSRiIgeG1sbnM6YzJwYT0iaHR0cDovL2MycGEub3JnL21hbmlmZXN0Ij48dGl0bGU+UkY8L3RpdGxlPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iOTYiIGZpbGw9IiMxNDExMEYiLz48cGF0aCBmaWxsPSIjRUJDQjg1IiBkPSJNMjIyLjc4IDQ1NlY0NDguNzFDMjQwLjM2IDQ0Ni4zMiAyNjEuMDkgNDQxLjU1IDI2NC4wOSA0MjguOThDMjYzLjA2IDM5Ni4wOSAyNTcuOTYgMzY4LjUgMjU0LjU3IDM0MS42OUMyMjguMzQgMzQ0LjMyIDIwMC44OCAzNDQuMTQgMTY3LjAyIDMzNy4zN0MxNjYuOTIgMzM3LjQ5IDE2Ni44MiAzMzcuNjEgMTY2LjcyIDMzNy43M0wyMDcuNDUgNDI1LjIzSDIxMy4wNkMyMDQuOTYgNDQ2LjI4IDE4Mi4yOSA0NTQuMzggMTYxLjI0IDQ1NC4zOEMxNDAuMTkgNDU0LjM4IDExNy41MiA0NDYuMjggMTA5LjQyIDQyNS4yM0gxMTUuMDNMMTU1Ljc2IDMzNy43M0MxNTQuNjQgMzM2LjQ1IDE1My45NSAzMzQuNzcgMTUzLjk1IDMzMi45MkMxNTMuOTUgMzI4LjkgMTU3LjIyIDMyNS42NCAxNjEuMjQgMzI1LjY0QzE2NC41NSAzMjUuNjQgMTY3LjM0IDMyNy44NCAxNjguMjMgMzMwLjg2QzIwMC44OSAzMzUuOTIgMjI3LjU5IDMzMy45NCAyNTMuMDUgMzI4LjMzTDI1My4wMyAzMjguMDZWMjQ1Ljk4UTI2OC4xMyAyNDcuMDkgMjg3LjYgMjQ3LjA5SDI5Mi45M1YzMjguMDZDMjkyLjkzIDMyOC4xNSAyOTIuOTIgMzI4LjI0IDI5Mi45MSAzMjguMzNDMzE4LjM3IDMzMy45NCAzNDUuMDggMzM1LjkyIDM3Ny43MyAzMzAuODZDMzc4LjYyIDMyNy44NCAzODEuNDEgMzI1LjY0IDM4NC43MiAzMjUuNjRDMzg4Ljc1IDMyNS42NCAzOTIuMDEgMzI4LjkgMzkyLjAxIDMzMi45MkMzOTIuMDEgMzM0Ljc3IDM5MS4zMyAzMzYuNDUgMzkwLjIgMzM3LjczTDQzMC45MyA0MjUuMjNINDM2LjU0QzQyOC40NSA0NDYuMjggNDA1Ljc3IDQ1NC4zOCAzODQuNzIgNDU0LjM4QzM2My42NyA0NTQuMzggMzQxIDQ0Ni4yOCAzMzIuOSA0MjUuMjNIMzM4LjUxTDM3OS4yNCAzMzcuNzNDMzc5LjE0IDMzNy42MSAzNzkuMDQgMzM3LjQ5IDM3OC45NSAzMzcuMzdDMzQ1LjA4IDM0NC4xNCAzMTcuNjMgMzQ0LjMyIDI5MS4zOSAzNDEuNjlDMjg4IDM2OC41IDI4Mi45IDM5Ni4wOSAyODEuODcgNDI4Ljk4QzI4NC44NyA0NDEuNTUgMzA1LjYgNDQ2LjMyIDMyMy4xOCA0NDguNzFWNDU2Wk0xNjYuNzEgNTZRMTc4LjY4IDU2IDE5MC4xMiA1OC42NlEyMDEuNTYgNjEuMzIgMjEwLjQ4IDY3LjE3UTIxOS4zOSA3My4wMyAyMjQuNzEgODIuNlEyMzAuMDMgOTIuMTggMjMwLjAzIDEwNi4yOFEyMzAuMDMgMTE3LjQ2IDIyNS4zOCAxMjguNVEyMjAuNzIgMTM5LjU0IDIxMS4xNCAxNDcuMzlRMjAxLjU5IDE1NS4yMiAxODYuNDcgMTU2LjgzQzIwOS45IDE2MS4zMyAyMjQuNDcgMTkwLjQzIDI0Ny45MyAyMDguMjNDMjY5LjQyIDIyNC4xNSAyOTAuMTMgMjMwLjY4IDMyMS42MSAyMzAuODlWMjMwLjY5SDMyOC4wNVEzMzcuOSAyMzAuNDIgMzQ0LjI4IDIyMy45MVEzNTAuNjcgMjE3LjM5IDM1MC42NyAyMDcuNTRWMjA1LjY4SDM1My4zM1YyNjYuODdIMzUwLjY3VjI2NC43NFEzNTAuNjcgMjU0LjkgMzQ0LjI4IDI0OC41MlEzMzkuMjEgMjQzLjQ1IDMzMS45NyAyNDIuMjNIMjg3LjZDMjQxLjQ1IDI0Mi4yMyAyMDUuMDEgMjM5IDE4My45NiAyMTMuODlDMTcxIDE5OC41MSAxNjYuMTQgMTcwLjE3IDE0NC4yOCAxNTEuNTVWMTQ4LjMxSDE1Ny4yNlExNjIuMTUgMTQ3LjY4IDE2Ni44NCAxNDUuNjZRMTczLjYzIDE0Mi43MyAxNzguOTUgMTM2LjA4UTE4NC4yNyAxMjkuNDMgMTg2LjQgMTE3LjcyUTE4Ni45MyAxMTUuMzMgMTg3LjMzIDExMi4xNFExODcuNzMgMTA4Ljk0IDE4Ny40NiAxMDQuOTVRMTg2LjY3IDg1LjggMTc3Ljg5IDc2Ljg4UTE2OS4xMSA2Ny45NyAxNTYuMDcgNjcuNzFRMTUyLjM0IDY3LjQ0IDE0Ny45NSA2Ny41N1ExNDMuNTcgNjcuNzEgMTM5Ljk3IDY3LjcxSDEzNS44NVYyMjIuODFRMTM1Ljg1IDIyOS43MyAxNDAuOSAyMzQuNjVRMTQ1Ljk2IDIzOS41NyAxNTIuODggMjM5LjU3SDE1Ni4wN1YyNDIuMjNINzUuNDZWMjM5LjU3SDc4LjkxUTg1LjgzIDIzOS41NyA5MC43NSAyMzQuNjVROTUuNjggMjI5LjczIDk1Ljk0IDIyMi44MVY3NS40MlE5NS42OCA2OC41IDkwLjc1IDYzLjU4UTg1LjgzIDU4LjY2IDc4LjkxIDU4LjY2SDc1LjQ2VjU2SDE2Ni43MVpNMzY2LjM2IDEzNy4wNFYxODJIMzYzLjdWMTc5LjM0UTM2My43IDE2Ny4zNyAzNTYuNjUgMTYwLjMyUTM0OS42IDE1My4yNyAzMzcuNjMgMTUzLjI3SDI5Mi45M1YyMjMuNDJRMjg3LjcyIDIyMi40IDI4My4wNCAyMjAuOTlRMjY3LjczIDIxNi4zNSAyNTMuMDMgMjA1LjkzVjE2MS4yNVEyNTIuNzYgMTU0LjMzIDI0Ny44NCAxNDkuNDFRMjQyLjkyIDE0NC40OSAyMzYgMTQ0LjQ5SDIzMi41NFYxNDEuODNIMzMzLjkxUTMzOS43NiAxNDEuODMgMzQ2LjI4IDE0MS4wM1EzNTIuOCAxNDAuMjMgMzU4LjM4IDEzOS4xN1EzNjMuOTcgMTM4LjExIDM2Ni4zNiAxMzcuMDRaTTM0NC45OSA0MjUuMjNINDI0LjQ1TDM4NC44NyAzNDAuMjFDMzg0LjgyIDM0MC4yMSAzODQuNzcgMzQwLjIxIDM4NC43MiAzNDAuMjFDMzg0LjY3IDM0MC4yMSAzODQuNjIgMzQwLjIxIDM4NC41NyAzNDAuMjFMMzQ0Ljk5IDQyNS4yM1pNMjAwLjk3IDQyNS4yMyAxNjEuMzkgMzQwLjIxQzE2MS4zNCAzNDAuMjEgMTYxLjI5IDM0MC4yMSAxNjEuMjQgMzQwLjIxQzE2MS4xOSAzNDAuMjEgMTYxLjE0IDM0MC4yMSAxNjEuMDkgMzQwLjIxTDEyMS41MSA0MjUuMjNIMjAwLjk3WiIvPjxtZXRhZGF0YT48YzJwYTptYW5pZmVzdD5BQUFXZ21wMWJXSUFBQUFlYW5WdFpHTXljR0VBRVFBUWdBQUFxZ0E0bTNFRFl6SndZUUFBQUJaY2FuVnRZZ0FBQUVkcWRXMWtZekp0WVFBUkFCQ0FBQUNxQURpYmNRTjFjbTQ2WXpKd1lUcG1PVFppT0RFMVlTMHhZemRsTFRRMk9HVXRZV05rTXkxaE5HRTVZek16T1dFd05tWUFBQUFEbDJwMWJXSUFBQUFwYW5WdFpHTXlZWE1BRVFBUWdBQUFxZ0E0bTNFRFl6SndZUzVoYzNObGNuUnBiMjV6QUFBQUFMeHFkVzFpQUFBQVJHcDFiV1JqWW05eUFCRUFFSUFBQUtvQU9KdHhFMk15Y0dFdWFXNW5jbVZrYVdWdWRDNTJNd0FBQUFBWVl6SnphSmMyYmJ3eksxdDNDVkkzTW8wMTJ3UUFBQUJ3WTJKdmNxTnBaR002Wm05eWJXRjBiV2x0WVdkbEwzTjJaeXQ0Yld4cWFXNXpkR0Z1WTJWSlJIZ3NlRzF3T21scFpEb3haakZsTmpNM055MDNaRE0wTFRRNFptRXRZakJpT1MwNU1EQmtZVFU0WVRGaE9EbHNjbVZzWVhScGIyNXphR2x3YUhCaGNtVnVkRTltQUFBQjRtcDFiV0lBQUFCQmFuVnRaR05pYjNJQUVRQVFnQUFBcWdBNG0zRVRZekp3WVM1aFkzUnBiMjV6TG5ZeUFBQUFBQmhqTW5Ob1hVbTRCcHRmSjI5STZPSWszdVBiYlFBQUFabGpZbTl5b21kaFkzUnBiMjV6Z3FKbVlXTjBhVzl1YTJNeWNHRXViM0JsYm1Wa2FuQmhjbUZ0WlhSbGNuT2hhMmx1WjNKbFpHbGxiblJ6Z2FKamRYSnNlQzF6Wld4bUkycDFiV0ptUFdNeWNHRXVZWE56WlhKMGFXOXVjeTlqTW5CaExtbHVaM0psWkdsbGJuUXVkak5rYUdGemFGZ2dpMS90Q2cyWVJTYTI0a0t0aUxKY0E0MHZZQkJHbllYTzAzTTZxWXY1ZzNla1ptRmpkR2x2Ym5nZFkyOXRMbUZ1ZEdoeWIzQnBZeTVqYkdGMVpHVXVjSEp2ZG1sa1pXUnFjR0Z5WVcxbGRHVnljNkY0SDJOdmJTNWhiblJvY205d2FXTXViM0pwWjJsdUxXTnZibVpwWkdWdVkyVm5kVzVyYm05M2JtdGtaWE5qY21sd2RHbHZibmhtUTJ4aGRXUmxJSEJ5YjNacFpHVmtJSFJvYVhNZ1ptbHNaU0JoZENCMGFHVWdjbVZ4ZFdWemRDQnZaaUJoSUhWelpYSWdZVzVrSUcxaGVTQm9ZWFpsSUdOeVpXRjBaV1FnYjNJZ2JXOWthV1pwWldRZ2RHaGxJR1pwYkdVZ1kyOXVkR1Z1ZEhNdWJYTnZablIzWVhKbFFXZGxiblNoWkc1aGJXVm1RMnhoZFdSbGNtRnNiRUZqZEdsdmJuTkpibU5zZFdSbFpQVUFBQURJYW5WdFlnQUFBRUJxZFcxa1kySnZjZ0FSQUJDQUFBQ3FBRGliY1JOak1uQmhMbWhoYzJndVpHRjBZUUFBQUFBWVl6SnphUDFqbHQ3TmFMRkdKblBiK3YyeGhNRUFBQUNBWTJKdmNxVmpZV3huWm5Ob1lUSTFObU53WVdSTUFBQUFBQUFBQUFBQUFBQUFaR2hoYzJoWUlNeWpOOTBkTDFHaFZZWlhGeExEREVIcTJUTnIvclhpellXSG1iQmZ6U1ZZWkc1aGJXVnVhblZ0WW1ZZ2JXRnVhV1psYzNScVpYaGpiSFZ6YVc5dWM0R2laWE4wWVhKMEdRdFVabXhsYm1kMGFCa2VCQUFBQWo1cWRXMWlBQUFBSjJwMWJXUmpNbU5zQUJFQUVJQUFBS29BT0p0eEEyTXljR0V1WTJ4aGFXMHVkaklBQUFBQ0QyTmliM0tsWTJGc1oyWnphR0V5TlRacGMybG5ibUYwZFhKbGVFMXpaV3htSTJwMWJXSm1QUzlqTW5CaEwzVnlianBqTW5CaE9tWTVObUk0TVRWaExURmpOMlV0TkRZNFpTMWhZMlF6TFdFMFlUbGpNek01WVRBMlppOWpNbkJoTG5OcFoyNWhkSFZ5WldwcGJuTjBZVzVqWlVsRWVDeDRiWEE2YVdsa09qSXpPVGswTldWaExUZ3dNVFl0TkRGa055MWhNR1UxTFRsa1lqRmlOVEF5T0dGaE5YSmpjbVZoZEdWa1gyRnpjMlZ5ZEdsdmJuT0RvbU4xY214NExYTmxiR1lqYW5WdFltWTlZekp3WVM1aGMzTmxjblJwYjI1ekwyTXljR0V1YVc1bmNtVmthV1Z1ZEM1Mk0yUm9ZWE5vV0NDTFgrMEtEWmhGSnJiaVFxMklzbHdEalM5Z0VFYWRoYzdUY3pxcGkvbURkNkpqZFhKc2VDcHpaV3htSTJwMWJXSm1QV015Y0dFdVlYTnpaWEowYVc5dWN5OWpNbkJoTG1GamRHbHZibk11ZGpKa2FHRnphRmdnTG5GSVJMS1F5bHlKVVU4MTF1ZG8xbnRZRXhabG9nT0s0U0JmTVNqcG1SeWlZM1Z5YkhncGMyVnNaaU5xZFcxaVpqMWpNbkJoTG1GemMyVnlkR2x2Ym5Ndll6SndZUzVvWVhOb0xtUmhkR0ZrYUdGemFGZ2d5ckYrOVBncUU2WTdoQitGL3N5djRWbEkyc0FQYmY4Yk11VktreWxtNVdCMFkyeGhhVzFmWjJWdVpYSmhkRzl5WDJsdVptK2paRzVoYldWdlFXNTBhSEp2Y0dsaklFWnBiR1Z6WjNabGNuTnBiMjVsTVM0d0xqQnJjM0JsWTFabGNuTnBiMjVsTWk0MExqQUFBQkE0YW5WdFlnQUFBQ2hxZFcxa1l6Smpjd0FSQUJDQUFBQ3FBRGliY1FOak1uQmhMbk5wWjI1aGRIVnlaUUFBQUJBSVkySnZjdEtFV1FJU29nRW1HQ0ZaQWdvd2dnSUdNSUlCamFBREFnRUNBaFJBNWFBSzdzSTUwTDY0Zy9vR1FnVTlaMVVUQURBS0JnZ3Foa2pPUFFRREF6QkpNUmN3RlFZRFZRUUtFdzVCYm5Sb2NtOXdhV01zSUZCQ1F6RXVNQ3dHQTFVRUF4TWxRVzUwYUhKdmNHbGpJRU52Ym5SbGJuUWdRM0psWkdWdWRHbGhiSE1nVW05dmRDQkRRVEFlRncweU5qQTRNRGN4T0RRek5UWmFGdzB5T0RBNE1EWXhPVFF6TlRaYU1FUXhGekFWQmdOVkJBb1REa0Z1ZEdoeWIzQnBZeXdnVUVKRE1Ta3dKd1lEVlFRREV5QkJiblJvY205d2FXTWdRMnhoZFdSbElFTnZiblJsYm5RZ1UybG5ibWx1WnpCWk1CTUdCeXFHU000OUFnRUdDQ3FHU000OUF3RUhBMElBQkpoNkNtdkxVQmdGRk5VMHZVS2xPVnRFNmRqZDE3TDVTdXdYMExlbUZpc0JNM2RrZC8zY3lqeEZBM1FvNVM0NmZYMC9paFkwVlo3bWZiOUtGNzAzdDVPaldEQldNQTRHQTFVZER3RUIvd1FFQXdJSGdEQVZCZ05WSFNVRURqQU1CZ29yQmdFRUFZUG9YZ0lCTUF3R0ExVWRFd0VCL3dRQ01BQXdId1lEVlIwakJCZ3dGb0FVemxIaUJJRk9aRnNqK09QRXo1bytuTUhYWE1Jd0NnWUlLb1pJemowRUF3TURad0F3WkFJd01YTWRGSjRCZXRMTFZZN09SdUU5bm9xYmJBWk9abi9hQXJYeVR3RkFaZktyUHp4RjJ2UG9KTmYxK1VDZGcxWEdBakJ3WDF6ZDlXR3FZa3FtTDVTRnF3MVF5U2pyMXpKZnBKTTkrMXJkRHdTUExNT1BPakt1aVhqb1UvcFVVZUc5UndtaFkzQmhaRmtObmdBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFQWllRTmo0YnVZOWlJVjhIajBEaGhYaWRqMUQ1VzB5RytTd0YvZHE0dTlQZGxJYVFZV09Ua01BUlZ6VkhjYTdtSjFFUzd1c1pRRjAwTlliSEdKSG92ZFgyKzA9PC9jMnBhOm1hbmlmZXN0PjwvbWV0YWRhdGE+PC9zdmc+">
+<title>Juridicar – Processos do TJSP</title>
+<meta name="claude:search" content="Painel para acompanhar processos públicos do TJSP. Cadastra o número do processo, consulta andamentos no DataJud e publicações no DJEN, deduz a situação, monta um resumo com linha do tempo e mostra as datas para resposta em um calendário com link para cada processo. Abre com exemplos fictícios. Visual de pastas de autos em papel pardo com cabeçalho preto e dourado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191513);--ink:light-dark(#1c1916,#f1e8df);--mut:light-dark(#6a5a52,#b8a89d);--cab:light-dark(#14110f,#000);--bord:light-dark(#14110f,#e0c283);--ac:light-dark(#14110f,#ecd29b);--al:light-dark(#6f3f00,#ffb84d);
+--pasta:light-dark(#efd9ab,#4a3c25);--pasta2:light-dark(#e0c283,#5d4c2e);--lin:light-dark(#dccfc2,#40362f);--sf:light-dark(#f8f3ec,#231d1a);--ok:light-dark(#1b6640,#86d3a5);--on:light-dark(#fff,#14110f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'IBM Plex Serif',Georgia,serif;line-height:1.2;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}input{accent-color:var(--bord)}a{color:var(--ac)}
+:focus-visible{outline:3px solid #c9932f;outline-offset:2px}
+.in{max-width:1200px;margin:auto;padding:0 20px}
+.bt{background:var(--bord);color:var(--on);border:1px solid var(--bord);border-radius:4px;min-height:44px;padding:9px 18px;font-weight:500;cursor:pointer}.bt:hover{background:light-dark(#40382f,#f3dfb0)}
+.bt.g{background:none;color:var(--ink);border-color:var(--lin)}.bt.g:hover{background:var(--sf);filter:none}.bt:disabled{opacity:.5;cursor:wait}
+.mut{color:var(--mut)}.mono{font-family:'IBM Plex Mono',monospace;font-size:.92em}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--cab);color:#fff;border-bottom:3px solid #c2933c}header .in{display:flex;gap:12px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:20px}
+.mk{display:flex;align-items:center;gap:16px;min-width:0}.logo{width:84px;height:84px;flex:0 0 auto}header h1{font-size:34px}header p{margin:4px 0 0;font-size:14px;opacity:.88}header a{color:inherit}
+.hb{display:flex;flex-wrap:wrap;gap:10px}header .bt{background:none;color:#fff;border-color:rgba(255,255,255,.5)}header .bt:hover{background:#40382f}
+#modo{background:var(--pasta);font-size:15px}#modo .in{padding-block:9px;display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+#modo button{background:none;border:0;text-decoration:underline;cursor:pointer;padding:8px 0;font-weight:500}
+#busca{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding-block:20px 4px}#busca>div{flex:1 1 260px}
+#form{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-block:20px 4px}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
+input,textarea,select{width:100%;font-size:16px;border:1px solid var(--lin);background:var(--sf);border-radius:4px;min-height:44px;padding:9px 12px}
+#msg{min-height:26px;margin:4px 0 0;font-weight:500}#msg.er{color:var(--al)}#msg.ok{color:var(--ok)}
+@media(max-width:700px){header h1{font-size:29px}.mk{gap:12px}.logo{width:64px;height:64px}}
+</style>
+<header><div class="in"><div class="mk"><svg class="logo" viewBox="60 60 392 392" role="img" aria-label="Logo RF"><defs><linearGradient id="rfo" gradientUnits="userSpaceOnUse" x1="60" y1="20" x2="450" y2="500"><stop offset="0" stop-color="#C2933C"/><stop offset=".25" stop-color="#F3DC9C"/><stop offset=".45" stop-color="#D4A94F"/><stop offset=".65" stop-color="#F8E6B4"/><stop offset="1" stop-color="#C2933C"/></linearGradient></defs><path fill="url(#rfo)" d="M225.44 440V433.3C241.61 431.09 260.68 426.71 263.44 415.14C262.5 384.88 257.8 359.5 254.69 334.83C230.55 337.26 205.29 337.09 174.13 330.86C173.79 331.3 173.4 331.7 172.95 332.05L210.03 411.69H216.5C209.05 431.06 188.19 438.51 168.82 438.51C149.45 438.51 128.59 431.06 121.14 411.69H127.61L164.69 332.05C163.12 330.82 162.12 328.91 162.12 326.77C162.12 323.07 165.12 320.06 168.82 320.06C171.86 320.06 174.43 322.09 175.25 324.87C205.3 329.53 229.86 327.71 253.29 322.54L253.27 322.3V246.78Q267.16 247.81 285.07 247.81H289.98V322.3C289.97 322.38 289.96 322.46 289.96 322.54C313.38 327.71 337.95 329.53 367.99 324.87C368.81 322.09 371.38 320.06 374.42 320.06C378.13 320.06 381.13 323.07 381.13 326.77C381.13 328.91 380.12 330.82 378.56 332.05L415.63 411.69H422.1C414.65 431.06 393.79 438.51 374.42 438.51C355.06 438.51 334.2 431.06 326.75 411.69H333.21L370.29 332.05C369.85 331.7 369.45 331.3 369.11 330.86C337.96 337.09 312.7 337.26 288.56 334.83C285.44 359.5 280.75 384.88 279.8 415.14C282.56 426.71 301.64 431.09 317.81 433.3V440ZM173.85 72Q184.87 72 195.39 74.45Q205.92 76.9 214.12 82.28Q222.32 87.67 227.21 96.48Q232.11 105.29 232.11 118.26Q232.11 128.54 227.83 138.7Q223.54 148.86 214.73 156.08Q205.94 163.28 192.03 164.76C213.59 168.9 226.99 195.68 248.57 212.05C268.35 226.7 287.4 232.7 316.36 232.9V232.72H322.29Q331.35 232.47 337.22 226.47Q343.09 220.48 343.09 211.42V209.71H345.54V266H343.09V264.05Q343.09 254.99 337.22 249.11Q332.56 244.45 325.89 243.34H285.07C242.61 243.34 209.09 240.36 189.72 217.26C177.8 203.11 173.33 177.04 153.22 159.9V156.92H165.16Q169.66 156.35 173.98 154.49Q180.22 151.79 185.11 145.67Q190.01 139.56 191.97 128.79Q192.46 126.58 192.82 123.65Q193.19 120.71 192.95 117.04Q192.21 99.41 184.13 91.21Q176.06 83.01 164.06 82.77Q160.64 82.52 156.6 82.65Q152.56 82.77 149.26 82.77H145.46V225.47Q145.46 231.83 150.11 236.36Q154.76 240.89 161.13 240.89H164.06V243.34H89.9V240.89H93.08Q99.45 240.89 103.97 236.36Q108.5 231.83 108.75 225.47V89.87Q108.5 83.5 103.97 78.98Q99.45 74.45 93.08 74.45H89.9V72H173.85ZM357.54 146.56V187.92H355.09V185.48Q355.09 174.46 348.6 167.97Q342.11 161.49 331.1 161.49H289.98V226.03Q285.18 225.09 280.87 223.79Q266.79 219.53 253.27 209.93V168.83Q253.02 162.47 248.49 157.94Q243.96 153.41 237.6 153.41H234.42V150.96H327.67Q333.06 150.96 339.06 150.23Q345.05 149.49 350.19 148.52Q355.33 147.54 357.54 146.56ZM206.68 411.69 170.2 333.33C169.75 333.42 169.29 333.47 168.82 333.47C168.35 333.47 167.89 333.42 167.44 333.33L130.96 411.69H206.68ZM336.57 411.69H412.28L375.8 333.33C375.36 333.42 374.9 333.47 374.42 333.47C373.95 333.47 373.49 333.42 373.05 333.33L336.57 411.69Z"/></svg><div><h1>Juridicar</h1><p>Processos públicos do TJSP: situação, prazos, andamentos e decisões<br>Criado por: Rodolfo Ferreira</p></div></div><div class="hb"><button class="bt" id="temaB" type="button"></button><button class="bt" id="cfgB">Conexão</button></div></div></header>
+<div id="modo"><div class="in"><span id="modoT"></span><button id="modoB"></button></div></div>
+<div id="avl" role="note"><div class="in"><span><b>Uso apenas informativo.</b> Os dados podem ter erro ou atraso, e a plataforma não garante a veracidade nem responde pelo uso deles. O correto é consultar os sites oficiais: <a href="https://esaj.tjsp.jus.br/cpopg/open.do" target="_blank" rel="noopener">TJSP</a> e <a href="https://comunica.pje.jus.br/" target="_blank" rel="noopener">DJEN (CNJ)</a>.</span> <button class="lk" data-tu type="button">Termo de uso</button></div></div>
+<main class="in">
+<div id="form" class="adm"><button class="bt" id="nvB" type="button">Novo cliente e processo</button><span class="mut">Os processos acompanhados saem da aba Clientes.</span></div>
+<p id="msg" role="status"></p>
+<style>
+#area{display:grid;grid-template-columns:330px minmax(0,1fr);gap:28px;align-items:start;padding-block:14px 40px}
+#lista{display:grid;gap:18px}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:10px}.topo h2{font-size:20px}
+.pst{position:relative;text-align:left;width:100%;background:var(--pasta);border:0;border-radius:0 5px 5px 5px;padding:13px 15px;margin-top:11px;cursor:pointer;display:block}
+.pst::before{content:"";position:absolute;left:0;top:-11px;width:42%;height:12px;background:inherit;border-radius:5px 12px 0 0}
+.pst:hover,.pst[aria-current=true]{background:var(--pasta2)}.pst[aria-current=true]{box-shadow:inset 5px 0 0 var(--ac)}
+.pst b{display:block;font:600 17px/1.3 'IBM Plex Serif',serif}.pst span{display:block;font-size:14px}.pst .st{font-weight:600;margin-top:6px}
+.nv{display:inline-block!important;background:var(--bord);color:var(--on);border-radius:3px;padding:1px 8px;font-size:13px!important;font-weight:600;margin-top:7px}
+#det{border:1px solid var(--lin);border-top:6px solid var(--bord);background:var(--bg);padding:24px 28px 30px}
+#det h2{font-size:27px}#det h3{font-size:20px;margin:30px 0 10px}
+.sit{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:1px;background:var(--lin);border:1px solid var(--lin);margin:18px 0}
+.sit div{background:var(--sf);padding:12px 14px}.sit small{display:block;color:var(--mut);font-size:14px}.sit strong{font:600 18px/1.3 'IBM Plex Serif',serif}
+.sit .p{background:var(--bord);color:var(--on)}.sit .p small{color:inherit;opacity:.85}
+.res p{margin:0 0 9px;max-width:72ch}
+.ac{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.pub{border-top:1px solid var(--lin);padding:14px 0}.pub q{display:block;quotes:none;background:var(--sf);padding:11px 14px;margin:8px 0;max-width:76ch;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--ac);font-weight:500;padding:6px 0}.pub pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:6px 0;max-width:76ch}
+.tl{list-style:none;margin:0;padding:0 0 0 20px;border-left:3px solid var(--pasta2)}
+.tl li{position:relative;padding:0 0 15px}.tl li::before{content:"";position:absolute;left:-28px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:3px solid var(--pasta2)}
+.tl .im::before{background:var(--ac);border-color:var(--ac)}.tl .im b{color:var(--ac)}.tl span{display:block;font-size:14px;color:var(--mut)}
+.ck{display:flex;gap:9px;align-items:center;min-height:44px;font-weight:400;margin:0}.ck input{width:20px;min-height:20px;height:20px}
+dialog{border:0;border-top:6px solid var(--bord);background:var(--bg);color:var(--ink);width:min(560px,94vw);padding:24px;max-height:90vh;overflow:auto}dialog::backdrop{background:rgba(10,10,10,.65)}
+dialog h2{font-size:23px;margin-bottom:10px}dialog p{margin:0 0 12px}dialog label{margin-top:12px}
+footer{border-top:1px solid var(--lin);padding-block:18px 34px;font-size:14px;color:var(--mut)}
+[hidden],.visita .adm{display:none!important}
+#abas{display:flex;flex-wrap:wrap;gap:4px;border-bottom:3px solid var(--bord);margin-top:10px}#abas button{background:var(--pasta);border:0;border-radius:5px 5px 0 0;min-height:44px;padding:9px 20px;font-weight:600;cursor:pointer}#abas button[aria-current=true]{background:var(--bord);color:var(--on)}
+#filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 12px;align-items:end;padding-block:16px 4px}
+.falta{border:2px solid var(--al);border-left-width:8px;background:var(--sf);padding:10px 14px;margin:0 0 12px;max-width:76ch}.falta b{display:block;color:var(--al)}.falta b::before{content:'! ';font-weight:700}.falta a{margin-right:14px}.sit .fx{box-shadow:inset 0 0 0 2px var(--al)}.sit .fx strong{color:var(--al)}.pst .fl{color:var(--al);font-weight:600}
+.cl{background:var(--sf);padding:10px 14px 2px;margin-bottom:12px}.cl p{margin:0 0 4px}#dk h3{font-size:19px;margin:22px 0 6px}
+#pv h3{margin-top:16px}
+#avl{border-bottom:2px solid var(--bord);font-size:14px}#avl .in{padding-block:9px}#avl .lk{padding:0;margin:0 0 0 4px}#tu h3{margin-top:16px}#recusa{margin-top:10px}#ctt{padding-block:18px 40px}#ctt h2{font-size:24px}#ctt h3{font-size:20px;margin:26px 0 8px}#dw label,#dm label,#dr label,#dg label,#dq label{margin-top:12px}#dw h3{font-size:19px;margin:20px 0 4px}#dw .ck,#ctt .ck{margin-top:4px}
+.ct{border-top:1px solid var(--lin);padding:14px 0}.ct p{margin:0 0 4px}.ct .nm{font:600 18px/1.3 'IBM Plex Serif',serif}.cp{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between;padding:4px 0}.cp>span{flex:1 1 240px}
+
+#dc label,#dz label,#dk label{margin-top:12px}#mail,#tc,#op{border-top:1px solid var(--lin);margin-top:22px;padding-top:16px}#mail h3,#tc h3,#op h3,#pv h3{font-size:19px;margin-bottom:8px}
+#fin,#cli{padding-block:18px 40px}#fin h2,#cli h2{font-size:24px}#fin h3,#cli h3{font-size:20px;margin:22px 0 8px}#df label,#dl label{margin-top:12px}#clb{max-width:420px;margin:4px 0 16px}
+.sa{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.sa button{background:none;border:1px solid var(--lin);border-radius:4px;min-height:44px;padding:9px 16px;font-weight:500;cursor:pointer;color:var(--ink)}.sa button[aria-current=true]{background:var(--bord);color:var(--on);border-color:var(--bord)}
+.tb{width:100%;border-collapse:collapse}.tb th{font-size:14px;font-weight:600;text-align:left;background:var(--pasta);padding:9px 12px}.tb td{border-top:1px solid var(--lin);padding:11px 12px;vertical-align:top;overflow-wrap:anywhere}.tb .nu{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.tb small{display:block;color:var(--mut);font-size:14px}.tb tfoot td{border-top:3px solid var(--bord);font-weight:600;font-size:18px}.tb .lk{padding:6px 0;margin:0 14px 0 0}
+#fin .ti td{background:var(--sf)}.ct2{max-width:560px}.ct2 td{display:table-cell}
+#pf2{background:var(--sf);padding:10px 14px;margin:14px 0 0}
+@media(max-width:700px){#abas button{padding:9px 11px;font-size:15px}.tb thead{display:none}.tb tr{display:block;border-top:1px solid var(--lin);padding:10px 0}.tb tfoot tr{border-top:3px solid var(--bord)}.tb td,.tb tfoot td{display:flex;justify-content:space-between;gap:16px;border:0;padding:4px 0;text-align:right}.tb td::before{content:attr(data-l);color:var(--mut);font-size:14px;font-weight:400;text-align:left;flex:0 0 auto}.tb td.at::before{content:none}.tb td.at{justify-content:flex-start}.tb .nu{white-space:normal}.ct2 tr{display:flex;justify-content:space-between;gap:16px}.ct2 td:first-child{text-align:left}.ct2 td::before{content:none}.tb .ti{background:var(--sf);padding:10px}}
+.pz{color:var(--al);font-weight:600}
+.dt{border-top:1px solid var(--lin);padding:12px 0 6px;max-width:76ch}.dt p{margin:0 0 4px}.dt .dh b{font:600 18px/1.3 'IBM Plex Serif',serif}.dt q{display:block;quotes:none;background:var(--sf);padding:9px 14px;margin:6px 0;overflow-wrap:anywhere}.dt small{display:block;color:var(--mut);font-size:14px}.dt.f .dh b{text-decoration:line-through}.ec{color:var(--al);font-weight:600}.eo{color:var(--ok);font-weight:600}
+.lk{background:none;border:0;color:var(--ac);text-decoration:underline;cursor:pointer;padding:10px 0;margin-right:14px}
+#cal{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start;padding-block:18px 40px}
+.cb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cb h2{font-size:24px;flex:1 1 200px}.cb h2::first-letter{text-transform:uppercase}.cb .bt{padding:9px 14px}
+.lg{display:flex;flex-wrap:wrap;gap:0 18px;margin:6px 0}
+.gd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--lin);border:1px solid var(--lin)}
+.gd>span{background:var(--pasta);text-align:center;font-size:14px;font-weight:600;padding:6px 0}
+.d{background:var(--bg);min-height:98px;padding:3px;cursor:pointer}.d.o{background:var(--sf)}.d.o .nd{opacity:.55}.d.s{box-shadow:inset 0 0 0 3px var(--ac)}
+.nd{background:none;border:0;cursor:pointer;min-width:28px;height:28px;padding:0 5px;border-radius:14px;font-size:14px;font-weight:500}.h .nd{background:var(--ink);color:var(--bg)}
+.ev{display:block;font-size:13px;line-height:1.35;padding:2px 5px;margin-top:2px;border-radius:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none;color:var(--ink);background:var(--sf);border-left:4px solid var(--pasta2)}
+.ev:hover{text-decoration:underline}.ev.calc{background:var(--bg);border:1px dashed var(--al);border-left:4px solid var(--al)}.ev.prazo,.ev.data{background:var(--bord);color:var(--on);border-color:var(--bord)}.ev.pub{background:var(--pasta)}.ev.ft{opacity:.6;text-decoration:line-through}.mais{font-size:13px;color:var(--mut);padding-left:5px}
+#pn h3{font-size:19px;margin:0 0 6px}#pn h3+*{margin-top:0}#pn section{margin-bottom:26px}#pn .it{border-top:1px solid var(--lin);padding:9px 0}#pn .it a{font-weight:600;display:inline-block;padding:3px 0}#pn .it small{display:block;font-size:14px;color:var(--mut)}
+@media(max-width:860px){#cal{grid-template-columns:minmax(0,1fr)}.d{min-height:56px}.ev{font-size:0;padding:0;height:6px;border:0}.ev.mov{background:var(--mut)}.ev.calc{border:2px solid var(--al);height:7px}.ev.pub{background:var(--pasta2)}.mais{display:none}#filtros{grid-template-columns:1fr 1fr}#filtros>:first-child{grid-column:1/-1}}
+@media(max-width:860px){#area{grid-template-columns:minmax(0,1fr)}#det{padding:18px 16px 24px}}
+@media print{:root,:root[data-theme]{color-scheme:light!important}header .bt,#abas,#filtros,.lk,#modo,#form,#msg,#lista,.ac,.ck,footer,summary{display:none!important}#area{display:block}header{background:none;color:#000}.logo path{fill:#000}}
+</style>
+<form id="busca" hidden><div><label for="bn">Número do processo</label><input id="bn" class="mono" inputmode="numeric" autocomplete="off" placeholder="0000000-00.0000.8.26.0000"></div><button class="bt">Consultar</button></form>
+<div id="recusa" class="adm" aria-live="assertive"></div>
+<nav id="abas" aria-label="Telas"><button id="abL" class="adm">Clientes</button><button id="abP">Processos</button><button id="abC">Calendário</button><button id="abT" class="adm">Contatos</button><button id="abF" class="adm">Finanças</button></nav>
+<form id="filtros" aria-label="Filtros" onsubmit="return false">
+<div><label for="fb">Buscar</label><input id="fb" type="search" placeholder="Número, nome, vara ou assunto" autocomplete="off"></div>
+<div><label for="fs">Situação</label><select id="fs"></select></div>
+<div><label for="fm">Última modificação</label><select id="fm"><option value="">Qualquer data</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option><option value="-90">Parado há mais de 90 dias</option><option value="-180">Parado há mais de 180 dias</option></select></div>
+<div><label for="fp">Data para resposta</label><select id="fp"><option value="">Todas</option><option value="7">Vence em até 7 dias</option><option value="30">Vence em até 30 dias</option><option value="v">Vencida nos últimos 30 dias</option><option value="n">Sem data identificada</option></select></div>
+<div><label for="fo">Mostrar</label><select id="fo"><option value="">Todos</option><option value="nov">Só com novidades</option><option value="con">Só com o juiz para decidir</option></select></div>
+<div><label for="fz">Ordenar por</label><select id="fz"><option value="mod">Modificação mais recente</option><option value="pz">Data para resposta mais próxima</option><option value="ant">Modificação mais antiga</option><option value="ap">Nome</option></select></div>
+<button class="bt g" type="button" id="fl">Limpar filtros</button></form>
+<section id="ctt" class="adm" hidden aria-label="Contatos"></section>
+<section id="cli" class="adm" hidden aria-label="Clientes"></section>
+<section id="fin" class="adm" hidden aria-label="Finanças"></section>
+<section id="cal" hidden aria-label="Calendário"></section>
+<div id="area"><section id="lista" aria-label="Processos cadastrados"></section><section id="det" aria-live="polite"></section></div>
+</main>
+<footer><div class="in"><p style="margin:0 0 8px"><b>© 2026 Rodolfo Ferreira. Todos os direitos reservados.</b> A consulta nesta página é livre. É proibido usar, copiar, modificar, hospedar ou distribuir o Juridicar sem autorização por escrito.</p>Os dados vêm da API Pública do DataJud e do Diário de Justiça Eletrônico Nacional (CNJ), de uso não comercial. O DataJud tem atraso e pode estar incompleto. Processos em segredo de justiça não aparecem. A situação é deduzida dos andamentos e as datas para resposta são calculadas até a confirmação do responsável. <b>Confira prazos nos autos ou com o advogado.</b> · <a href="https://esaj.tjsp.jus.br/cpopg/open.do" target="_blank" rel="noopener">Consulta oficial no e-SAJ</a> · <button class="lk" id="pvB" style="padding:0;margin:0">Privacidade e fontes</button> · <button class="lk" data-tu type="button" style="padding:0;margin:0">Termo de uso e aviso legal</button></div></footer>
+
+<dialog id="dlg" aria-labelledby="dt"><form method="dialog" id="cf"><h2 id="dt">Conexão</h2>
+<p id="ci"></p>
+<div id="cuD"><label for="cu">Endereço (termina em /exec)</label><input id="cu" class="mono" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec"></div>
+<label for="cs">Código de acesso</label><input id="cs" type="password" autocomplete="off">
+<p id="cm" role="alert" style="margin-top:12px;font-weight:500"></p>
+<div class="ac"><button class="bt" id="cOk" value="x">Entrar</button><button class="bt g" type="button" id="cSair">Sair deste navegador</button><button class="bt g" type="button" id="cLoc">Usar sem planilha</button><button class="bt g" type="button" id="cDem">Ver exemplos</button><button class="bt g" type="button" id="cX">Fechar</button></div>
+<div id="mail"><h3>Aviso por e-mail</h3><p>A planilha consulta os andamentos a cada 8 horas, mesmo com esta página fechada, e avisa quando a situação de um processo mudar.</p>
+<label for="ce">E-mail que recebe os avisos</label><input id="ce" type="email" autocomplete="email" placeholder="nome@exemplo.com"><div class="ac"><button class="bt g" type="button" id="cE">Salvar e enviar teste</button></div><p id="em" role="status" style="margin-top:10px;font-weight:500"></p></div>
+<div id="op"><h3>Consulta aberta</h3><label class="ck"><input type="checkbox" id="oa"> Mostrar aos visitantes os andamentos do DataJud</label><p class="mut" style="font-size:14px">O termo de uso do DataJud veda distribuir informações da API. Ligue só se tiver o aval do CNJ ou parecer nesse sentido.</p>
+<label class="ck"><input type="checkbox" id="on"> Não listar processos: o visitante precisa digitar o número</label><p class="mut" style="font-size:14px">Ligado de início porque o responsável é advogado: o Código de Ética da OAB (art. 42, IV) veda divulgar listas de clientes e demandas.</p>
+<div class="ac"><button class="bt g" type="button" id="oS">Salvar opções</button></div><p id="om" role="status" style="margin-top:10px;font-weight:500"></p></div>
+<div id="tc"><h3>Trocar o código</h3><label for="nc">Código novo (pelo menos 10 caracteres)</label><input id="nc" type="password" autocomplete="new-password"><div class="ac"><button class="bt g" type="button" id="cN">Trocar código</button></div><p id="nm" role="status" style="margin-top:10px;font-weight:500"></p></div>
+<p id="cSem" class="mut" style="margin-top:16px;font-size:14px">Sem planilha, não há aviso por e-mail: os processos ficam neste navegador e só as publicações do DJEN são consultadas: os andamentos do DataJud dependem do Apps Script.</p></form></dialog>
+<dialog id="dk" aria-labelledby="dkt"><form id="kF"><h2 id="dkt">Contagem dos prazos</h2>
+<label for="kt">Tipo de processo</label><select id="kt"></select><p id="kx" class="mut" style="margin:8px 0 0"></p>
+<div id="kp"><label for="ku">Como contar</label><select id="ku"><option value="1">Só dias úteis</option><option value="0">Dias corridos</option></select><label class="ck"><input type="checkbox" id="kf"> Considerar feriados e dias sem expediente do TJSP</label><label class="ck"><input type="checkbox" id="kr"> Parar a contagem de 20/12 a 20/01</label></div>
+<h3>Feriados do foro</h3><p id="kfo"></p>
+<label for="km">Dias sem expediente neste foro</label><textarea id="km" rows="3" placeholder="13/06"></textarea><label for="kn">Feriados da lista geral em que este foro funciona</label><textarea id="kn" rows="2" placeholder="Deixe vazio se não houver"></textarea>
+<p id="ke" class="pz" role="alert"></p><div class="ac"><button class="bt">Guardar</button><button class="bt g" type="button" id="kX">Cancelar</button></div></form></dialog>
+<dialog id="dw" aria-labelledby="dwt"><form id="wF"><h2 id="dwt">Contato</h2>
+<label for="wn">Nome</label><input id="wn" maxlength="80" required autocomplete="off"><label for="wt">Tipo</label><select id="wt"><option value="cliente">Cliente</option><option value="advogado">Advogado</option><option value="equipe">Equipe</option></select>
+<label for="wm">E-mail</label><input id="wm" type="email" maxlength="120" autocomplete="off" placeholder="nome@exemplo.com"><label for="wf">WhatsApp com DDD</label><input id="wf" type="tel" inputmode="tel" autocomplete="off" placeholder="(11) 91234-5678">
+<label class="ck"><input type="checkbox" id="wa"> Autorizou receber avisos por WhatsApp</label>
+<label class="ck"><input type="checkbox" id="wb"> Autorizou receber avisos por e-mail</label>
+<div id="wad"><label for="wd">Data da autorização</label><input id="wd" type="date"><label for="wc">Como autorizou</label><input id="wc" maxlength="120" placeholder="Mensagem, contrato, termo assinado"></div>
+<h3>Processos vinculados</h3><p class="mut" style="font-size:14px">O contato só recebe avisos dos processos marcados.</p><div id="wp"></div>
+<p id="we" class="pz" role="alert"></p><div class="ac"><button class="bt">Guardar</button><button class="bt g" type="button" id="wX">Cancelar</button></div></form></dialog>
+<dialog id="dr" aria-labelledby="drt"><form id="rF"><h2 id="drt">Quem envia</h2><label for="rn">Nome que assina a mensagem</label><input id="rn" maxlength="80" required autocomplete="off"><label for="rf">Função</label><select id="rf"><option>Advogado responsável</option><option>Advogada responsável</option><option>Membro da equipe</option></select>
+<label for="ro">Inscrição na OAB (se houver)</label><input id="ro" maxlength="30" autocomplete="off" placeholder="OAB/SP 000.000"><div class="ac"><button class="bt">Guardar</button><button class="bt g" type="button" id="rX">Cancelar</button></div></form></dialog>
+<dialog id="dl" aria-labelledby="dlt"><form id="clG" novalidate><h2 id="dlt">Novo cliente</h2>
+<label for="clN">Nome do cliente</label><input id="clN" maxlength="80" autocomplete="off"><label for="clR">Número do processo</label><input id="clR" class="mono" inputmode="numeric" autocomplete="off" placeholder="0000000-00.0000.8.26.0000">
+<label for="clT">Tipo de ação</label><input id="clT" list="cltl" maxlength="80" autocomplete="off" placeholder="Indenização, cobrança, execução"><datalist id="cltl"></datalist>
+<label for="clV">Valor da causa (R$)</label><input id="clV" inputmode="decimal" autocomplete="off" placeholder="10.000,00"><label for="clP">Porcentagem cobrada (%)</label><input id="clP" inputmode="decimal" autocomplete="off" placeholder="30">
+<label for="clF">Telefone para contato</label><input id="clF" type="tel" inputmode="tel" autocomplete="off" placeholder="(11) 91234-5678"><label for="clM">E-mail</label><input id="clM" type="email" maxlength="120" autocomplete="off" placeholder="nome@exemplo.com">
+<p class="mut" style="font-size:14px;margin:12px 0 0">Ao guardar, o processo entra no acompanhamento e é consultado. Processo em segredo de justiça não é aceito. Para enviar avisos ao cliente, registre a autorização na aba Contatos.</p>
+<p id="clE" class="pz" role="alert" style="margin-top:10px"></p><div class="ac"><button class="bt">Guardar</button><button class="bt g" type="button" id="clX">Cancelar</button></div></form></dialog>
+<dialog id="df" aria-labelledby="dft"><form id="fF" novalidate><h2 id="dft">Novo lançamento</h2>
+<label for="fa">Advogado</label><input id="fa" list="fal" maxlength="80" autocomplete="off"><datalist id="fal"></datalist>
+<label for="fn">Número do processo</label><input id="fn" class="mono" list="fnl" inputmode="numeric" autocomplete="off" placeholder="0000000-00.0000.8.26.0000"><datalist id="fnl"></datalist><p class="mut" style="font-size:14px;margin:4px 0 0">Se o processo está em Clientes, o nome, o valor e a porcentagem vêm preenchidos.</p><label for="fc">Nome do cliente</label><input id="fc" maxlength="120" autocomplete="off">
+<label for="fv">Valor da causa (R$)</label><input id="fv" inputmode="decimal" autocomplete="off" placeholder="10.000,00"><label for="fpc">Porcentagem cobrada (%)</label><input id="fpc" inputmode="decimal" autocomplete="off" placeholder="30">
+<label for="fsv">Sucumbência (% do valor da causa, se houver)</label><input id="fsv" inputmode="decimal" autocomplete="off" placeholder="10">
+<p id="pf2" aria-live="polite"></p><p id="fe" class="pz" role="alert" style="margin-top:10px"></p><div class="ac"><button class="bt">Guardar</button><button class="bt g" type="button" id="fX">Cancelar</button></div></form></dialog>
+<dialog id="dq" aria-labelledby="dqt"><form id="qF" novalidate><h2 id="dqt">WhatsApp de envio</h2><p>É o número da equipe que envia os avisos. Só quem tem o código vê. Ele serve de lembrete: a página não escolhe nem confere qual WhatsApp está conectado no aparelho.</p><label for="qn">Número com DDD</label><input id="qn" type="tel" inputmode="tel" autocomplete="off"><p id="qe" class="pz" role="alert"></p>
+<div class="ac"><button class="bt">Guardar</button><button class="bt g" type="button" id="qX">Cancelar</button></div></form></dialog>
+<dialog id="dg" aria-labelledby="dgt"><form id="gF"><h2 id="dgt">Modelo da mensagem</h2><p>O mesmo modelo vale para e-mail e WhatsApp. Os campos entre chaves são preenchidos em cada envio: {processo}, {situacao}, {datas}, {link}, {remetente}, {funcao} e {oab}.</p><label for="gt">Texto</label><textarea id="gt" rows="16" maxlength="3000"></textarea><p id="ge" class="pz" role="alert"></p>
+<div class="ac"><button class="bt">Guardar modelo</button><button class="bt g" type="button" id="gP">Voltar ao original</button><button class="bt g" type="button" id="gX">Cancelar</button></div></form></dialog>
+<dialog id="dm" aria-labelledby="dmt"><h2 id="dmt">Enviar aviso</h2><div id="mcd"><label for="mc">Para</label><select id="mc"></select></div><p id="mi" style="margin-top:10px"></p><div id="mf"></div><div id="mnd"><label for="mn">Início do processo (opcional)</label><input id="mn" type="date"><p class="mut" style="font-size:14px;margin:4px 0 0">Data de distribuição que consta nos autos. Sem ela, a duração usa o ano do número do processo.</p></div><label for="mq">Quem envia</label><select id="mq"></select><label for="ms">Resumo da situação</label><textarea id="ms" rows="3" maxlength="600"></textarea><p class="mut" style="font-size:14px;margin:4px 0 0">Vem das publicações do DJEN. Ajuste com as suas palavras, sem nomes das partes. Mudar este campo refaz a mensagem abaixo.</p><label for="ma">Assunto do e-mail</label><input id="ma" maxlength="150"><label for="mt">Mensagem (você pode editar)</label><textarea id="mt" rows="14"></textarea><p class="mut" style="font-size:14px;margin:4px 0 0">O texto entre asteriscos, como *Resumo:*, chega em negrito.</p>
+<p class="mut" style="font-size:14px;margin-top:8px">Confira o destinatário e o texto. O e-mail sai na hora, pela conta Google da planilha. O WhatsApp abre com o texto pronto, e você toca em enviar.</p><p id="me" class="pz" role="alert"></p><p id="mw" style="margin-top:10px"></p><div class="ac"><button class="bt" type="button" id="mO">Abrir no WhatsApp</button><button class="bt" type="button" id="mE">Enviar e-mail</button><button class="bt g" type="button" id="mX">Cancelar</button></div></dialog>
+<dialog id="dz" aria-labelledby="dzt"><form method="dialog" id="zf"><h2 id="dzt">Prazo ou data</h2><p id="zi"></p>
+<label for="zd">Data</label><input id="zd" type="date" required><div id="zdd"><label for="zk">Tipo</label><select id="zk"><option value="prazo">Prazo para resposta</option><option value="outra">Audiência, reunião ou outra data</option></select><label for="zt">Descrição</label><input id="zt" maxlength="80" placeholder="Contestação, réplica, audiência"></div>
+<label for="zn">Providência (o que você vai fazer)</label><textarea id="zn" rows="3" maxlength="400" placeholder="Pedir documentos ao cliente, redigir a réplica"></textarea>
+<div class="ac"><button class="bt">Guardar</button><button class="bt g" type="button" id="zX">Cancelar</button></div></form></dialog>
+<dialog id="tu" aria-labelledby="tut"><h2 id="tut">Termo de uso e aviso legal</h2><p>Versão de 22/12/2026. Ao usar o Juridicar, você declara estar ciente dos pontos abaixo.</p>
+<h3>1. Finalidade</h3><p>O Juridicar é uma ferramenta particular de organização e consulta informativa de processos públicos do TJSP. Não é serviço do Tribunal de Justiça, do CNJ nem de outro órgão público, e não tem vínculo, convênio ou aprovação deles.</p>
+<h3>2. Sites oficiais e autos prevalecem</h3><p>O correto é consultar os sites oficiais e os autos antes de qualquer decisão ou providência. Se houver diferença, vale o que consta neles. O conteúdo desta página não é certidão, não tem valor de prova e não substitui citação, intimação ou publicação oficial.</p>
+<h3>3. Sem garantia de veracidade</h3><p>Os dados vêm de fontes de terceiros (DataJud e DJEN) e são resumidos automaticamente. Podem estar errados, incompletos, desatualizados ou indisponíveis. A plataforma não garante a veracidade, a exatidão, a atualização nem a integridade deles.</p>
+<h3>4. Prazos e datas são estimativas</h3><p>O cálculo pode não considerar feriado local, suspensão, prazo em dobro, forma de intimação ou particularidade do caso. Mesmo a data marcada como confirmada foi confirmada por uma pessoa, e não pelo tribunal. Não perca um prazo por confiar só nesta página: confira nos autos.</p>
+<h3>5. Não é orientação jurídica</h3><p>As informações não são parecer nem consulta jurídica. Usar a página ou receber um aviso não cria, por si só, relação entre advogado e cliente. Para o seu caso, fale com um advogado.</p>
+<h3>6. Responsabilidade pelo uso</h3><p>Quem usa os dados responde pelo uso que faz deles e pelas decisões que toma. Na medida permitida em lei, o titular não responde por prejuízo que venha do uso dos dados, de erro ou atraso das fontes, da falta de conferência nos sites oficiais ou de falha e indisponibilidade da página, das fontes, do e-mail ou do WhatsApp.</p>
+<h3>7. Uso adequado</h3><p>É proibido usar os dados para fim ilícito, discriminação, perseguição, exposição de pessoas ou exploração comercial, tentar identificar pessoas a partir dos resumos, extrair dados em massa ou tentar burlar o código de acesso.</p>
+<h3>8. Segredo de justiça</h3><p>A plataforma não trabalha com processos em segredo de justiça. A detecção é automática e pode falhar. Se encontrar um caso, não divulgue e avise o responsável: <b data-ct></b>.</p>
+<h3>9. Avisos por e-mail e WhatsApp</h3><p>São uma cortesia informativa. Podem atrasar, não chegar ou deixar de ser enviados, e a falta de aviso não significa que o processo ficou parado.</p>
+<h3>10. Limites deste termo</h3><p>Este termo não afasta direitos que a lei garante, como os da Lei Geral de Proteção de Dados e os do consumidor, nem os deveres profissionais do advogado com seus clientes. Aplica-se a lei brasileira.</p>
+<h3>11. Direitos autorais e mudanças</h3><p>© 2026 Rodolfo Ferreira. Todos os direitos reservados. A consulta é livre; qualquer outro uso da plataforma depende de autorização por escrito. Este termo pode mudar, e vale a versão publicada nesta página.</p>
+<div class="ac"><button class="bt" type="button" id="tuX">Fechar</button></div></dialog>
+<dialog id="pv" aria-labelledby="pvt"><h2 id="pvt">Privacidade e fontes</h2>
+<p>Esta página não é um serviço do Tribunal de Justiça nem do CNJ e não substitui a consulta oficial.</p>
+<h3>O que é tratado e para quê</h3><p>Número, classe, assunto, vara, andamentos e resumos padronizados das publicações de processos públicos do TJSP, para acompanhar processos e organizar prazos. O texto das publicações é lido para montar o resumo e descartado: nomes, documentos e outros dados pessoais dele não são guardados nem exibidos. Para o conteúdo completo, a página leva ao site oficial. A LGPD permite usar dados de acesso público com respeito à finalidade, à boa-fé e ao interesse público que justificaram a divulgação (art. 7º, §§ 3º e 7º).</p>
+<h3>O que não aparece na consulta aberta</h3><p>Processos em segredo de justiça ou com sinal de sigilo e as anotações do responsável.</p>
+<h3>Contatos que recebem avisos</h3><p>Nome, telefone, e-mail, autorização e processos vinculados de quem aceitou receber avisos. Só o responsável vê. O envio passa pelo WhatsApp ou pelo Gmail, e a pessoa pode parar de receber quando quiser.</p>
+<h3>Clientes</h3><p>Nome, processo, tipo de ação, valor da causa, porcentagem cobrada, telefone e e-mail, para a equipe acompanhar o processo e falar com o cliente. Só quem tem o código vê, e nada disso aparece na consulta aberta.</p>
+<h3>Finanças</h3><p>Nome do advogado e do cliente, número do processo e valores de honorários, para controle interno da equipe. Só quem tem o código vê, e nada disso aparece na consulta aberta nem nos avisos.</p>
+<h3>Onde ficam</h3><p>Na planilha Google do responsável, até ele excluir o processo. O código de acesso e o tema ficam só no navegador. A página não usa cookies de publicidade nem conta visitas. As fontes de letra vêm do Google, que recebe o endereço IP de quem abre a página.</p>
+<h3>Seus direitos</h3><p>Para pedir confirmação, correção ou retirada de dados: <b id="pvc"></b>. Para corrigir o processo em si, procure a vara.</p>
+<div class="ac"><button class="bt" type="button" id="pvX">Fechar</button></div></dialog>
+<dialog id="dc" aria-labelledby="dct"><form method="dialog" id="pf"><h2 id="dct">Resumir decisão</h2><p>Use quando a decisão não vier do DJEN: cole aqui o texto. Ele é lido neste navegador para montar o resumo e não é guardado.</p>
+<label for="pd">Data em que saiu no diário</label><input id="pd" type="date" required><label for="pt">Tipo</label><select id="pt"><option>Sentença</option><option>Decisão</option><option>Despacho</option><option>Acórdão</option><option>Ato ordinatório</option></select>
+<label for="px">Texto</label><textarea id="px" rows="8" required></textarea><div class="ac"><button class="bt">Resumir e guardar</button><button class="bt g" type="button" id="pX">Cancelar</button></div></form></dialog>
+
+<script id="logica">
+/* ================= regras: número, datas, situação e resumo ================= */
+const dig=s=>String(s||'').replace(/\D/g,'');
+const masc=n=>n.replace(/^(\d{7})(\d\d)(\d{4})(\d)(\d\d)(\d{4})$/,'$1-$2.$3.$4.$5.$6');
+const mod97=s=>[...s].reduce((r,c)=>(r*10+ +c)%97,0);
+function erroNumero(n){
+ if(n.length!==20)return`O número deve ter 20 dígitos; você digitou ${n.length}.`;
+ if(n.slice(13,16)!=='826')return'Este piloto atende só o TJSP: o número precisa conter “.8.26.”.';
+ if(mod97(n.slice(0,7)+n.slice(9)+n.slice(7,9))!==1)return'O dígito verificador não confere. Revise o número.';
+ return''}
+const dia=d=>{const m=dig(d).slice(0,8);return m.length===8?m:''};          // aceita 20250131000000 e 2025-01-31T...
+const br=d=>{const m=dia(d);return m?`${m.slice(6)}/${m.slice(4,6)}/${m.slice(0,4)}`:'data não informada'};
+const dias=(d,h=new Date())=>{const m=dia(d);return m?Math.max(0,Math.round((Date.UTC(h.getFullYear(),h.getMonth(),h.getDate())-Date.UTC(+m.slice(0,4),m.slice(4,6)-1,+m.slice(6)))/864e5)):null};
+const ha=n=>n===null?'':n===0?'hoje':n===1?'há 1 dia':`há ${n} dias`;
+const GR={G1:'1º grau',G2:'2º grau',JE:'Juizado Especial',TR:'Turma Recursal',SUP:'Tribunal superior'};
+const ordem=(a,b)=>String(b.data).localeCompare(String(a.data));
+const sem=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+// [padrão no nome do andamento, situação resultante]. A primeira regra que combinar vale.
+const REGRAS=[
+ [/desarquiv|reativac/,'Em andamento'],[/arquivamento|baixa definitiva/,'Arquivado'],[/transito em julgado/,'Transitado em julgado'],
+ [/(levantamento|cessacao|fim).*(suspens|sobrest)/,'Em andamento'],[/suspens|sobrestamento/,'Suspenso'],
+ [/grau de recurso|recebimento de recurso|interposicao de recurso|recurso .*recebido/,'Em fase de recurso'],
+ [/provimento|conhecimento de recurso|recurso prejudicado|negacao de seguimento/,'Recurso julgado'],
+ [/procedencia|extincao|homologacao de transacao|ausencia d(e|as) (condicoes|pressupostos)|desistencia|perempcao|litispendencia|coisa julgada|abandono da causa/,'Sentenciado']];
+const DEC=/decisao|despacho|mero expediente|liminar|tutela|julgamento|acolhimento|rejeicao|determinacao|concessao|denegacao/;
+const nomeC=m=>m.nome+(m.complemento?' – '+m.complemento:'');
+const regra=m=>{const t=sem(nomeC(m));const r=REGRAS.find(r=>r[0].test(t));return r?r[1]:''};
+const relevante=m=>!!regra(m)||DEC.test(sem(m.nome))||/distribuicao|audiencia|citacao/.test(sem(m.nome));
+function situacaoGrau(l){ // l: andamentos de um grau
+ let s='Em andamento',q=null,con=null;
+ for(const m of [...l].sort((a,b)=>-ordem(a,b))){const r=regra(m),t=sem(m.nome);if(r){s=r;q=m}
+  if(/^conclus/.test(t))con=m;else if(r||DEC.test(t))con=null}
+ return{s,q,concluso:con}}
+function situacao(p){
+ const g={};for(const m of p.movs)(g[m.grau]=g[m.grau]||[]).push(m);
+ const r=Object.fromEntries(Object.entries(g).map(([k,l])=>[k,situacaoGrau(l)]));
+ if(!p.movs.length)return{s:p.pubs.length?'Com publicações':'Sem dados',graus:r};
+ const base=r.G1||r.JE,out=Object.entries(r).filter(([k])=>k!=='G1'&&k!=='JE');
+ let e=base||out[0][1];
+ // baixa no 2º grau só devolve os autos à origem: não encerra o processo
+ if(base&&!['Arquivado','Transitado em julgado'].includes(base.s))for(const[,x]of out){
+  if(x.q&&x.s!=='Arquivado'&&(!e.q||ordem(x.q,e.q)<0))e=x;
+  else if(!x.q&&(!e.q||ordem(g[out[0][0]].slice().sort(ordem)[0],e.q)<0))e={...x,s:'Em fase de recurso'}}
+ return{...e,graus:r}}
+/* ---------- ficha da publicação ----------
+ * O texto é lido uma vez, na memória, e descartado. O que se guarda e mostra são só estas frases padronizadas,
+ * números de dias e sinais de sim ou não. Assim, nome e dado pessoal do texto não entram na ferramenta. */
+const ATOS=[[/\breplica\b|sobre a contestacao/,'apresentar réplica'],[/contrarraz/,'apresentar contrarrazões'],[/(apresent|oferec)\w* (a )?(contestacao|defesa|resposta)|\bcontestar\b|citad[oa].{0,60}(contest|defesa|resposta)/,'apresentar contestação ou defesa'],
+ [/memoriais|alegacoes finais/,'apresentar alegações finais'],[/especifi\w*.{0,40}provas|provas que pretend/,'especificar provas'],[/quesitos|assistentes? tecnic/,'indicar assistente técnico e quesitos'],[/\blaudo\b/,'manifestar-se sobre o laudo pericial'],
+ [/calculos?\b/,'manifestar-se sobre os cálculos'],[/embargos de declaracao|embargos declaratorios/,'manifestar-se sobre os embargos de declaração'],[/emend\w*/,'emendar a petição inicial'],[/recolh\w*.{0,60}(custas|taxa|preparo|despesas|diligencia)|(custas|taxa|preparo).{0,40}recolh/,'recolher custas ou despesas'],
+ [/hipossuficiencia|gratuidade|justica gratuita/,'comprovar o direito à gratuidade'],[/(pagamento|pagar|pague|deposit\w+)\b/,'pagar ou depositar valor'],[/impugna/,'apresentar impugnação'],[/representacao processual|procuracao/,'regularizar a procuração'],[/endereco/,'informar endereço'],
+ [/proposta de (acordo|honorarios)/,'manifestar-se sobre a proposta'],[/\bjunt(e|ar|em|ada)\b|\bapresent\w+ (os |o |a |as )?documento/,'juntar documentos'],[/andamento|prosseguimento/,'dar andamento ao processo'],[/manifest|\bdiga(m)?\b/,'manifestar-se'],[/cumpr(a|ir|imento)/,'cumprir a determinação']];
+const RES=[[/(julgo|julgar|julgou|julgaram|julga-se) parcialmente procedente|procedentes? em parte|parcial procedencia|parcialmente procedentes?/,'pedido parcialmente procedente'],[/\bimprocedentes?\b/,'pedido improcedente'],[/\bprocedentes?\b/,'pedido procedente'],
+ [/homolog\w+.{0,90}(acordo|transacao)/,'acordo homologado'],[/homolog\w+.{0,60}desistencia/,'desistência homologada'],[/sem (resolucao|julgamento) d[oe] merito/,'processo extinto sem análise do mérito'],
+ [/(deram|dou|dar|deu|da-se) parcial provimento|provimento parcial|parcialmente provid/,'recurso provido em parte'],[/(negaram|nego|negar|negou|nega-se) (o |se )?provimento|\bdesprovid|nao provid/,'recurso não provido'],[/(deram|dou|dar|deu|da-se) provimento|\brecurso provido/,'recurso provido'],[/nao (conheco|conheceram|conhecer|conhecido)/,'recurso não conhecido'],
+ [/rejeit\w+ (os |as |a |o )?(embargos|preliminar|impugnacao|excecao)/,'embargos, preliminar ou impugnação rejeitados'],[/acolh\w+ (parcialmente )?(os |as |a |o )?(embargos|preliminar|impugnacao|excecao)/,'embargos, preliminar ou impugnação acolhidos'],
+ [/\bindefir|\bindeferi/,'pedido indeferido'],[/(^|[^n])\bdefir|\bdeferi|\bconcedo\b/,'pedido deferido'],[/designo.{0,60}audiencia|audiencia (designada|para o dia)/,'audiência designada'],[/perici\w+.{0,60}(nomeio|defiro)|nomeio.{0,60}perit/,'perícia determinada'],[/suspend(o|a-se)|sobrest/,'processo suspenso'],[/arquivem-se|ao arquivo/,'arquivamento determinado'],[/tornem? conclusos/,'autos voltam ao juiz']];
+const EVT=[[/cancelad|cancelo|cancele|retirad[ao] de pauta|redesign\w+ .{0,40}(anterior|antes)|deixa de se realizar/,'data possivelmente cancelada ou alterada'],[/conciliacao|mediacao/,'audiência de conciliação ou mediação'],[/instrucao/,'audiência de instrução'],[/audiencia/,'audiência'],
+ [/sessao|julgamento (virtual|presencial|telepresencial)|pauta/,'sessão de julgamento'],[/perici|perito|exame/,'perícia'],[/leilao|praca|hasta/,'leilão'],[/\bate\b|vencimento|prazo final|data.?limite/,'data-limite citada na publicação'],[/./,'data citada na publicação']];
+const MESES='janeiro fevereiro marco abril maio junho julho agosto setembro outubro novembro dezembro'.split(' ');
+function achaDatas(texto,disp){ // só datas a partir da publicação: as passadas costumam ser fatos ou nascimento
+ const t=sem(String(texto||'')).replace(/\s+/g,' '),o=[],falta=[],vistas=[];
+ const dm=(a,m,d)=>{const x=`${a}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;return m>=1&&m<=12&&!isNaN(Date.parse(x+'T12:00:00Z'))&&soma(x,0)===x?x:''};
+ for(const m of t.matchAll(/\b(\d{1,2})(?:[\/.](\d{1,2})[\/.](\d{4}|\d{2})\b|[o\u00ba\u00b0]? de ([a-z]+)(?: de|,)? (\d{4})\b)/g)){
+  const mes=m[2]?+m[2]:MESES.indexOf(m[4])+1;if(!mes)continue;const a=m[2]?(m[3].length===2?'20'+m[3]:m[3]):m[5],d=dm(a,mes,+m[1]),ini=Math.max(0,m.index-110);
+  // contexto: do fim da data anterior ou do período até esta data
+  let c=t.slice(ini,m.index);const p=c.search(/[.;] [^.;]*$/);if(p>=0)c=c.slice(p+1);const dep=t.slice(m.index+m[0].length,m.index+m[0].length+70),ev=EVT.find(e=>e[0].test(c+' '))[1];
+  if(!d){if(ev!=='data citada na publicação')falta.push(ev);continue}
+  vistas.push(ev);if(disp&&d<disp)continue;
+  const h=dep.match(/^[^.;]{0,25}?\b(\d{1,2}) ?(?:h|:|horas)(?: ?(\d{2}))?/),hr=h&&+h[1]<24&&+(h[2]||0)<60?`${h[1].padStart(2,'0')}:${h[2]||'00'}`:'';
+  if(!o.some(x=>x.d===d&&x.t===ev))o.push({d,h:hr,t:ev})}
+ for(const[re,n]of[[/(re)?(design|agend|marc)\w*.{0,60}audiencia|audiencia.{0,60}(re)?(design|agend|marc)\w*/,'audiência'],[/(design|agend|marc)\w*.{0,60}perici|perici\w*.{0,40}(design|agend|marc)\w*/,'perícia'],[/(design|agend|marc)\w*.{0,60}leilao|leilao.{0,40}(design|marc)\w*/,'leilão']])
+  if(re.test(t)&&!vistas.some(v=>v.startsWith(n)||v.startsWith('data possivelmente')))falta.push(n);
+ return{datas:o.slice(0,8),semData:[...new Set(falta)].slice(0,4)}}
+const acha=(L,t,n=3)=>L.filter(x=>x[0].test(t)).map(x=>x[1]).slice(0,n);
+const listaE=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' e '+l[l.length-1];
+const novo=(p,x)=>!!(p.lido&&x.visto>p.lido);
+const novos=p=>[...p.movs,...p.pubs].filter(x=>novo(p,x)).length;
+const situTxt=p=>{const s=situacao(p);return s.s+(s.concluso?' (concluso)':'')};
+/* ---------- datas para resposta ----------
+ * Disponibilização no DJEN > publicação no 1º dia útil seguinte > prazo começa no 1º dia útil depois dela (CPC, art. 224).
+ * O calendário depende do tipo de processo (TIPOS) e do foro (feriados que o usuário inclui).
+ * Na dúvida sobre suspensão, o tipo automático usa a contagem que vence antes.
+ * Dias sem expediente de 2027: Provimento CSM 2.850/2026. ATUALIZE a lista quando sair o de 2028. */
+const TIPOS={
+ civ:{n:'Cível, família, fazenda ou juizado cível',uteis:true,fer:true,rec:true,lei:'CPC, arts. 219 e 220'},
+ pen:{n:'Criminal, com suspensão no fim do ano',uteis:false,fer:true,rec:true,lei:'CPP, arts. 798 e 798-A'},
+ jec:{n:'JECRIM (Juizado Especial Criminal)',uteis:false,fer:true,rec:true,lei:'CPP, arts. 798 e 798-A'},
+ urg:{n:'Criminal com réu preso, Maria da Penha ou urgente',uteis:false,fer:true,rec:false,lei:'CPP, arts. 798 e 798-A, exceções'},
+ inf:{n:'Infância e Juventude (ECA)',uteis:false,fer:true,rec:false,lei:'ECA, art. 152, § 2º'},
+ pers:{n:'Personalizado',uteis:true,fer:true,rec:true,lei:''}};
+const FERIADOS=new Set('01-01 04-21 05-01 07-09 09-07 10-12 11-02 11-15 11-20 12-08 12-25'.split(' '));
+const SEM_EXPEDIENTE=new Set('2026-10-28 2026-12-07 2027-02-08 2027-02-09 2027-03-25 2027-03-26 2027-05-27 2027-05-28 2027-09-06 2027-10-11 2027-10-28 2027-11-01'.split(' '));
+const iso=d=>{const m=dia(d);return m?`${m.slice(0,4)}-${m.slice(4,6)}-${m.slice(6)}`:''};
+const soma=(d,n)=>new Date(Date.parse(d+'T12:00:00Z')+n*864e5).toISOString().slice(0,10);
+const hojeIso=()=>{const h=new Date();return`${h.getFullYear()}-${String(h.getMonth()+1).padStart(2,'0')}-${String(h.getDate()).padStart(2,'0')}`};
+const recesso=(d,fim)=>{const m=d.slice(5);return m>='12-20'||m<=fim};
+const tem=(l,d)=>!!l&&(l.includes(d)||l.includes(d.slice(5)));
+const util=(d,c=TIPOS.civ)=>{if([0,6].includes(new Date(d+'T12:00:00Z').getUTCDay())||tem(c.mais,d)||c.rec&&recesso(d,'01-06'))return false;
+ return tem(c.menos,d)||!c.fer||!FERIADOS.has(d.slice(5))&&!SEM_EXPEDIENTE.has(d)};
+const parado=(d,c)=>c.rec&&recesso(d,'01-20');
+const corre=(d,c)=>util(d,c)&&!parado(d,c);
+function detalhaPrazo(disp,n,corridos,c=TIPOS.civ){corridos=corridos||!c.uteis;
+ let d=soma(disp,1);while(!util(d,c))d=soma(d,1);const pub=d;           // publicação
+ do d=soma(d,1);while(!corre(d,c));const ini=d;                          // 1º dia do prazo
+ for(let i=1;i<n;i++)do d=soma(d,1);while(corridos?parado(d,c):!corre(d,c));
+ while(!corre(d,c))d=soma(d,1);return{pub,ini,fim:d}}
+const calculaPrazo=(...a)=>detalhaPrazo(...a).fim;
+const EXT={um:1,dois:2,tres:3,cinco:5,oito:8,dez:10,quinze:15,vinte:20,trinta:30,quarenta:40,sessenta:60,noventa:90};
+function frase(t,i){ // período do texto em que o prazo aparece; usado só para reconhecer o ato pedido
+ let a=0;for(const m of t.slice(0,i).matchAll(/[.;!?] (?=[A-ZÀ-Ú0-9])/g))a=m.index+2;
+ const f=t.slice(i).search(/[.;!?]( [A-ZÀ-Ú0-9]|$)/);return t.slice(a,f<0?t.length:i+f+1)}
+const atosDe=t=>{const l=acha(ATOS,sem(t));return l.length>1?l.filter(x=>!['manifestar-se','cumprir a determinação','dar andamento ao processo'].includes(x)):l};
+function achaPrazos(t){ // prazos em dias escritos no texto; ignora suspensão do processo por prazo
+ const orig=String(t||'').normalize('NFC').replace(/\s+/g,' ');t=sem(orig);const o=[];
+ for(const m of t.matchAll(/\b(?:prazo:?(?: [a-z]+){0,4}?(?: de)?|em|dentro de) (?:ate )?(\d{1,3}|[a-z]+)(?: ?\([^)]{1,25}\))? dias( corridos)?/g)){
+  const n=+m[1]||EXT[m[1]];if(!n||n>120||/suspen|sobrest|validade|afastad/.test(t.slice(Math.max(0,m.index-60),m.index)))continue;
+  if(!o.some(x=>x.n===n))o.push({n,corridos:!!m[2],atos:atosDe(frase(orig,m.index))})}
+ return o.sort((a,b)=>a.n-b.n)}
+const emHoras=t=>/\b(prazo|em|dentro)\b.{0,25}\b\d{1,3} ?(\([^)]{1,25}\) ?)?horas\b/.test(sem(String(t||'')));
+function fichar(texto,disp){const dt=achaDatas(texto,iso(disp)),t=sem(String(texto||'')).replace(/\s+/g,' ');
+ // resultado: lê só a parte dispositiva, quando existe, para não pegar decisões narradas no relatório
+ const k=Math.max(...['ante o exposto','diante do exposto','pelo exposto','isto posto','posto isso','isso posto','ex positis','em face do exposto','ante ao exposto'].map(x=>t.lastIndexOf(x)));let res=acha(RES,k>0?t.slice(k):t,4);if(res.includes('pedido parcialmente procedente')||res.includes('pedido improcedente'))res=res.filter(x=>x!=='pedido procedente');if(res.includes('recurso provido em parte'))res=res.filter(x=>x!=='recurso provido');
+ return{prazos:achaPrazos(texto).slice(0,6),horas:emHoras(texto),inv:/execucao (invertida|inversa)|inversao da execucao/.test(t),atos:atosDe(texto),res,
+  pede:/\b(manifest|especifi|providenci|comprov|junte|emend|regulariz|recolh|cumpra|apresent)/.test(t),sigilo:/segredo de justica|sigilo (processual|dos autos|de justica)|tramita(cao)? em sigilo/.test(t)&&!/(indefir\w*|afast\w*|levant\w*|retir\w*|nao (ha|cabe|se justifica|e caso)).{0,60}(segredo|sigilo)/.test(t),datas:dt.datas,semData:dt.semData}}
+// só aceita números, sinais e frases das listas acima: nada escrito por terceiros passa
+function limpaFicha(f){f=f&&typeof f==='object'?f:{};const so=(l,L)=>(Array.isArray(l)?l:[]).filter(x=>L.some(y=>y[1]===x)).slice(0,4);
+ return{prazos:(Array.isArray(f.prazos)?f.prazos:[]).filter(x=>x&&x.n>0&&x.n<=120).slice(0,6).map(x=>({n:Math.floor(+x.n),corridos:!!x.corridos,atos:so(x.atos,ATOS)})),horas:!!f.horas,inv:!!f.inv,atos:so(f.atos,ATOS),res:so(f.res,RES),pede:!!f.pede,sigilo:!!f.sigilo,
+  datas:(Array.isArray(f.datas)?f.datas:[]).filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&EVT.some(e=>e[1]===x.t)).slice(0,8).map(x=>({d:x.d,h:/^\d\d:\d\d$/.test(x.h)?x.h:'',t:x.t})),semData:so(f.semData,EVT)}}
+/* Execução invertida: o devedor (INSS ou Fazenda) apresenta os cálculos. Sem prazo escrito, conta 60 dias pelo calendário do processo. */
+const DIAS_INV=60,INV_OQUE='Apresentar os cálculos (execução invertida, a cargo do devedor)';
+function prazosDe(x){const l=x.ficha.prazos,inv=!!x.ficha.inv;return{inv,l:inv&&!l.length?[{n:DIAS_INV,corridos:false,atos:[]}]:l}}
+const maiu=t=>t?t[0].toUpperCase()+t.slice(1):'';
+function fichaTxt(x){const f=x.ficha,o=[];if(f.res.length)o.push(maiu(listaE(f.res))+'.');if(f.inv)o.push('Execução invertida: cálculos a cargo do devedor.');
+ for(const z of f.prazos.slice(0,3))o.push(`Prazo de ${z.n} dia${z.n>1?'s':''}${z.corridos?' corridos':''}${z.atos.length?' para '+listaE(z.atos):''}.`);
+ for(const d of f.datas)o.push(`${maiu(d.t)}: ${br(d.d)}${d.h?', às '+d.h:''}.`);
+ if(f.semData.length)o.push(`Cita ${listaE(f.semData)}, mas a data não foi reconhecida: confira no documento oficial.`);
+ if(!f.prazos.length&&f.pede)o.push(`Pede providência${f.atos.length?': '+listaE(f.atos):''}, sem prazo em dias no texto.`);if(f.horas)o.push('Traz prazo em horas.');
+ return o.join(' ')||'Sem decisão ou prazo reconhecido automaticamente.'}
+const ehDecisao=x=>/senten|decis|ac[oó]rd|despach/i.test((x.documento||'')+' '+(x.tipo||''))||x.ficha.res.length>0;
+const classes=p=>sem(p.capas.map(c=>[c.classe,...(c.assuntos||[])].join(' ')).join(' '));
+const penal=p=>/penal|criminal|crime|inquerito|habeas|execucao da pena|termo circunstanciado|maria da penha|medidas protetivas/.test(classes(p))||p.pubs.some(x=>{const o=sem(x.orgao||'');return/criminal|\bjuri\b|violencia domestica/.test(o)&&!/civel/.test(o)});
+const jecrim=p=>/termo circunstanciado|sumarissimo/.test(classes(p))||penal(p)&&(p.capas.some(c=>c.grau==='JE'||c.grau==='TR'||/juizado/.test(sem(c.orgao||'')))||p.pubs.some(x=>/juizado especial criminal|jecrim/.test(sem(x.orgao||''))));
+const infancia=p=>/infracion|adocao|poder familiar|acolhimento institucional|infancia/.test(classes(p));
+function calDe(p){ // calendário escolhido pelo usuário ou deduzido da classe do processo
+ const z=(p.prazos||{}).cal||{},t=TIPOS[z.tipo]?z.tipo:infancia(p)?'inf':jecrim(p)?'jec':penal(p)?'urg':'civ',b=TIPOS[t];
+ return{...b,...(t==='pers'?{uteis:!!z.uteis,fer:!!z.fer,rec:!!z.rec}:{}),tipo:t,auto:!TIPOS[z.tipo]||z.auto===true,semClasse:!p.capas.some(x=>x.classe),mais:z.mais||[],menos:z.menos||[]}}
+const calTxt=c=>`${c.uteis?'só dias úteis':'dias corridos'}, ${c.fer?(c.uteis?'sem contar feriados':'sem começar nem vencer em feriado'):'feriados contam como dia comum'}, ${c.rec?'parado de 20/12 a 20/01':'sem parar no fim do ano'}`;
+function datas(p){ // {id,data,desc,estimado,feito,manual}
+ const z=p.prazos||{},aj=z.ajustes||{},nt=z.notas||{},ft=z.feitos||[],cal=calDe(p),o=[];if(segredoCerto(p))return o;
+ for(const x of p.pubs){const{l,inv}=prazosDe(x),d=iso(x.data);if(!l.length||!d)continue;
+  const id='e'+x.id,c=detalhaPrazo(d,l[0].n,l[0].corridos,cal);o.push({id,data:aj[id]||c.fim,calc:c,disp:d,inv,oque:inv?INV_OQUE:l[0].atos.length?maiu(listaE(l[0].atos)):'Ato não reconhecido: veja no documento oficial',link:x.link,nota:nt[id]||'',estimado:!aj[id],feito:ft.includes(id),
+   desc:`${inv?'Execução invertida: prazo':'Prazo'} de ${l[0].n} dia${l[0].n>1?'s':''}${l[0].corridos?' corridos':''} (${x.documento||x.tipo||'publicação'} de ${br(d)})`,varios:l.length>1})}
+ for(const x of p.pubs)x.ficha.datas.forEach((v,i)=>{const id='v'+x.id+'_'+i,lim=v.t.startsWith('data-limite');o.push({id,data:aj[id]||v.d,evento:true,tipo:lim?'prazo':'outra',desc:maiu(v.t)+(v.h?', às '+v.h:'')+` (${x.documento||x.tipo||'publicação'} de ${br(x.data)})`,link:x.link,nota:nt[id]||'',estimado:!aj[id],feito:ft.includes(id)})});
+ for(const x of z.manual||[])o.push({...x,estimado:false,manual:true,nota:nt[x.id]||'',feito:ft.includes(x.id)});
+ return o.sort((a,b)=>a.data.localeCompare(b.data))}
+// publicação recente que pede ato ou decide, sem prazo escrito: a lei pode fixar o prazo (recurso, embargos), e a página não o presume
+const semPrazo=(p,h=hojeIso())=>{const v=new Set((p.prazos||{}).vistos||[]);return p.pubs.filter(x=>iso(x.data)>=soma(h,-45)&&(/senten|decis|ac[oó]rd/i.test(x.documento||x.tipo||'')||x.ficha.pede)&&!prazosDe(x).l.length&&!v.has(String(x.id)))};
+function proxima(p,h=hojeIso()){const l=datas(p).filter(x=>!x.feito&&x.tipo!=='outra');return l.find(x=>x.data>=h)||l.filter(x=>x.data>=soma(h,-30)).pop()||null}
+const quando=(d,h=hojeIso())=>{const n=Math.round((Date.parse(d)-Date.parse(h))/864e5);return n===0?'hoje':n===1?'amanhã':n>1?`em ${n} dias`:n===-1?'venceu ontem':`venceu há ${-n} dias`};
+const modificado=p=>[...p.movs,...p.pubs].map(x=>iso(x.data)).sort().pop()||'';
+/* ---------- sigilo ----------
+ * segredoCerto(): a plataforma não trabalha com estes: o cadastro é recusado e, se o sinal surgir depois, tudo para
+ *   (CPC, art. 189; ECA, art. 143; CP, art. 234-B; nível de sigilo no DataJud; publicação que cita o segredo).
+ * segredo(): inclui a classe ainda desconhecida, que não aparece para visitantes.
+ * reservado(): inclui também os casos que podem ser sigilosos; o responsável decide depois de conferir. */
+const segredoCerto=p=>{const t=classes(p);
+ return p.capas.some(c=>c.sigilo)?'nível de sigilo informado pelo tribunal':infancia(p)?'infância e juventude':/\balimentos\b|divorcio|separacao (judicial|de corpos|consensual|litigiosa)|\bguarda\b(?! (municipal|civil|metropolitana|portuaria))|uniao estavel|\bcasamento\b|paternidade|filiacao(?! (partidaria|sindical))|regulamentacao de visitas|alienacao parental/.test(t)?'família':
+ /dignidade sexual|estupro|importunacao sexual|exploracao sexual|assedio sexual/.test(t)?'crime contra a dignidade sexual':/medidas? protetivas?/.test(t)?'medida protetiva':
+ p.pubs.some(x=>x.ficha.sigilo)?'a publicação menciona segredo de justiça':''};
+const segredo=p=>segredoCerto(p)||(!p.capas.some(c=>c.classe)?'classe desconhecida, sem como conferir o sigilo':'');
+const MSG_SEGREDO='A plataforma não trabalha com processos em segredo de justiça.';
+const reservado=p=>segredo(p)||(/arbitra(l|gem)/.test(classes(p))?'arbitragem, que pode ser confidencial':/violencia domestica|maria da penha|interdicao|curatela/.test(classes(p)+' '+sem(p.pubs.map(x=>x.orgao||'').join(' ')))?'pode envolver vítima ou pessoa protegida':/familia|infancia/.test(sem([...p.capas,...p.pubs].map(x=>x.orgao||'').join(' ')))?'vara de família ou infância':'');
+const visivel=p=>{if(segredo(p))return false;const v=(p.prazos||{}).publico;return typeof v==='boolean'?v:!reservado(p)};
+const barrado=p=>segredo(p)||(reservado(p)&&!visivel(p)?reservado(p):'');
+// retira documentos e contatos pessoais do texto
+const semDados=t=>String(t||'').replace(/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b(?![\d.-])/g,'[CPF]').replace(/\b(R\.?G\.?|identidade)([^\d]{0,12})[\d.]{5,12}-?[\dXx]?\b/gi,'$1$2[documento]').replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g,'[e-mail]').replace(/\(?\b\d{2}\)?[ -]?9?\d{4}-\d{4}\b/g,'[telefone]');
+let quem='por você';
+/* Duração: data informada pela equipe; sem ela, a do DataJud só quando ajuiz=true (uso interno ou opção ligada);
+ * por último, o ano que faz parte do número único (Resolução CNJ 65/2008). */
+function duracao(p,ajuiz){const d=iso((p.prazos||{}).inicio)||(ajuiz?iso((p.capas.map(c=>dia(c.ajuizamento)).filter(Boolean).sort()[0]||'').replace(/^(\d{4})(\d\d)(\d\d)$/,'$1-$2-$3')):''),h=hojeIso(),pl=(n,s,m)=>n+' '+(n>1?m:s);
+ if(d&&d<=h){let m=(+h.slice(0,4)-+d.slice(0,4))*12+ +h.slice(5,7)-+d.slice(5,7);if(h.slice(8)<d.slice(8))m--;const a=Math.floor(m/12),r=m%12;
+  return`distribuído em ${br(d)}, há ${m<1?'menos de 1 mês':[a&&pl(a,'ano','anos'),r&&pl(r,'mês','meses')].filter(Boolean).join(' e ')}`}
+ const y=+p.numero.slice(9,13),n=+h.slice(0,4)-y;return`iniciado em ${y}, ${n>0?`há cerca de ${pl(n,'ano','anos')}`:'neste ano'} (pelo número do processo)`}
+// *Rótulo:* é o negrito do WhatsApp; na tela e no e-mail vira <b>
+const ROTULO=/\*([^*\n]{1,60}:)\*/g;
+const semNegrito=t=>t.replace(ROTULO,'$1');
+const paraHtml=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(ROTULO,'<b>$1</b>').replace(/https:\/\/[^\s<]+/g,u=>`<a href="${u}">${u}</a>`).replace(/\n/g,'<br>');
+/* Finanças: valores em centavos e percentuais em centésimos, sempre inteiros, para a soma não ter erro de arredondamento.
+ * Honorários = valor da causa x %. Sucumbência = valor da causa x % (o tipo 'reais' só existe em lançamento antigo). Total a receber = honorários + sucumbência. */
+function contaFin(x){const v=+x.valor||0,h=Math.round(v*(+x.perc||0)/10000),s=x.sucTipo==='reais'?+x.suc||0:x.sucTipo==='perc'?Math.round(v*(+x.suc||0)/10000):0;return{hon:h,suc:s,total:h+s}}
+const nomeChave=n=>sem(n).replace(/^(advogad[oa] )?((dr|dra)\.? )?/,'').replace(/\s+/g,' ').trim();
+function erroFin(x,todos){const n=String(x.numero||''),int=(v,m)=>Number.isInteger(v)&&v>=0&&v<=m;
+ if(!String(x.advogado||'').trim())return'Digite o nome do advogado.';if(!String(x.cliente||'').trim())return'Digite o nome do cliente.';
+ if(n.length!==20)return'O número do processo deve ter 20 dígitos.';if(mod97(n.slice(0,7)+n.slice(9)+n.slice(7,9))!==1)return'O dígito verificador do processo não confere. Revise o número.';
+ if(!int(x.valor,1e13)||!x.valor)return'Confira o valor da causa. Exemplo: 10.000,00.';if(!int(x.perc,10000))return'Confira a porcentagem: de 0 a 100.';
+ if(!['','perc'].includes(x.sucTipo)||x.sucTipo&&(!int(x.suc,10000)||!x.suc))return'Confira a sucumbência: porcentagem de 0 a 100.';
+ if(!contaFin(x).total)return'O total a receber ficou zerado. Informe a porcentagem ou a sucumbência.';
+ if((todos||[]).some(y=>y.id!==x.id&&y.numero===n&&nomeChave(y.advogado)===nomeChave(x.advogado)))return'Este advogado já tem lançamento neste processo. Edite o que existe.';
+ return''}
+/* Clientes: é daqui que saem os processos acompanhados. */
+function erroCliente(x,todos){const n=String(x.numero||''),int=(v,m)=>Number.isInteger(v)&&v>=0&&v<=m;
+ if(!String(x.cliente||'').trim())return'Digite o nome do cliente.';const e=erroNumero(n);if(e)return e;
+ if(!int(x.valor,1e13))return'Confira o valor da causa. Exemplo: 10.000,00.';if(!int(x.perc,10000))return'Confira a porcentagem: de 0 a 100.';
+ if(x.telefone&&!/^\d{8,15}$/.test(x.telefone))return'Confira o telefone: use DDD e número.';if(x.email&&!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(x.email))return'Confira o e-mail.';
+ if(segredoCerto({capas:[{classe:String(x.tipo||''),assuntos:[]}],pubs:[]}))return MSG_SEGREDO+' O tipo de ação informado corre em segredo.';
+ if((todos||[]).some(y=>y.id!==x.id&&y.numero===n&&nomeChave(y.cliente)===nomeChave(x.cliente)))return'Este cliente já está cadastrado neste processo.';
+ return''}
+// contato de avisos que acompanha a ficha; telefone ou e-mail novo perde a autorização antiga, que era do outro endereço
+function contatoDe(C,x,v){if(!x.telefone&&!x.email)return null;const k=nomeChave(x.cliente),cli=C.filter(c=>c.tipo==='cliente');
+ const c=v&&cli.find(c=>nomeChave(c.nome)===nomeChave(v.cliente)&&c.processos.includes(v.numero))||cli.find(c=>nomeChave(c.nome)===k&&(x.telefone&&c.telefone===x.telefone||x.email&&c.email===x.email));
+ if(!c)return{id:'k'+x.id,nome:x.cliente,tipo:'cliente',telefone:x.telefone,email:x.email,canais:[],autorizado:'',como:'',processos:[x.numero],avisos:{}};
+ const tel=x.telefone||c.telefone,mail=x.email||c.email,can=(c.autorizado?c.canais&&c.canais.length?c.canais:['whats']:[]).filter(q=>q==='email'?mail===c.email:tel===c.telefone);
+ return{...c,nome:x.cliente,telefone:tel,email:mail,canais:can,autorizado:can.length?c.autorizado:'',como:can.length?c.como:'',processos:[...new Set([...c.processos.filter(n=>!v||n!==v.numero),x.numero])]}}
+// lançamentos que ainda tinham os dados da ficha acompanham a mudança; o que foi alterado à mão em Finanças fica como está
+function financasDe(FN,x,v){if(!v)return[];return FN.filter(q=>q.numero===v.numero&&nomeChave(q.cliente)===nomeChave(v.cliente)).map(q=>({...q,cliente:x.cliente,numero:x.numero,valor:q.valor===v.valor&&x.valor?x.valor:q.valor,perc:q.perc===v.perc?x.perc:q.perc})).filter(q=>!erroFin(q,FN))}
+function resumo(p){
+ const c=p.capas.find(x=>x.grau==='G1'||x.grau==='JE')||p.capas[0],s=situacao(p),m=[...p.movs].sort(ordem),b=[...p.pubs].sort(ordem),d=b.find(ehDecisao),o=[];
+ if(c)o.push(`Dados: ${[c.classe||'Processo',c.orgao,c.assuntos.length?'assunto '+c.assuntos.slice(0,3).join('; '):''].filter(Boolean).join(', ')}.`);
+ o.push(`Duração: ${duracao(p,true)}.`);
+ if(p.movs.length)o.push(`Situação deduzida: ${s.s.toLowerCase()}${s.q?`, com base em “${nomeC(s.q)}”, de ${br(s.q.data)}`:''}.${s.concluso?` Os autos estão conclusos, à espera de decisão, desde ${br(s.concluso.data)} (${ha(dias(s.concluso.data))}).`:''}`);
+ if(m[0])o.push(`Último andamento: ${nomeC(m[0])}, em ${br(m[0].data)} (${ha(dias(m[0].data))}).`);
+ if(d)o.push(`Última decisão publicada (${br(d.data)}): ${fichaTxt(d)}`);
+ else if(b[0])o.push(`Última publicação: ${b[0].tipo||'comunicação'}, em ${br(b[0].data)}. Nenhuma decisão identificada entre as publicações.`);
+ const ev=datas(p).find(x=>!x.feito&&x.tipo==='outra'&&x.data>=hojeIso());if(ev)o.push(`Próxima data: ${br(ev.data)} (${quando(ev.data)}). ${ev.desc}${ev.estimado?', a confirmar':''}.`);
+ const z=proxima(p);if(z)o.push(`Data para resposta: ${br(z.data)} (${quando(z.data)}). ${z.desc||'Data incluída '+quem}${z.estimado?'. Data calculada, ainda não confirmada '+quem+'.':'.'}${z.oque?` O que responder: ${z.oque[0].toLowerCase()+z.oque.slice(1)}.`:''}${z.nota?` Providência: ${z.nota}.`:''}`);
+ const n=novos(p);if(n)o.push(`Novidades: ${n} desde a última leitura.`);
+ return o}
+</script>
+<script>
+/* ================= exemplos fictícios ================= */
+const num=(s,a)=>{const c=s+a+'8260999';return s+String(98-mod97(c+'00')).padStart(2,'0')+a+'8260999'};
+const atras=n=>{const d=new Date();d.setDate(d.getDate()-n);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}T10:00:00`};
+const mv=(grau,n,nome,complemento='')=>({grau,data:atras(n),codigo:'',nome,complemento,visto:'2020'});
+const pb=(id,n,documento,texto,orgao)=>({id,data:atras(n).slice(0,10),tipo:'Intimação',documento,orgao,ficha:fichar(texto,atras(n)),link:'',visto:'2020'});
+const cp=(grau,classe,orgao,n,assuntos)=>({grau,classe,orgao,sistema:'',ajuizamento:atras(n),atualizado:atras(6),assuntos});
+const EX=()=>[
+{numero:num('0000101','2025'),apelido:'Exemplo: vícios na obra',consultado:atras(1),lido:'2021',capas:[cp('G1','Procedimento Comum Cível','2ª Vara Cível (fictícia)',412,['Vícios de Construção','Indenização por Dano Material'])],
+ movs:[mv('G1',412,'Distribuição','sorteio'),mv('G1',405,'Concessão','Antecipação de tutela'),mv('G1',371,'Petição','Contestação'),mv('G1',298,'Decisão de Saneamento e Organização'),mv('G1',120,'Petição','Laudo pericial'),{...mv('G1',19,'Conclusão','para julgamento'),visto:'2022'}],
+ pubs:[pb('e1',297,'Decisão','Vistos. As partes são legítimas e estão bem representadas. Não há nulidades a sanar. Defiro a produção de prova pericial de engenharia, para apurar a origem das infiltrações. As partes poderão indicar assistentes técnicos e apresentar quesitos no prazo de 15 dias. Intime-se.','2ª Vara Cível (fictícia)'),{...pb('e2',96,'Despacho','Vistos. Manifestem-se as partes sobre o laudo pericial, no prazo comum de 15 dias. Após, tornem conclusos. Intime-se.','2ª Vara Cível (fictícia)'),visto:'2022'}]},
+{numero:num('0000202','2023'),apelido:'Exemplo: cobrança',consultado:atras(1),lido:'2021',capas:[cp('G1','Procedimento Comum Cível','1ª Vara Cível (fictícia)',980,['Prestação de Serviços']),cp('G2','Apelação Cível','30ª Câmara de Direito Privado (fictícia)',210,['Prestação de Serviços'])],
+ movs:[mv('G1',980,'Distribuição','sorteio'),mv('G1',300,'Procedência em Parte'),mv('G1',215,'Remessa','em grau de recurso'),mv('G2',210,'Distribuição','sorteio'),mv('G2',40,'Conclusão','para julgamento')],
+ pubs:[pb('e3',299,'Sentença','Vistos. Trata-se de ação de cobrança fundada em contrato de prestação de serviços. É o relatório. Fundamento e decido. Ante o exposto, JULGO PARCIALMENTE PROCEDENTE o pedido, para condenar a parte ré ao pagamento do valor principal, com correção monetária desde o vencimento e juros de mora a partir da citação. Em razão da sucumbência recíproca, as custas serão divididas igualmente. Publique-se. Intimem-se.','1ª Vara Cível (fictícia)')]},
+{numero:num('0000303','2022'),apelido:'Exemplo: já encerrado',consultado:atras(1),lido:'2021',capas:[cp('JE','Procedimento do Juizado Especial Cível','Juizado Especial Cível (fictício)',1300,['Atraso de Voo'])],
+ movs:[mv('JE',1300,'Distribuição','sorteio'),mv('JE',1160,'Homologação de Transação'),mv('JE',1130,'Trânsito em julgado'),mv('JE',1100,'Arquivamento','Definitivo')],pubs:[pb('e4',1159,'Sentença','Vistos. HOMOLOGO, para que produza seus efeitos, o acordo celebrado entre as partes e julgo extinto o processo, com resolução do mérito. Dispensado o relatório. Intimem-se.','Juizado Especial Cível (fictício)')]},
+{numero:num('0000404','2026'),apelido:'Exemplo: réplica a apresentar',consultado:atras(1),lido:'2021',prazos:{manual:[{id:'m1',data:soma(hojeIso(),9),tipo:'outra',desc:'Reunião com o cliente'}],notas:{ee5:'Pedir ao cliente os recibos e redigir a réplica'}},capas:[cp('G1','Procedimento Comum Cível','3ª Vara Cível (fictícia)',75,['Responsabilidade Civil'])],
+ movs:[mv('G1',75,'Distribuição','sorteio'),mv('G1',70,'Despacho','Citação'),mv('G1',6,'Petição','Contestação'),mv('G1',3,'Ato ordinatório')],
+ pubs:[pb('e5',2,'Ato ordinatório','Manifeste-se a parte autora, em réplica, sobre a contestação e os documentos juntados, no prazo de 15 (quinze) dias. Após, tornem conclusos. Intime-se.','3ª Vara Cível (fictícia)')]},
+{numero:num('0000505','2026'),apelido:'Exemplo: criminal',consultado:atras(1),lido:'2021',capas:[cp('G1','Ação Penal - Procedimento Ordinário','1ª Vara Criminal (fictícia)',160,['Estelionato'])],
+ movs:[mv('G1',160,'Distribuição','sorteio'),mv('G1',150,'Recebimento','denúncia'),mv('G1',7,'Despacho')],
+ pubs:[pb('e6',5,'Despacho','Vistos. Apresente a defesa os memoriais, no prazo de 10 dias. Designo audiência de instrução para o dia '+br(soma(hojeIso(),40))+', às 14h30. Intime-se.','1ª Vara Criminal (fictícia)')]}];
+
+const EXC=()=>[{id:'c1',nome:'Cliente fictício 3',tipo:'cliente',telefone:'5511900000000',autorizado:atras(20).slice(0,10),como:'Mensagem',email:'contato@exemplo.com',canais:['whats','email'],processos:[num('0000404','2026')],avisos:{}}];
+
+/* ================= guarda: exemplos, navegador ou planilha ================= */
+const $=i=>document.getElementById(i),esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,v){try{return JSON.parse(localStorage.getItem(k))??v}catch(e){return v}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){aviso('O navegador não permitiu guardar os dados.',1)}}};
+/* Endereço do App da Web (termina em /exec). Preencha para abrir a consulta a quem tiver o link.
+   Pode ficar público. O CÓDIGO DE ACESSO NÃO: nunca o escreva aqui. */
+const API_URL='https://script.google.com/macros/s/AKfycbwgQXGt58D4XcRYs0j0whRBWIrgl0QGljaEUDmeLtsXce19xjRuLR6CAMRg-1n_tJQ/exec';
+/* Contato para pedidos sobre dados pessoais (LGPD, arts. 9º e 18). Aparece no aviso de privacidade. */
+const CONTATO='adv_rodolfoferreira@hotmail.com';
+let cfg=LS.get('acomp_cfg',{modo:'demo'}),P=[],sel=null,soRel=true,ocup=false,vista='proc',mes=hojeIso().slice(0,7),diaSel=hojeIso(),email='',porNumero=false,semP='',opcoes={},C=[],R=[],modelo='',whats='',FN=[],CL=[],abaFin='',ver={prazo:true,pub:true,mov:true};
+{const L0=LS.get('acomp_proc',[]);if(L0.some(p=>p.pubs.some(x=>!x.ficha))){for(const p of L0)p.pubs=p.pubs.map(({texto,...x})=>({...x,ficha:x.ficha||fichar(texto,x.data)}));LS.set('acomp_proc',L0)}}
+if(API_URL&&cfg.modo!=='planilha')cfg={modo:'visita'};
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+async function api(acao,d={}){
+ if(cfg.modo==='visita'&&acao!=='listar')throw Error('Entre com o código para alterar os dados.');
+ if(cfg.modo==='planilha'||cfg.modo==='visita'){
+  let r;try{r=await(await fetch(API_URL||cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({acao,...(cfg.modo==='planilha'?{senha:cfg.senha}:{}),...d})})).json()}
+  catch(e){throw Error('Não foi possível falar com o Apps Script. Confira o endereço e se a implantação permite “Qualquer pessoa”.')}
+  if(!r.ok)throw Error(r.erro||'Erro no Apps Script.');return r}
+ const demo=cfg.modo==='demo';let L=demo?P:LS.get('acomp_proc',[]),p=L.find(x=>x.numero===d.numero),h=new Date().toISOString();
+ if(acao==='listar')return{processos:demo?EX():L,contatos:demo?EXC():LS.get('juridicar_contatos',[]),remetentes:demo?[{id:'r1',nome:'Nome do Advogado (exemplo)',funcao:'Advogado responsável',oab:'OAB/SP 000.000'}]:LS.get('juridicar_rem',[]),modelo:demo?'':LS.get('juridicar_modelo',''),whats:demo?'5511900000000':LS.get('juridicar_whats',''),financas:demo?EXF():LS.get('juridicar_fin',[]),clientes:demo?EXL():LS.get('juridicar_cli',[])};
+ if(acao==='cliente'){const x=d.item,v=CL.find(y=>y.id===x.id),c=contatoDe(C,x,v),m=new Map(financasDe(FN,x,v).map(q=>[q.id,q])),o={clientes:[...CL.filter(y=>y.id!==x.id),x],contatos:c?[...C.filter(y=>y.id!==c.id),c]:C,financas:FN.map(q=>m.get(q.id)||q)};if(!demo){LS.set('juridicar_cli',o.clientes);LS.set('juridicar_contatos',o.contatos);LS.set('juridicar_fin',o.financas)}return o}
+ if(acao==='clienteRemover'){const k=CL.filter(y=>y.id!==d.id);if(!demo)LS.set('juridicar_cli',k);return{clientes:k}}
+ if(acao==='financa'||acao==='financaRemover'){const id=acao==='financa'?d.item.id:d.id,k=FN.filter(x=>x.id!==id);if(acao==='financa')k.push(d.item);if(!demo)LS.set('juridicar_fin',k);return{financas:k}}
+ if(acao==='envio'){if(!demo){LS.set('juridicar_rem',d.remetentes);LS.set('juridicar_modelo',d.modelo);LS.set('juridicar_whats',d.whats)}return{remetentes:d.remetentes,modelo:d.modelo,whats:d.whats}}
+ if(acao==='contato'||acao==='contatoRemover'){const id=acao==='contato'?d.contato.id:d.id,k=C.filter(x=>x.id!==id);if(acao==='contato')k.push(d.contato);if(!demo)LS.set('juridicar_contatos',k);return{contatos:k}}
+ if(acao==='cadastrar'){if(p)p.apelido=d.apelido;else L.push(p={numero:d.numero,apelido:d.apelido,criado:h,consultado:'',lido:'',capas:[],movs:[],pubs:[]})}
+ if(acao==='prazos')p.prazos=d.prazos;
+ if(acao==='remover')L=L.filter(x=>x!==p);
+ if(acao==='lido')p.lido=h;
+ if(acao==='andamentos')return{processo:p,pulou:true};
+ if(acao==='publicacoes'){const t=new Set(p.pubs.map(x=>x.id));for(const x of d.itens)if(!t.has(x.id))p.pubs.push({...x,visto:h});else if(x.ficha.inv)p.pubs.find(y=>y.id===x.id).ficha=x.ficha;p.consultado=h}
+ if(!demo)LS.set('acomp_proc',L);return{processo:acao==='remover'?null:p}}
+
+/* DJEN: consulta direta do navegador, porque a API recusa servidores fora do Brasil */
+const limpa=h=>{const d=new DOMParser().parseFromString(String(h||'').replace(/<br\s*\/?>|<\/(p|div|tr)>/gi,'\n'),'text/html');d.querySelectorAll('script,style').forEach(x=>x.remove());return d.body.textContent.replace(/[ \t\u00a0]+/g,' ').replace(/\s*\n\s*/g,'\n').trim()};
+async function djen(n){
+ const o=[];
+ for(let g=1;g<=5;g++){let r;
+  try{r=await fetch(`https://comunicaapi.pje.jus.br/api/v1/comunicacao?siglaTribunal=TJSP&numeroProcesso=${n}&pagina=${g}&itensPorPagina=50`,{headers:{Accept:'application/json'},credentials:'omit',referrerPolicy:'no-referrer'})}
+  catch(e){throw Error(self!==top?'esta página de demonstração não pode acessar o DJEN; abra o index.html pelo GitHub Pages para consultar processos reais':'o navegador não conseguiu acessar o DJEN')}
+  if(r.status===403)throw Error('o DJEN recusou o acesso (403): desligue VPN e use conexão do Brasil');
+  if(r.status===429)throw Error('limite de consultas do DJEN atingido: aguarde um minuto');
+  if(!r.ok)throw Error('DJEN indisponível (código '+r.status+')');
+  const j=await r.json(),l=j.items||[];o.push(...l.filter(x=>!x.motivo_cancelamento));
+  if(!l.length||g*50>=(j.count||0))break;await espera(1100)}
+ return o.map(x=>({id:String(x.id||x.hash),data:String(x.data_disponibilizacao||''),tipo:x.tipoComunicacao||'',documento:x.tipoDocumento||'',orgao:x.nomeOrgao||'',ficha:fichar(limpa(x.texto),x.data_disponibilizacao),link:/^https:\/\//.test(x.link||'')?x.link:''}))}
+
+/* modo claro ou escuro: segue o aparelho até a pessoa escolher */
+const escuro=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
+const pintaTema=()=>{$('temaB').textContent=escuro()?'Modo claro':'Modo escuro'};
+{const t=LS.get('juridicar_tema','');if(t)document.documentElement.dataset.theme=t;pintaTema()}
+$('temaB').onclick=()=>{const t=escuro()?'light':'dark';document.documentElement.dataset.theme=t;LS.set('juridicar_tema',t);pintaTema()};
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',pintaTema);
+
+/* ================= ações ================= */
+function aviso(t,er){$('msg').textContent=t;$('msg').className=er?'er':'ok'}
+const troca=p=>{const i=P.findIndex(x=>x.numero===p.numero);if(i<0)P.push(p);else P[i]=p};
+async function consultar(n,soDjen){
+ {const p=P.find(x=>x.numero===n);if(p&&cfg.modo!=='demo'&&segredoCerto(p))return[MSG_SEGREDO+' A consulta foi interrompida.',1]}
+ if(cfg.modo==='demo'){const p=P.find(x=>x.numero===n),h=new Date().toISOString();
+  if(!p.sim){p.sim=1;p.lido=p.lido||h;p.movs.push({...mv(p.movs[0]?.grau||'G1',0,'Mero expediente','andamento simulado'),visto:'9999'})}return['Exemplo: consulta simulada.']}
+ const er=[],F={...(falhas[n]||{})};let achou=0;
+ if(!soDjen)try{const r=await api('andamentos',{numero:n});if(!r.pulou){troca(r.processo);F.tj='';if(r.encontrado)achou=1;else er.push(F.tj='processo não encontrado no DataJud')}}catch(e){er.push(F.tj=e.message)}
+ try{const l=await djen(n);if(l.length)achou=1;troca((await api('publicacoes',{numero:n,itens:l})).processo);F.dj=''}catch(e){er.push(F.dj=e.message)}
+ falhas[n]=F;LS.set('juridicar_falhas',falhas);
+ return[er.length?`${achou?'Consulta parcial':'Não foi possível completar a consulta'}: ${er.join('; ')}.`:'Consulta concluída.',er.length]}
+async function faz(f){if(ocup)return;ocup=true;document.querySelectorAll('.bt').forEach(b=>b.disabled=true);
+ try{await f()}catch(e){aviso(e.message,1)}ocup=false;document.querySelectorAll('.bt').forEach(b=>b.disabled=false);pinta()}
+$('busca').onsubmit=e=>{e.preventDefault();const n=dig($('bn').value),er=erroNumero(n);if(er)return aviso(er,1);faz(async()=>{P=(await api('listar',{numero:n})).processos;semP=P.length?'':n;aviso(P.length?'Processo encontrado.':'',0)})};
+/* põe um processo no acompanhamento. Confere o sigilo antes de salvar: primeiro o DJEN, aqui no navegador, e depois o DataJud, na planilha */
+async function registra(n){aviso('Conferindo o sigilo e consultando. O DataJud pode levar até um minuto...');$('recusa').innerHTML='';
+ const er=[],F={tj:'',dj:''};let L=null;try{L=await djen(n)}catch(e){er.push(F.dj=e.message)}
+ const nega=()=>{$('recusa').innerHTML=falta('Processo não cadastrado',MSG_SEGREDO+' Nada foi salvo. Consulte os autos no site do tribunal, com o seu acesso.',`<a href="https://esaj.tjsp.jus.br/cpopg/open.do" target="_blank" rel="noopener">Site do TJSP</a>`);aviso('');return null};
+ if(L&&segredoCerto({capas:[],pubs:L}))return nega();
+ const viz=P.find(x=>x.numero.slice(16)===n.slice(16)&&x.prazos?.cal),c=await api('cadastrar',{numero:n,apelido:''});
+ if(c.recusado)return nega();
+ troca(c.processo);if(cfg.modo==='planilha'){if(c.falha)er.push(F.tj=c.falha);else if(!c.encontrado)er.push(F.tj='processo não encontrado no DataJud')}
+ if(viz)troca((await api('prazos',{numero:n,prazos:{cal:{mais:viz.prazos.cal.mais||[],menos:viz.prazos.cal.menos||[]}}})).processo);
+ if(L)troca((await api('publicacoes',{numero:n,itens:L})).processo);falhas[n]=F;LS.set('juridicar_falhas',falhas);sel=n;return er}
+const exemplo=()=>{aviso('Você está vendo exemplos. Escolha a conexão para cadastrar processos reais.',1);abre()};
+function todos(){faz(async()=>{let f=0;for(const[i,p]of P.filter(p=>!segredoCerto(p)).entries()){aviso(`Consultando ${i+1} de ${P.length}...`);const r=await consultar(p.numero);if(r[1])f++;if(cfg.modo!=='demo')await espera(1100)}aviso(f?`Consulta terminada. ${f} com falha total ou parcial: abra e atualize um a um para ver o motivo.`:cfg.modo==='demo'?'Exemplo: consulta simulada.':'Todos foram consultados.',f)})}
+/* com a página aberta: busca as publicações a cada 8 horas (os andamentos ficam com a planilha) */
+function auto(){if(cfg.modo==='demo'||cfg.modo==='visita'||self!==top||ocup||!P.length||document.querySelector('dialog[open]')||Date.now()-LS.get('acomp_auto',0)<288e5)return;
+ LS.set('acomp_auto',Date.now());faz(async()=>{let f=0;if(cfg.modo==='planilha')P=(await api('listar')).processos;
+  for(const p of P.filter(p=>!segredoCerto(p))){aviso('Atualização automática das publicações...');if((await consultar(p.numero,true))[1])f++;await espera(1100)}
+  aviso(f?`Atualização automática terminada. ${f} processo(s) sem resposta do DJEN.`:'Atualização automática concluída.',f)})}
+const guardaDatas=(n,z,t)=>faz(async()=>{troca((await api('prazos',{numero:n,prazos:z})).processo);aviso(t)});
+const copiaZ=p=>{const z=p.prazos||{};return{manual:[...(z.manual||[])],feitos:[...(z.feitos||[])],ajustes:{...(z.ajustes||{})},notas:{...(z.notas||{})},vistos:[...(z.vistos||[])],publico:z.publico,inicio:z.inicio||'',cal:{...(z.cal||{})}}};
+function acaoData(n,id,a){const p=P.find(x=>x.numero===n),z=copiaZ(p);
+ if(a==='ok'){z.feitos=z.feitos.includes(id)?z.feitos.filter(x=>x!==id):[...z.feitos,id];return guardaDatas(n,z,'Data atualizada.')}
+ if(a==='ex'){z.manual=z.manual.filter(x=>x.id!==id);z.feitos=z.feitos.filter(x=>x!==id);return guardaDatas(n,z,'Data excluída.')}
+ if(a==='vi'){z.vistos.push(id);return guardaDatas(n,z,'Decisão marcada como verificada.')}
+ if(a==='cf'){z.ajustes[id]=datas(p).find(x=>x.id===id).data;return guardaDatas(n,z,'Data confirmada.')}
+ const x=id&&datas(p).find(x=>x.id===id);$('zf').reset();$('zi').textContent=x?x.desc:'Inclua um prazo, uma audiência ou outra data deste processo.';$('zd').value=x?x.data:'';$('zn').value=x?x.nota:'';$('zdd').hidden=!!x;
+ $('zf').onsubmit=()=>{const d=$('zd').value,k=x?id:'m'+Date.now(),t=$('zn').value.trim();if(t)z.notas[k]=t;else delete z.notas[k];if(!x)z.manual.push({id:k,data:d,tipo:$('zk').value,desc:$('zt').value.trim()||($('zk').value==='prazo'?'Prazo para resposta':'Outra data')});else if(x.manual)z.manual=z.manual.map(m=>m.id===id?{...m,data:d}:m);else if(d!==x.data||!x.estimado)z.ajustes[id]=d;guardaDatas(n,z,'Data guardada.')};
+ $('dz').showModal()}
+const abrir=n=>{sel=n;pinta();if(innerWidth<861)$('det').scrollIntoView({behavior:'smooth'})};
+const lido=n=>faz(async()=>{troca((await api('lido',{numero:n})).processo);if(cfg.modo==='demo')P.find(x=>x.numero===n).movs.forEach(m=>{if(m.visto==='9999')m.visto='2020'});aviso('Novidades marcadas como lidas.')});
+let conf=null;function excluir(n,b){if(conf!==n){conf=n;b.textContent='Confirmar exclusão';return}conf=null;faz(async()=>{await api('remover',{numero:n});P=P.filter(p=>p.numero!==n);for(const c of C.filter(c=>c.processos.includes(n)))C=(await api('contato',{contato:{...c,processos:c.processos.filter(x=>x!==n)}})).contatos;sel=null;aviso(donos(n).length?'Processo excluído. O cliente continua na aba Clientes.':'Processo excluído.')})}
+function dossie(p){return`Analise o andamento deste processo público do TJSP. Explique em linguagem simples a situação, o que foi decidido e os próximos passos prováveis. Não calcule prazos como certos e aponte o que falta conferir nos autos.\n\nProcesso ${masc(p.numero)}\n${resumo(p).join('\n')}\n\nDATAS\n${datas(p).map(x=>`${br(x.data)} ${x.desc}${x.estimado?' (calculada, a confirmar)':''}${x.oque?' – '+x.oque:''}${x.nota?' – Providência: '+x.nota:''}${x.feito?' (cumprida)':''}`).join('\n')||'Nenhuma identificada'}\n\nANDAMENTOS\n${[...p.movs].sort(ordem).slice(0,60).map(m=>`${br(m.data)} [${GR[m.grau]||m.grau}] ${nomeC(m)}`).join('\n')}\n\nPUBLICAÇÕES\n${[...p.pubs].sort(ordem).slice(0,8).map(x=>`${br(x.data)} – ${x.tipo} ${x.documento}\n${fichaTxt(x)}`).join('\n\n')}`}
+const copiar=(t,b)=>navigator.clipboard.writeText(t).then(()=>b.textContent='Copiado').catch(()=>aviso('O navegador não permitiu copiar.',1));
+
+/* ================= filtros e calendário ================= */
+function filtrados(){
+ const q=sem($('fb').value.trim()),qn=dig(q),st=$('fs').value,fm=+$('fm').value,fp=$('fp').value,fo=$('fo').value,h=hojeIso();
+ const l=P.filter(p=>{const u=modificado(p),z=proxima(p),d=dias(u);
+  if(q&&!(qn.length>3&&/^[\d.\-\s]+$/.test(q)?p.numero.includes(qn):sem([p.apelido,...donos(p.numero).flatMap(x=>[x.cliente,x.tipo]),masc(p.numero),...p.capas.flatMap(c=>[c.classe,c.orgao,...c.assuntos])].join(' ')).includes(q)))return false;
+  if(st&&situacao(p).s!==st)return false;
+  if(fm&&(d===null||(fm>0?d>fm:d<=-fm)))return false;
+  if(fp==='n'&&z||fp==='v'&&!(z&&z.data<h)||+fp&&!(z&&z.data>=h&&z.data<=soma(h,+fp)))return false;
+  return!(fo==='nov'&&!novos(p)||fo==='con'&&!situacao(p).concluso)});
+ const o=$('fz').value,fut=p=>{const z=proxima(p);return z?(z.data>=h?'0':'1')+z.data:'9'};
+ return l.sort((a,b)=>o==='ap'?nomeP(a).localeCompare(nomeP(b),'pt-BR'):o==='pz'?fut(a).localeCompare(fut(b)):o==='ant'?modificado(a).localeCompare(modificado(b)):modificado(b).localeCompare(modificado(a)))}
+// quem tem o código vê o nome do cliente; para visitante, CL vem vazio
+const donos=n=>CL.filter(x=>x.numero===n),cliP=p=>{const l=donos(p.numero);return l.length?l[0].cliente+(l.length>1?` e mais ${l.length-1}`:''):''};
+const nomeP=p=>cliP(p)||p.apelido||masc(p.numero),titP=p=>cliP(p)||p.apelido||p.capas[0]?.classe||'Processo';
+function eventos(){const o=[];for(const p of P){if(segredoCerto(p))continue;
+ if(ver.prazo)for(const x of datas(p))o.push({p,data:x.data,t:x.manual?'data':x.estimado&&!x.feito?'calc':'prazo',txt:x.desc+(x.estimado?' – a confirmar':''),feito:x.feito,nota:x.nota});
+ if(ver.pub)for(const x of p.pubs)o.push({p,data:iso(x.data),t:'pub',txt:'Publicação: '+(x.documento||x.tipo||'comunicação')});
+ if(ver.mov)for(const x of p.movs)if(relevante(x))o.push({p,data:iso(x.data),t:'mov',txt:'Andamento: '+nomeC(x)})}
+ const k={prazo:0,calc:0,data:1,pub:2,mov:3};return o.filter(e=>e.data).sort((a,b)=>a.data.localeCompare(b.data)||k[a.t]-k[b.t])}
+const elo=(e,c='')=>`<a class="${c}" href="#p=${e.p.numero}" title="${esc(nomeP(e.p)+' – '+e.txt)}" onclick="event.preventDefault();event.stopPropagation();ir('${e.p.numero}')">${esc(nomeP(e.p))}</a>`;
+function ir(n){vista='proc';if(!filtrados().some(p=>p.numero===n))$('filtros').reset();abrir(n);if(innerWidth>860)$('abas').scrollIntoView()}
+const mudaMes=n=>{const[y,m]=mes.split('-').map(Number);mes=new Date(Date.UTC(y,m-1+n,1)).toISOString().slice(0,7);pinta()};
+const verDia=d=>{diaSel=d;mes=d.slice(0,7);pinta();if(innerWidth<861)$('pn').scrollIntoView({behavior:'smooth',block:'nearest'})};
+function pintaCal(){
+ const E=eventos(),h=hojeIso(),ini=mes+'-01',a=soma(ini,-new Date(ini+'T12:00:00Z').getUTCDay()),dd={};for(const e of E)(dd[e.data]=dd[e.data]||[]).push(e);
+ let g='';for(let i=0;i<42;i++){const d=soma(a,i);if(i>=35&&i%7===0&&d.slice(0,7)!==mes)break;const l=dd[d]||[];
+  g+=`<div class="d${d.slice(0,7)!==mes?' o':''}${d===h?' h':''}${d===diaSel?' s':''}" onclick="verDia('${d}')"><button class="nd" aria-label="${br(d)}, ${l.length} registro(s)" aria-pressed="${d===diaSel}">${+d.slice(8)}</button>${l.slice(0,3).map(e=>elo(e,`ev ${e.t}${e.feito?' ft':''}`)).join('')}${l.length>3?`<span class="mais">+${l.length-3}</span>`:''}</div>`}
+ const it=(e,c)=>`<div class="it">${elo(e)}<small>${c?`<b class="pz">${br(e.data)}, ${quando(e.data)}</b> · `:''}${esc(e.txt)}${e.feito?' (cumprido)':''}${e.nota?`<br>Providência: ${esc(e.nota)}`:''}</small></div>`;
+ const px=P.flatMap(p=>datas(p).filter(x=>!x.feito&&x.data>=h).map(x=>({p,data:x.data,txt:x.desc+(x.estimado?' – a confirmar':''),nota:x.nota}))).sort((a,b)=>a.data.localeCompare(b.data)).slice(0,10),L=dd[diaSel]||[];
+ $('cal').innerHTML=`<div><div class="cb"><h2>${new Date(ini+'T12:00:00Z').toLocaleDateString('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'})}</h2><button class="bt g" onclick="mudaMes(-1)">Anterior</button><button class="bt g" onclick="verDia(hojeIso())">Hoje</button><button class="bt g" onclick="mudaMes(1)">Próximo</button></div>
+ <div class="lg">${[['prazo','Prazos e datas'],['pub','Publicações'],['mov','Andamentos']].map(([k,t])=>`<label class="ck"><input type="checkbox" ${ver[k]?'checked':''} onchange="ver.${k}=this.checked;pinta()"> ${t}</label>`).join('')}</div>
+ <p class="mut" style="font-size:14px;margin:0 0 8px">Borda tracejada: data calculada, a confirmar. Fundo cheio: data confirmada ou incluída ${quem}.</p><div class="gd">${['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(x=>`<span>${x}</span>`).join('')}${g}</div></div>
+ <div id="pn"><section aria-live="polite"><h3>${br(diaSel)}</h3>${L.length?L.map(e=>it(e)).join(''):'<p class="mut">Nada registrado neste dia.</p>'}</section>${(f=>f.length?`<section><h3>Informações que faltam</h3>${falta('O calendário pode estar incompleto',`Nestes processos, falta alguma informação:`)}${f.map(p=>`<div class="it">${elo({p,txt:'ver o que falta'})}<small>Falta: ${faltas(p).join(', ')}</small></div>`).join('')}</section>`:'')(P.filter(p=>!segredoCerto(p)&&faltas(p).length))}<section><h3>Próximas datas</h3>${px.length?px.map(e=>it(e,1)).join(''):falta('Nenhuma data futura identificada','Pode haver prazo ou audiência que a página não reconheceu. Confira nos processos.')}</section></div>`}
+$('filtros').oninput=()=>pinta();$('fl').onclick=()=>{$('filtros').reset();pinta()};
+/* ================= contatos e aviso por WhatsApp ================= */
+const TP={cliente:'Cliente',advogado:'Advogado',equipe:'Equipe'};
+const fone=t=>{let n=dig(t);if(/^\s*\+/.test(t))return n.length>=8&&n.length<=15?n:'';n=n.replace(/^0+/,'');if(n.length===10||n.length===11)n='55'+n;return/^55[1-9]\d\d{8,9}$/.test(n)?n:''};
+const foneTxt=n=>n.replace(/^55(\d\d)(\d{4,5})(\d{4})$/,'($1) $2-$3');
+const ultimaPub=p=>p.pubs.filter(x=>x.tipo!=='Resumo incluído').sort(ordem)[0];
+const canais=c=>c.autorizado?(c.canais&&c.canais.length?c.canais:['whats']).filter(k=>k==='email'?c.email:c.telefone):[];
+const pendente=(c,p)=>{const u=ultimaPub(p);return!!(u&&canais(c).length&&!barrado(p)&&(!c.avisos[p.numero]||p.pubs.some(x=>x.visto>c.avisos[p.numero])))};
+const MODELO=`Olá.
+
+Segue a atualização do processo.
+
+*Processo:* {processo}
+
+*Situação:* {situacao}
+
+{datas}
+
+*Consulta oficial:* {link}
+
+Se tiver dúvida, responda a esta mensagem. Para não receber mais avisos, responda SAIR.
+
+{remetente}
+{funcao}
+{oab}`;
+const TOPICOS=`Olá. Segue o resumo do processo.
+
+*Processo:* {processo}
+*Duração:* {duracao}
+*Dados:* {dados}
+*Resumo:* {situacao}
+
+{datas}
+
+*Consulta oficial:* {link}
+
+Se tiver dúvida, responda a esta mensagem. Para não receber mais avisos, responda SAIR.
+
+*Enviado por:* {remetente}
+{funcao}
+{oab}`;
+// Vara e última publicação vêm do DJEN; a classe, que é do DataJud, só entra com a opção ligada em Conexão.
+function dadosMsg(p){const u=ultimaPub(p),c=opcoes.andamentos&&p.capas.find(x=>x.classe),o=['TJSP'];if(c)o.push(c.classe);if(u&&u.orgao)o.push(u.orgao);else if(c&&c.orgao)o.push(c.orgao);
+ if(u)o.push(`última publicação em ${br(u.data)}`);return o.join(', ')+'.'}
+// Resumo sugerido: só DJEN. A situação do DataJud entra apenas com a opção ligada em Conexão.
+function sugere(c,p){const u=ultimaPub(p),o=[];if(opcoes.andamentos&&p.movs.length)o.push(maiu(situTxt(p).toLowerCase())+'.');
+ if(u){o.push(`Em ${br(u.data)}, foi disponibilizada uma publicação no Diário de Justiça (${(u.documento||u.tipo||'comunicação').toLowerCase()}).`);if(u.ficha.res.length)o.push(maiu(listaE(u.ficha.res))+'.')}
+ return o.join(' ')}
+function datasMsg(c,p){const cli=c.tipo==='cliente',h=hojeIso(),o=[],D=datas(p).filter(x=>!x.feito&&x.data>=h);
+ for(const x of D){if(cli&&(x.estimado||x.manual&&x.tipo==='outra')||c.tipo==='advogado'&&x.manual&&x.tipo==='outra')continue;
+  const nome=x.inv?'Prazo do devedor para apresentar os cálculos':x.manual?(x.tipo==='outra'?x.desc:'Prazo para resposta'):x.evento?x.desc.replace(/ \([^()]*\)$/,''):'Prazo para resposta'+(!cli&&!/^Ato não/.test(x.oque)?' ('+x.oque[0].toLowerCase()+x.oque.slice(1)+')':''),hr=(nome.match(/, às (\d\d:\d\d)$/)||[])[1];
+  o.push(`- ${hr?nome.replace(/, às .*$/,''):nome}: ${br(x.data)}${hr?', às '+hr:''}${x.estimado?' (estimativa, ainda não confirmada)':''}`)}
+ return{t:o.length?'*Datas:*\n'+o.join('\n'):'',fora:D.filter(x=>cli&&x.estimado).length}}
+const monta=(p,sit,dt,q,top)=>{const v={duracao:duracao(p,opcoes.andamentos)+'.',dados:dadosMsg(p),processo:masc(p.numero),situacao:sit.trim(),datas:dt,link:esaj(p.numero),remetente:q.nome,funcao:q.funcao,oab:q.oab||''};return (top?TOPICOS:modelo||MODELO).trim().replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m).replace(/\n{3,}/g,'\n\n')};
+const guardaEnvio=(rem,mod,t,w=whats)=>faz(async()=>{const x=await api('envio',{remetentes:rem,modelo:mod,whats:w});R=x.remetentes;modelo=x.modelo;whats=x.whats||'';aviso(t)});
+function editaR(q){$('rF').reset();if(q){$('rn').value=q.nome;$('rf').value=q.funcao;$('ro').value=q.oab||''}
+ $('rF').onsubmit=e=>{e.preventDefault();const n=$('rn').value.trim();if(!n)return;$('dr').close();const x={id:q?q.id:'r'+Date.now(),nome:n,funcao:$('rf').value,oab:$('ro').value.trim()};guardaEnvio(q?R.map(y=>y.id===q.id?x:y):[...R,x],modelo,'Remetente guardado.')};$('dr').showModal()}
+function editaM(){$('gt').value=modelo||MODELO;$('ge').textContent='';$('gP').onclick=()=>{$('gt').value=MODELO};
+ $('gF').onsubmit=e=>{e.preventDefault();const t=$('gt').value.trim(),f=['processo','situacao','datas','remetente','funcao'].filter(k=>!t.includes('{'+k+'}'));if(f.length){$('ge').textContent='Faltou incluir: '+f.map(k=>'{'+k+'}').join(', ')+'.';return}$('dg').close();guardaEnvio(R,t===MODELO?'':t,'Modelo guardado.')};$('dg').showModal()}
+function editaW(){$('qn').value=whats?foneTxt(whats):'';$('qe').textContent='';$('qF').onsubmit=e=>{e.preventDefault();const v=$('qn').value.trim(),n=v?fone(v):'';if(v&&!n){$('qe').textContent='Confira o número: use DDD e telefone.';return}$('dq').close();guardaEnvio(R,modelo,n?'WhatsApp de envio guardado.':'WhatsApp de envio retirado.',n)};$('dq').showModal()}
+$('qX').onclick=()=>$('dq').close();$('rX').onclick=()=>$('dr').close();$('gX').onclick=()=>$('dg').close();
+const guardaC=(c,t)=>faz(async()=>{C=(await api('contato',{contato:c})).contatos;aviso(t)});
+function pintaContatos(){
+ const pd=C.flatMap(c=>c.processos.map(n=>P.find(p=>p.numero===n)).filter(p=>p&&pendente(c,p)).map(p=>({c,p})));
+ const linha=(c,p)=>{const b=barrado(p),u=ultimaPub(p),a=c.avisos[p.numero];return`<div class="cp"><span><b>${esc(nomeP(p))}</b> <span class="mono">${masc(p.numero)}</span><br><small class="mut">${b?'':a?'Último aviso em '+br(new Date(a).toLocaleDateString('sv')):'Nenhum aviso ainda'}</small></span>${b?`<span class="pz">Aviso bloqueado: ${esc(b)}</span>`:!canais(c).length?'<span class="pz">Aviso bloqueado: falta a autorização</span>':`<button class="bt g" data-w="${esc(c.id)}" data-n="${p.numero}">Enviar aviso</button>`}</div>`};
+ $('ctt').innerHTML=`<div class="topo"><h2>Contatos (${C.length})</h2><button class="bt" id="cNovo">Novo contato</button></div>
+ <p class="mut" style="max-width:76ch">Visível só com o código. O aviso leva número, resumo da situação, datas, link oficial e o nome de quem envia. Para clientes, datas não confirmadas ficam de fora.</p>
+ <h3>Quem envia e modelo</h3>${R.length?R.map(q=>`<div class="cp"><span><b>${esc(q.nome)}</b> · ${esc(q.funcao)}${q.oab?' · '+esc(q.oab):''}</span><span style="flex:0 0 auto"><button class="lk" data-re="${esc(q.id)}">Editar</button><button class="lk" data-rx="${esc(q.id)}">Excluir</button></span></div>`).join(''):falta('Falta dizer quem envia','A mensagem leva o nome e a função de quem envia. Inclua o advogado responsável ou um membro da equipe.')}<p style="margin:8px 0">WhatsApp de envio: ${whats?`<b>${esc(foneTxt(whats))}</b>`:'não informado'} <button class="lk" id="qE">${whats?'Alterar':'Informar'}</button></p><button class="lk" id="rNovo">Incluir quem envia</button><button class="lk" id="gE">Editar modelo da mensagem</button>
+ ${pd.length?`<h3>Avisos pendentes (${pd.length})</h3>${pd.map(({c,p})=>`<div class="cp"><span><b>${esc(c.nome)}</b>, ${TP[c.tipo].toLowerCase()} · ${esc(nomeP(p))}</span><button class="bt g" data-w="${esc(c.id)}" data-n="${p.numero}">Enviar aviso</button></div>`).join('')}`:''}
+ <h3>Todos os contatos</h3>${C.length?[...C].sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR')).map(c=>{const L=c.processos.map(n=>P.find(p=>p.numero===n)).filter(Boolean);return`<div class="ct"><p class="nm">${esc(c.nome)}</p><p>${TP[c.tipo]} · ${esc([c.telefone&&foneTxt(c.telefone),c.email].filter(Boolean).join(' · '))} · ${canais(c).length?`<span class="eo">autorizou ${canais(c).map(k=>k==='email'?'e-mail':'WhatsApp').join(' e ')} em ${br(c.autorizado)}</span>${c.como?` (${esc(c.como)})`:''}`:'<span class="ec">sem autorização registrada</span>'}</p>${L.length?L.map(p=>linha(c,p)).join(''):falta('Nenhum processo vinculado','Edite o contato e marque os processos.')}<button class="lk" data-ce="${esc(c.id)}">Editar</button><button class="lk" data-cx="${esc(c.id)}">Excluir</button></div>`}).join(''):falta('Nenhum contato cadastrado','Inclua clientes, advogados ou equipe para enviar avisos.')}`;
+ $('cNovo').onclick=()=>editaC();$('rNovo').onclick=()=>editaR();$('gE').onclick=editaM;$('qE').onclick=editaW;
+ $('ctt').querySelectorAll('[data-re]').forEach(b=>b.onclick=()=>editaR(R.find(q=>q.id===b.dataset.re)));
+ $('ctt').querySelectorAll('[data-rx]').forEach(b=>b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmar exclusão';return}guardaEnvio(R.filter(q=>q.id!==b.dataset.rx),modelo,'Remetente excluído.')});
+ const c=id=>C.find(x=>x.id===id);
+ $('ctt').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>avisa(c(b.dataset.w),P.find(p=>p.numero===b.dataset.n)));
+ $('ctt').querySelectorAll('[data-ce]').forEach(b=>b.onclick=()=>editaC(c(b.dataset.ce)));
+ $('ctt').querySelectorAll('[data-cx]').forEach(b=>b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmar exclusão';return}faz(async()=>{C=(await api('contatoRemover',{id:b.dataset.cx})).contatos;aviso('Contato excluído.')})})}
+function editaC(c,num){$('wF').reset();$('we').textContent='';$('dwt').textContent=c?'Editar contato':'Novo contato';if(c){$('wn').value=c.nome;$('wt').value=c.tipo;$('wm').value=c.email||'';$('wf').value=!c.telefone?'':/^55\d{10,11}$/.test(c.telefone)?foneTxt(c.telefone):'+'+c.telefone;$('wa').checked=canais(c).includes('whats');$('wb').checked=canais(c).includes('email');$('wd').value=c.autorizado||'';$('wc').value=c.como||''}
+ const au=()=>$('wa').checked||$('wb').checked,t=()=>{$('wad').hidden=!au();if(au()&&!$('wd').value)$('wd').value=hojeIso()};$('wa').onchange=$('wb').onchange=t;t();
+ $('wp').innerHTML=P.length?P.map(p=>`<label class="ck"><input type="checkbox" value="${p.numero}" ${c&&c.processos.includes(p.numero)||p.numero===num?'checked':''}> <span>${esc(nomeP(p))} <span class="mono">${masc(p.numero)}</span>${barrado(p)?' <span class="pz">(sem aviso: '+esc(barrado(p))+')</span>':''}</span></label>`).join(''):falta('Nenhum processo cadastrado','Cadastre um processo primeiro.');
+ $('wF').noValidate=true;$('wF').onsubmit=e=>{e.preventDefault();const fv=$('wf').value.trim(),f=fv?fone(fv):'',ml=$('wm').value.trim(),er=!$('wn').value.trim()?'Digite o nome.':fv&&!f?'Confira o número: use DDD e telefone. Para fora do Brasil, comece com +.':!f&&!ml?'Informe o e-mail ou o WhatsApp.':ml&&!$('wm').checkValidity()?'Confira o e-mail.':$('wa').checked&&!f?'Falta o número do WhatsApp.':$('wb').checked&&!ml?'Falta o e-mail.':au()&&(!$('wd').value||$('wd').value>hojeIso())?'Confira a data da autorização.':'';if(er){$('we').textContent=er;return}
+  $('dw').close();guardaC({id:c?c.id:'c'+Date.now(),nome:$('wn').value.trim(),tipo:$('wt').value,telefone:f,email:ml,canais:[...($('wa').checked?['whats']:[]),...($('wb').checked?['email']:[])],autorizado:au()?$('wd').value:'',como:au()?$('wc').value.trim():'',processos:[...$('wp').querySelectorAll('input:checked')].map(x=>x.value),avisos:c?c.avisos:{}},'Contato guardado.')};
+ $('dw').showModal()}
+function enviaResumo(p){if(barrado(p))return aviso('Envio bloqueado: '+barrado(p)+'.',1);
+ const L=C.filter(c=>c.processos.includes(p.numero)&&canais(c).length);if(L.length)return avisa(L[0],p,L);
+ aviso('Nenhum contato autorizado está vinculado a este processo. Inclua ou edite um contato.',1);vista='ctt';pinta();if(!C.some(c=>c.processos.includes(p.numero)))editaC(null,p.numero)}
+function avisa(c,p,L){const k=canais(c);if(barrado(p)||!k.length)return;if(!R.length){aviso('Antes de enviar, inclua quem envia a mensagem.',1);return editaR()}
+ const d=datasMsg(c,p),q=()=>R.find(x=>x.id===$('mq').value)||R[0],faz1=()=>{$('mt').value=monta(p,$('ms').value||'[escreva o resumo da situação]',d.t,q(),!!L)};
+ $('dmt').textContent=L?'Enviar resumo':'Enviar aviso';$('mcd').hidden=$('mnd').hidden=!L;
+ if(L){$('mc').innerHTML=L.map(x=>`<option value="${esc(x.id)}">${esc(x.nome)} (${TP[x.tipo].toLowerCase()})</option>`).join('');$('mc').value=c.id;$('mc').onchange=()=>avisa(L.find(x=>x.id===$('mc').value),p,L);
+  $('mn').max=hojeIso();$('mn').value=(p.prazos||{}).inicio||'';$('mn').onchange=()=>{const v=$('mn').value;if(v>hojeIso()){$('me').textContent='O início não pode ser uma data futura.';return}$('me').textContent='';const z=copiaZ(p);z.inicio=v;p={...p,prazos:z};faz1();guardaDatas(p.numero,z,'Início do processo guardado.')}}
+ $('mi').innerHTML=`Para <b>${esc(c.nome)}</b> (${TP[c.tipo].toLowerCase()}): ${esc([k.includes('whats')&&foneTxt(c.telefone),k.includes('email')&&c.email].filter(Boolean).join(' · '))}.`;
+ $('mq').innerHTML=R.map(x=>`<option value="${esc(x.id)}">${esc(x.nome)} (${esc(x.funcao.toLowerCase())})</option>`).join('');const ult=LS.get('juridicar_quem','');if(R.some(x=>x.id===ult))$('mq').value=ult;
+ $('ms').value=sugere(c,p);$('ma').value=(L?'Resumo':'Atualização')+' do processo '+masc(p.numero);$('me').textContent='';$('mq').onchange=()=>{LS.set('juridicar_quem',$('mq').value);faz1()};$('ms').oninput=faz1;faz1();
+ $('mf').innerHTML=(ultimaPub(p)?'':falta('Sem publicação para resumir','Escreva o resumo da situação com as suas palavras.'))+(d.fora?falta(`${d.fora} data${d.fora>1?'s':''} fora da mensagem`,`Ainda ${d.fora>1?'não foram confirmadas':'não foi confirmada'} por você. Confirme no processo para incluir.`):'');
+ $('mO').hidden=$('mw').hidden=!k.includes('whats');$('mw').innerHTML=whats?`<b>Envie pelo ${esc(foneTxt(whats))}.</b> Confira se é esse o WhatsApp conectado neste aparelho: a página não escolhe nem confere o número que envia.`:'A mensagem sai do WhatsApp conectado neste aparelho. Informe o número da equipe em <b>WhatsApp de envio</b> para ver o lembrete aqui.';$('mE').hidden=!k.includes('email');
+ const ok=()=>{const t=$('mt').value;$('me').textContent=!$('ms').value.trim()||t.includes('[escreva')?'Escreva o resumo da situação.':!t.includes(q().nome)?'A mensagem precisa trazer o nome de quem envia.':'';return!$('me').textContent};
+ const fim=t=>guardaC({...c,avisos:{...c.avisos,[p.numero]:new Date().toISOString()}},t);
+ $('mO').onclick=()=>{if(!ok())return;$('dm').close();if(cfg.modo==='demo')return aviso('Exemplo: nenhuma mensagem foi aberta.');
+  window.open(`https://wa.me/${c.telefone}?text=${encodeURIComponent($('mt').value)}`,'_blank','noopener');fim('WhatsApp aberto. Confira se a mensagem foi enviada.')};
+ $('mE').onclick=()=>{if(!ok())return;$('dm').close();if(cfg.modo==='demo')return aviso('Exemplo: nenhum e-mail foi enviado.');
+  if(cfg.modo==='local'){location.href=`mailto:${encodeURIComponent(c.email)}?subject=${encodeURIComponent($('ma').value)}&body=${encodeURIComponent(semNegrito($('mt').value))}`;return fim('E-mail aberto no seu programa. Confira se foi enviado.')}
+  faz(async()=>{aviso('Enviando...');C=(await api('enviarEmail',{contato:c.id,numero:p.numero,assunto:$('ma').value,texto:$('mt').value,remetente:q().id,resposta:/^\S+@\S+$/.test(CONTATO)?CONTATO:''})).contatos;aviso('E-mail enviado para '+c.email+'.')})};
+ if(!$('dm').open)$('dm').showModal()}
+$('wX').onclick=()=>$('dw').close();$('mX').onclick=()=>$('dm').close();$('abT').onclick=()=>{vista='ctt';pinta()};
+$('abP').onclick=()=>{vista='proc';pinta()};$('abC').onclick=()=>{vista='cal';pinta()};
+
+/* ================= clientes: só com o código ================= */
+const EXL=()=>[['l1','Cliente fictício 1','0000101','2025','Vícios de construção',5000000,3000],['l2','Cliente fictício 2','0000202','2023','Cobrança',1850000,2000],['l3','Cliente fictício 3','0000404','2026','Responsabilidade civil',3200000,2500]].map(([id,cliente,s,a,tipo,valor,perc])=>({id,cliente,numero:num(s,a),tipo,valor,perc,telefone:'5511900000000',email:'contato@exemplo.com'}));
+const TIPOS_ACAO=['Ação de cobrança','Ação penal','Consumidor','Despejo','Execução de título','Indenização por danos materiais','Indenização por danos morais','Mandado de segurança','Monitória','Possessória','Previdenciária','Revisional de contrato'];
+function pintaCli(){const f=$('clb')?$('clb').value:'',so=P.filter(p=>!donos(p.numero).length),and=x=>{const p=P.find(p=>p.numero===x.numero);
+  return!p?`<span class="pz">Fora do acompanhamento</span><br><button class="lk" data-la="${x.numero}">Acompanhar</button>`:segredoCerto(p)?`<span class="pz">! Segredo de justiça: não atendido</span>`:`${esc(situacao(p).s)}<br><button class="lk" data-lv="${x.numero}">Ver andamentos</button>`};
+ $('cli').innerHTML=`<div class="topo"><h2>Clientes (${CL.length})</h2><button class="bt" id="clNovo">Novo cliente</button></div>
+ <p class="mut" style="max-width:76ch">Visível só com o código. Cada processo cadastrado aqui entra no acompanhamento e aparece na aba Processos.</p>
+ ${so.length?falta(`${so.length} processo${so.length>1?'s':''} sem cliente`,'Já estão no acompanhamento. Complete o cadastro: '+so.map(p=>`<button class="lk mono" data-ln="${p.numero}">${masc(p.numero)}</button>`).join('')):''}
+ ${CL.length?`<label for="clb">Buscar cliente</label><input id="clb" type="search" autocomplete="off" placeholder="Nome, número ou tipo de ação">
+ <table class="tb"><thead><tr><th>Cliente</th><th>Processo</th><th class="nu">Valor da causa</th><th class="nu">Cobrado</th><th>Contato</th><th>Andamento</th><th><span class="mut">Ações</span></th></tr></thead><tbody>${[...CL].sort((a,b)=>a.cliente.localeCompare(b.cliente,'pt-BR')).map(x=>`<tr data-q="${esc(sem([x.cliente,x.tipo,masc(x.numero),x.numero].join(' ')))}"><td data-l="Cliente"><span><b>${esc(x.cliente)}</b><small>${esc(x.tipo||'tipo de ação não informado')}</small></span></td><td data-l="Processo" class="mono">${masc(x.numero)}</td><td data-l="Valor da causa" class="nu">${x.valor?rs(x.valor):'não informado'}</td><td data-l="Cobrado" class="nu">${x.perc?pc(x.perc):'não informado'}</td><td data-l="Contato"><span>${[x.telefone&&foneTxt(x.telefone),x.email].filter(Boolean).map(esc).join('<br>')||'não informado'}</span></td><td data-l="Andamento"><span>${and(x)}</span></td><td class="at"><button class="lk" data-le="${esc(x.id)}">Editar</button><button class="lk" data-lx="${esc(x.id)}">Excluir</button></td></tr>`).join('')}</tbody></table>`:falta('Nenhum cliente cadastrado','Clique em Novo cliente para incluir o cliente e o processo.')}`;
+ const S=$('cli'),L=(k,g)=>S.querySelectorAll('[data-'+k+']').forEach(b=>b.onclick=()=>g(b.dataset[k],b));
+ $('clNovo').onclick=()=>editaL();if($('clb')){const q=()=>{const v=sem($('clb').value.trim());S.querySelectorAll('[data-q]').forEach(r=>{r.hidden=!r.dataset.q.includes(v)})};$('clb').value=f;$('clb').oninput=q;q()}
+ L('ln',n=>editaL(null,n));L('le',id=>editaL(CL.find(x=>x.id===id)));L('lv',n=>{vista='proc';abrir(n)});
+ L('la',n=>{if(cfg.modo==='demo')return exemplo();faz(async()=>{const er=await registra(n);if(er)aviso(er.length?`Processo no acompanhamento, com consulta parcial: ${er.join('; ')}.`:'Processo no acompanhamento.',er.length)})});
+ L('lx',(id,b)=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmar exclusão';return}faz(async()=>{CL=(await api('clienteRemover',{id})).clientes;aviso('Cliente excluído. O processo, o contato e os lançamentos continuam nas outras abas.')})})}
+function editaL(x,n){$('clG').reset();$('clE').textContent='';$('dlt').textContent=x?'Editar cliente':'Novo cliente';
+ $('cltl').innerHTML=[...new Set([...CL.map(y=>y.tipo).filter(Boolean),...TIPOS_ACAO])].map(y=>`<option value="${esc(y)}">`).join('');if(n)$('clR').value=masc(n);
+ if(x){$('clN').value=x.cliente;$('clR').value=masc(x.numero);$('clT').value=x.tipo;$('clV').value=x.valor?dec(x.valor):'';$('clP').value=x.perc?pc(x.perc).slice(0,-1):'';$('clF').value=!x.telefone?'':/^55\d{10,11}$/.test(x.telefone)?foneTxt(x.telefone):'+'+x.telefone;$('clM').value=x.email}
+ $('clR').oninput=()=>{const d=dig($('clR').value).slice(0,20);if(d.length===20)$('clR').value=masc(d)};
+ $('clG').onsubmit=e=>{e.preventDefault();const tx=i=>$(i).value.replace(/\s+/g,' ').trim(),fv=tx('clF'),v={id:x?x.id:'l'+Date.now(),cliente:tx('clN'),numero:dig($('clR').value),tipo:tx('clT'),valor:tx('clV')?lerNum(tx('clV')):0,perc:tx('clP')?lerNum(tx('clP')):0,telefone:fv?fone(fv)||'x':'',email:tx('clM')};
+  const p=P.find(q=>q.numero===v.numero),er=erroCliente(v,CL)||(p&&segredoCerto(p)?MSG_SEGREDO:'');if(er){$('clE').textContent=er;return}
+  $('dl').close();if(!p&&cfg.modo==='demo')return exemplo();
+  faz(async()=>{let fa=[];if(!p){fa=await registra(v.numero);if(!fa)return}
+   const r=await api('cliente',{item:v});CL=r.clientes;C=r.contatos;FN=r.financas;aviso(p?'Cliente guardado.':fa.length?`Cliente guardado e processo cadastrado, com consulta parcial: ${fa.join('; ')}.`:'Cliente guardado e processo consultado.',fa.length)})};$('dl').showModal()}
+$('clX').onclick=()=>$('dl').close();$('nvB').onclick=()=>editaL();$('abL').onclick=()=>{vista='cli';pinta()};
+
+/* ================= finanças: só com o código ================= */
+const EXF=()=>[{id:'f1',advogado:'Advogado A (exemplo)',cliente:'Cliente fictício 1',numero:num('0000101','2025'),valor:5000000,perc:3000,sucTipo:'perc',suc:1000},{id:'f2',advogado:'Advogado A (exemplo)',cliente:'Cliente fictício 2',numero:num('0000202','2023'),valor:1850000,perc:2000,sucTipo:'',suc:0},{id:'f3',advogado:'Advogada B (exemplo)',cliente:'Cliente fictício 3',numero:num('0000404','2026'),valor:3200000,perc:2500,sucTipo:'perc',suc:1000}];
+const rs=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),pc=n=>(n/100).toLocaleString('pt-BR',{maximumFractionDigits:2})+'%',dec=n=>(n/100).toLocaleString('pt-BR',{minimumFractionDigits:2});
+// aceita 10000 | 10.000 | 10.000,50 | 10000.50; devolve centavos (ou centésimos de %), ou NaN
+function lerNum(s){s=String(s).replace(/R\$|%|\s/g,'');if(/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(s)||/^\d+(,\d{1,2})?$/.test(s))s=s.replace(/\./g,'').replace(',','.');else if(!/^\d+\.\d{1,2}$/.test(s))return NaN;return Math.round(+s*100)}
+/* Metade do total de cada advogado vai para o titular; nos processos do próprio titular não há desconto.
+ * parte = o que vai para o titular; liquido = o que fica. A soma dos líquidos é sempre igual à soma dos totais. */
+const TITULAR='Rodolfo Ferreira';
+function grupos(){const m=new Map,kt=nomeChave(TITULAR);for(const x of FN){const k=nomeChave(x.advogado);if(!m.has(k))m.set(k,{k,nome:k===kt?TITULAR:x.advogado,l:[],valor:0,total:0});const g=m.get(k),c=contaFin(x);g.l.push({...x,c});g.valor+=x.valor;g.total+=c.total}
+ if(!m.size)return[];if(!m.has(kt))m.set(kt,{k:kt,nome:TITULAR,l:[],valor:0,total:0});
+ const T=m.get(kt),O=[...m.values()].filter(g=>g!==T).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+ for(const g of O){g.parte=Math.round(g.total/2);g.liquido=g.total-g.parte}
+ T.titular=true;T.de=O;T.parte=O.reduce((s,g)=>s+g.parte,0);T.liquido=T.total+T.parte;return[T,...O]}
+function pintaFin(){const G=grupos(),g=G.find(x=>x.k===abaFin),so=k=>G.reduce((s,x)=>s+x[k],0);if(!g)abaFin='';
+ const det=x=>[x.perc?`honorários de ${pc(x.perc)}: ${rs(x.c.hon)}`:'',x.sucTipo?`sucumbência${x.sucTipo==='perc'?' de '+pc(x.suc):''}: ${rs(x.c.suc)}`:''].filter(Boolean).join('<br>');
+ const td=(l,v,c='nu')=>`<td data-l="${l}" class="${c}">${v}</td>`,th=(...l)=>`<thead><tr>${l.map((x,i)=>`<th${i?' class="nu"':''}>${x}</th>`).join('')}</tr></thead>`;
+ const procs=()=>`<table class="tb"><thead><tr><th>Cliente</th><th>Processo</th><th class="nu">Valor da causa</th><th class="nu">Total do processo</th><th><span class="mut">Ações</span></th></tr></thead><tbody>${[...g.l].sort((a,b)=>a.cliente.localeCompare(b.cliente,'pt-BR')).map(x=>`<tr>${td('Cliente',esc(x.cliente),'')}${td('Processo',masc(x.numero),'mono')}${td('Valor da causa',rs(x.valor))}${td('Total do processo',`<span><b>${rs(x.c.total)}</b><small>${det(x)}</small></span>`)}<td class="at"><button class="lk" data-fe="${esc(x.id)}">Editar</button><button class="lk" data-fx="${esc(x.id)}">Excluir</button></td></tr>`).join('')}</tbody></table>`;
+ const conta=l=>`<table class="tb ct2"><tbody>${l.slice(0,-1).map(([a,b])=>`<tr><td>${a}</td><td class="nu">${b}</td></tr>`).join('')}</tbody><tfoot><tr><td>${l.at(-1)[0]}</td><td class="nu">${l.at(-1)[1]}</td></tr></tfoot></table>`;
+ $('fin').innerHTML=`<div class="topo"><h2>Finanças</h2><button class="bt" id="fNovo">Novo lançamento</button></div>
+ <p class="mut" style="max-width:76ch">Visível só com o código. Total do processo = honorários + sucumbência, os dois em % do valor da causa. Metade do total de cada advogado vai para ${TITULAR}. É uma previsão: não considera impostos, custas nem pagamentos já feitos.</p>
+ ${G.length?`<div class="sa" role="group" aria-label="Advogados"><button data-f="" aria-current="${!g}">Resultado geral</button>${G.map(x=>`<button data-f="${esc(x.k)}" aria-current="${x===g}">${esc(x.nome)}</button>`).join('')}</div>
+ ${g?`<h3>${g.titular?'Advogado ':''}${esc(g.nome)}</h3>${g.l.length?procs():''}${g.titular?`<h3>Resultado</h3>${conta([['Processos próprios',rs(g.total)],...g.de.map(x=>[`Metade de ${esc(x.nome)}`,rs(x.parte)]),['Total a receber',rs(g.liquido)]])}`:`<h3>Resultado</h3>${conta([['Total dos processos',rs(g.total)],[`Metade de ${TITULAR}`,'− '+rs(g.parte)],['Total a receber',rs(g.liquido)]])}`}`
+ :`<table class="tb">${th('Advogado','Processos','Valor das causas','Total dos processos',`Metade de ${TITULAR}`,'Total a receber')}<tbody>${G.map(x=>`<tr${x.titular?' class="ti"':''}>${td('Advogado',`<button class="lk" data-f="${esc(x.k)}">${x.titular?'Advogado ':''}${esc(x.nome)}</button>`,'')}${td('Processos',x.l.length)}${td('Valor das causas',rs(x.valor))}${td('Total dos processos',rs(x.total))}${td(`Metade de ${TITULAR}`,(x.titular?'+ ':'− ')+rs(x.parte))}${td('Total a receber',`<b>${rs(x.liquido)}</b>`)}</tr>`).join('')}</tbody><tfoot><tr>${td('','Total geral','')}${td('Processos',FN.length)}${td('Valor das causas',rs(so('valor')))}${td('Total dos processos',rs(so('total')))}<td class="at"></td>${td('Total a receber',rs(so('liquido')))}</tr></tfoot></table>`}`
+ :falta('Nenhum lançamento','Clique em Novo lançamento para incluir o advogado, o cliente, o processo e os valores.')}`;
+ $('fNovo').onclick=()=>editaF(null,g&&g.nome);$('fin').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{abaFin=b.dataset.f;pinta()});
+ $('fin').querySelectorAll('[data-fe]').forEach(b=>b.onclick=()=>editaF(FN.find(x=>x.id===b.dataset.fe)));
+ $('fin').querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmar exclusão';return}faz(async()=>{FN=(await api('financaRemover',{id:b.dataset.fx})).financas;aviso('Lançamento excluído.')})})}
+function editaF(x,adv){$('fF').reset();$('fe').textContent='';$('dft').textContent=x?'Editar lançamento':'Novo lançamento';
+ const G=grupos();$('fal').innerHTML=[...new Set([TITULAR,...G.map(g=>g.nome),...R.filter(q=>/^Advog/.test(q.funcao)).map(q=>q.nome)])].map(n=>`<option value="${esc(n)}">`).join('');$('fnl').innerHTML=P.filter(p=>!segredoCerto(p)).map(p=>`<option value="${masc(p.numero)}">${esc(nomeP(p))}</option>`).join('');
+ $('fa').value=x?x.advogado:adv||'';if(x){$('fc').value=x.cliente;$('fn').value=masc(x.numero);$('fv').value=dec(x.valor);$('fpc').value=pc(x.perc).slice(0,-1);$('fsv').value=x.sucTipo==='perc'?pc(x.suc).slice(0,-1):''}
+ const le=()=>({id:x?x.id:'f'+Date.now(),advogado:$('fa').value.replace(/\s+/g,' ').trim(),cliente:$('fc').value.replace(/\s+/g,' ').trim(),numero:dig($('fn').value),valor:lerNum($('fv').value),perc:$('fpc').value.trim()?lerNum($('fpc').value):0,...(s=>({sucTipo:s===0?'':'perc',suc:s}))($('fsv').value.trim()?lerNum($('fsv').value):0)});
+ const ve=()=>{const v=le(),c=contaFin(v);$('pf2').innerHTML=`<b>Total do processo:</b> ${rs(c.total)}<br><span class="mut">Honorários ${rs(c.hon)} + sucumbência ${rs(c.suc)}</span>`};
+ $('fn').oninput=()=>{const n=dig($('fn').value),k=donos(n)[0];if(n.length!==20)return;$('fn').value=masc(n);if(k){if(!$('fc').value.trim())$('fc').value=k.cliente;if(!$('fv').value.trim()&&k.valor)$('fv').value=dec(k.valor);if(!$('fpc').value.trim()&&k.perc)$('fpc').value=pc(k.perc).slice(0,-1);ve()}};
+ $('fF').oninput=ve;ve();$('fF').onsubmit=e=>{e.preventDefault();const v=le(),p=P.find(q=>q.numero===v.numero),er=erroFin(v,FN)||(p&&segredoCerto(p)?MSG_SEGREDO:'');if(er){$('fe').textContent=er;return}
+  $('df').close();faz(async()=>{FN=(await api('financa',{item:v})).financas;abaFin=nomeChave(v.advogado);aviso('Lançamento guardado.')})};$('df').showModal()}
+$('fX').onclick=()=>$('df').close();$('abF').onclick=()=>{vista='fin';pinta()};
+
+/* ================= telas ================= */
+function pinta(){
+ if(['ctt','fin','cli'].includes(vista)&&cfg.modo==='visita')vista='proc';if(vista!=='cli')$('cli').innerHTML='';$('cli').hidden=vista!=='cli';$('abL').setAttribute('aria-current',vista==='cli');$('form').hidden=vista!=='proc';if(vista!=='fin')$('fin').innerHTML='';$('fin').hidden=vista!=='fin';$('abF').setAttribute('aria-current',vista==='fin');$('ctt').hidden=vista!=='ctt';$('abT').setAttribute('aria-current',vista==='ctt');
+ $('abP').setAttribute('aria-current',vista==='proc');$('abC').setAttribute('aria-current',vista==='cal');
+ $('area').hidden=vista!=='proc';$('filtros').hidden=vista!=='proc'||!P.length;$('cal').hidden=vista!=='cal';
+ const so=$('fs').value,ss=[...new Set(P.map(p=>situacao(p).s))].sort();$('fs').innerHTML='<option value="">Todas</option>'+ss.map(x=>`<option>${esc(x)}</option>`).join('');$('fs').value=ss.includes(so)?so:'';
+ if(vista==='cal')pintaCal();if(vista==='ctt')pintaContatos();if(vista==='fin')pintaFin();if(vista==='cli')pintaCli();const V=filtrados();
+ document.body.classList.toggle('visita',cfg.modo==='visita');quem=cfg.modo==='visita'?'pelo responsável':'por você';$('cfgB').textContent=cfg.modo==='visita'?'Entrar com código':'Conexão';
+ const M={visita:['<b>Consulta aberta.</b> Para cadastrar ou alterar processos, é preciso o código.','Entrar com código'],demo:['<b>Exemplos fictícios.</b> Nenhum processo real está sendo consultado.','Conectar para usar de verdade'],local:['<b>Sem planilha.</b> Dados neste navegador; só publicações do DJEN.','Conectar a planilha'],planilha:['<b>Conectado à planilha.</b>','Alterar conexão']}[cfg.modo];
+ if(cfg.modo==='visita'&&porNumero)M[0]='<b>Consulta aberta.</b> Digite o número do processo para consultar.';$('modoT').innerHTML=M[0];$('busca').hidden=!(cfg.modo==='visita'&&porNumero);$('modoB').textContent=M[1];
+ if(!V.some(p=>p.numero===sel))sel=V[0]?.numero||null;
+ $('lista').innerHTML=`<div class="topo"><h2>Processos (${V.length<P.length?V.length+' de ':''}${P.length})</h2>${P.length?'<button class="bt g adm" onclick="todos()">Atualizar todos</button>':''}</div>`+V.map(p=>{if(segredoCerto(p))return`<button class="pst" aria-current="${p.numero===sel}" onclick="abrir('${p.numero}')"><b>${esc(titP(p))}</b><span class="mono">${masc(p.numero)}</span><span class="fl">! Segredo de justiça: não atendido</span></button>`;const s=situacao(p),u=modificado(p),n=novos(p),z=proxima(p);
+  return`<button class="pst" aria-current="${p.numero===sel}" onclick="abrir('${p.numero}')"><b>${esc(titP(p))}</b><span class="mono">${masc(p.numero)}</span><span class="st">${esc(s.s)}${s.concluso?' (concluso)':''}</span><span>${u?`Modificado em ${br(u)}`:'Ainda sem registros'}</span>${z?`<span class="pz">Resposta: ${br(z.data)} (${quando(z.data)})${z.estimado?', a confirmar':''}</span>`:''}${!u?'<span class="fl">! Sem informações disponíveis</span>':p.movs.length?'':'<span class="fl">! Andamentos indisponíveis</span>'}${n?`<span class="nv">${n} ${n>1?'novidades':'novidade'}</span>`:''}</button>`}).join('');
+ const p=P.find(x=>x.numero===sel);
+ if(!p&&P.length){$('det').innerHTML='<h2>Nenhum processo com esses filtros</h2>'+falta('Nada a mostrar aqui','Mude ou limpe os filtros acima.');return}
+ if(!p){$('det').innerHTML=`<h2>Nenhum processo ${cfg.modo==='visita'?'disponível para consulta':'cadastrado'}</h2>${cfg.modo==='visita'?(semP?falta('Informação não disponível nesta consulta','Este número não está disponível aqui. Consulte a fonte oficial.',LK(semP).tj+LK(semP).dj):porNumero?'<p>Digite o número do processo acima.</p>':''):'<p>Clique em Novo cliente e processo para começar.</p>'}`;return}
+ if(segredoCerto(p)){ // só chega aqui quem tem o código: visitante nunca recebe este processo
+  $('det').innerHTML=`<h2>${esc(titP(p))}</h2><p class="mono" style="margin:6px 0 14px">${masc(p.numero)}</p>${falta('Processo em segredo de justiça',`${MSG_SEGREDO} Sinal encontrado: ${esc(segredoCerto(p))}. As consultas, as datas e os avisos deste processo foram interrompidos. Recomendo excluir o registro.`,`<a href="https://esaj.tjsp.jus.br/cpopg/open.do" target="_blank" rel="noopener">Site do TJSP</a>`)}<div class="ac"><button class="bt" id="aEx">Excluir registro</button></div>`;
+  $('aEx').onclick=e=>excluir(p.numero,e.target);return}
+ const s=situacao(p),m=[...p.movs].sort(ordem),b=[...p.pubs].sort(ordem),lm=soRel?m.filter((x,i)=>!i||relevante(x)):m,z=proxima(p),D=datas(p),hj=hojeIso(),at=p.capas.map(c=>c.atualizado).filter(dia).sort().pop();
+ const N='<span class="nv">novo</span>';
+ $('det').innerHTML=`<h2>${esc(titP(p))}</h2><p style="margin:6px 0 0"><span class="mono">${masc(p.numero)}</span> · <a href="${esaj(p.numero)}" target="_blank" rel="noopener">Abrir no site do TJSP</a> · <a href="${djenUrl(p.numero)}" target="_blank" rel="noopener">Publicações no DJEN (CNJ)</a></p>
+ <div class="sit"><div class="${m.length?'p':'fx'}"><small>Situação deduzida</small><strong>${m.length?esc(s.s):'Indisponível'}</strong>${m.length?'':'<small>faltam os andamentos</small>'}</div><div class="${m.length?'':'fx'}"><small>Com o juiz para decidir</small><strong>${s.concluso?'Sim, '+ha(dias(s.concluso.data)):m.length?'Não consta':'Indisponível'}</strong>${m.length?'':'<small>faltam os andamentos</small>'}</div><div class="${modificado(p)?'':'fx'}"><small>Última modificação</small><strong>${modificado(p)?br(modificado(p)):'Indisponível'}</strong><small>${modificado(p)?ha(dias(modificado(p))):'sem andamento nem publicação'}</small></div><div class="${z?'':'fx'}"><small>Data para resposta</small><strong>${z?br(z.data):'Não identificada'}</strong>${!z?'<small>confira na fonte oficial</small>':''}${z?`<small>${quando(z.data)}${z.estimado?', a confirmar':z.manual?'':', confirmada'}</small>`:''}</div></div>
+ ${p.capas.length?'':falta('Classe, vara e assunto indisponíveis',porque.mov(p).replace('Os andamentos não são exibidos','Estes dados não são exibidos').replace('Os andamentos dependem','Estes dados dependem').replace('não trouxe andamentos deste processo','não trouxe estes dados'),LK(p.numero).tj)}<div class="res">${resumo(p).map(x=>`<p>${esc(x).replace(/^([^:]{3,50}:)/,'<b>$1</b>')}</p>`).join('')}<p class="mut">${p.consultado?`Consultado em ${new Date(p.consultado).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}.`:'Ainda não consultado.'}${at?` O tribunal enviou dados ao DataJud até ${br(at)}.`:''}</p></div>
+ <p class="adm">Consulta aberta: <b>${visivel(p)?'visível para quem tem o link':'oculto para visitantes'}</b>${!visivel(p)&&reservado(p)?` (${reservado(p)})`:''}. ${segredo(p)?'':`<button class="lk" id="aVi">${visivel(p)?'Ocultar dos visitantes':'Mostrar aos visitantes'}</button>`}</p>
+ <div class="ac"><button class="bt adm" id="aAt">Atualizar agora</button>${novos(p)?'<button class="bt g adm" id="aLi">Marcar como lido</button>':''}<button class="bt g" id="aCo">Copiar resumo para o Claude</button><button class="bt g adm" id="aRs">Enviar resumo</button><button class="bt g adm" id="aPa">Resumir decisão</button>${self===top?'<button class="bt g" onclick="print()">Imprimir</button>':''}<button class="bt g adm" id="aEx">Excluir</button></div>
+ ${Object.keys(s.graus).length>1?`<h3>Por instância</h3>${Object.entries(s.graus).map(([g,x])=>`<p style="margin:0 0 4px"><b>${esc(GR[g]||g)}:</b> ${g!=='G1'&&g!=='JE'&&x.s==='Arquivado'?'baixado, com devolução à origem':esc(x.s.toLowerCase())}${x.concluso?', concluso':''}</p>`).join('')}`:''}
+ <h3>Prazos e datas</h3>${blocoCal(p)}${D.filter(x=>x.manual||x.data>=soma(hj,-30)).map(linhaData).join('')||falta('Nenhum prazo recente identificado','Isso não quer dizer que não haja prazo correndo. '+(b.length?'As publicações guardadas não trazem prazo recente em dias.':porque.pub(p)),LK(p.numero).dj+LK(p.numero).tj)}${(v=>v.length?`<details><summary>Prazos mais antigos (${v.length})</summary>${v.map(linhaData).join('')}</details>`:'')(D.filter(x=>!x.manual&&x.data<soma(hj,-30)))}
+ ${b.filter(x=>!iso(x.data)||x.ficha.semData.length&&iso(x.data)>=soma(hj,-120)).map(x=>`${falta(!iso(x.data)?'Data de disponibilização indisponível':'Data não reconhecida: '+esc(listaE(x.ficha.semData)),`${esc(x.documento||x.tipo||'Publicação')} de ${br(x.data)}. ${!iso(x.data)?'Sem ela, o prazo não pôde ser calculado.':'A publicação cita este ato, mas a data não pôde ser lida com segurança.'}`,x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener">Ler o documento oficial</a>`:LK(p.numero).dj)}`).join('')}
+ ${b.some(x=>iso(x.data)>=soma(hj,-15)&&x.ficha.horas)?falta('Prazo em horas não calculado','Uma publicação recente fala em prazo contado em horas. Leia o documento oficial.',LK(p.numero).dj):''}
+ ${semPrazo(p).map(x=>`<div class="falta"><b>Prazo não calculado: ${esc(x.documento||x.tipo)} de ${br(x.data)}</b><p style="margin:0">A publicação não traz o prazo em dias, mas a lei pode fixá-lo, como em recurso, embargos ou manifestação. Confira no documento oficial.</p>${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener">Ler o documento oficial</a>`:LK(p.numero).dj}<button class="lk adm" data-z="" data-a="ed">Incluir data</button><button class="lk adm" data-z="${esc(x.id)}" data-a="vi">Já verifiquei</button></div>`).join('')}
+ <p class="mut" style="font-size:14px;max-width:72ch">As datas calculadas partem do prazo escrito na publicação e seguem o calendário acima. Não consideram prazo em dobro nem a quem o prazo se dirige.</p><button class="bt g adm" id="aDt">Incluir data</button>
+ <h3>Decisões e publicações</h3><p class="mut" style="font-size:14px">Resumos automáticos e padronizados. O texto completo, com nomes e detalhes, fica só no site oficial.</p>${b.length?b.map(x=>`<div class="pub"><b>${esc(x.documento||x.tipo||'Publicação')}</b> · ${br(x.data)} ${novo(p,x)?N:''}<div class="mut" style="font-size:14px">${esc([x.tipo,x.orgao].filter(Boolean).join(' · '))}</div><div style="font-size:14px">${datasPub(p,x)}</div>${/^Sem decisão ou prazo/.test(fichaTxt(x))?falta('Resumo indisponível','Nenhuma decisão ou prazo foi reconhecido nesta publicação. Leia o documento oficial.'):`<q>${esc(fichaTxt(x))}</q>`}<a href="${esc(x.link||djenUrl(p.numero))}" target="_blank" rel="noopener">${x.link?'Ler o documento no site oficial':'Procurar no DJEN (CNJ)'}</a></div>`).join(''):falta('Publicações indisponíveis',porque.pub(p),LK(p.numero).dj)}
+ <h3>Linha do tempo</h3>${m.length?`<label class="ck"><input type="checkbox" id="rl" ${soRel?'checked':''}> Mostrar só os andamentos relevantes (${m.filter((x,i)=>!i||relevante(x)).length} de ${m.length})</label><ul class="tl">${lm.map(x=>`<li class="${regra(x)||DEC.test(sem(x.nome))?'im':''}"><b>${esc(nomeC(x))}</b> ${novo(p,x)?N:''}<span>${br(x.data)} · ${esc(GR[x.grau]||x.grau)}</span></li>`).join('')}</ul>`:falta('Andamentos indisponíveis',porque.mov(p),LK(p.numero).tj)}`;
+ $('aAt').onclick=()=>faz(async()=>{aviso('Consultando. O DataJud pode levar até um minuto...');aviso(...await consultar(p.numero))});
+ if($('aLi'))$('aLi').onclick=()=>lido(p.numero);$('aCo').onclick=e=>{if(cfg.modo!=='visita'&&(reservado(p)||penal(p))&&!e.target.dataset.ok){e.target.dataset.ok=1;e.target.textContent='Pode haver sigilo: confirmar cópia';return}copiar(semDados(dossie(p)),e.target)};$('aEx').onclick=e=>excluir(p.numero,e.target);
+ if($('aVi'))$('aVi').onclick=e=>{if(!visivel(p)&&!e.target.dataset.ok){e.target.dataset.ok=1;e.target.textContent='Conferi que não há sigilo: mostrar';return}const z=copiaZ(p);z.publico=!visivel(p);guardaDatas(p.numero,z,z.publico?'Processo visível na consulta aberta.':'Processo oculto dos visitantes.')};$('aCl').onclick=()=>abreCal(p);$('aDt').onclick=()=>acaoData(p.numero,'','ed');$('det').querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>acaoData(p.numero,b.dataset.z,b.dataset.a));
+ $('aRs').onclick=()=>enviaResumo(p);$('aPa').onclick=()=>$('dc').showModal();if($('rl'))$('rl').onchange=e=>{soRel=e.target.checked;pinta()}}
+const lista=l=>(l||[]).map(d=>d.length>5?br(d):d.slice(3)+'/'+d.slice(0,2)).join('\n');
+function leDias(t){const o=[],e=[];for(const x of t.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean)){const m=x.match(/^(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?$/),d=m&&`${m[3]||'2028'}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+ if(!m||isNaN(Date.parse(d+'T12:00:00Z'))||soma(d,0)!==d)e.push(x);else o.push(m[3]?d:d.slice(5))}return{o:[...new Set(o)],e}}
+const blocoCal=p=>{const c=calDe(p),f=c.mais.length+c.menos.length;return`<div class="cl"><p><b>Contagem: ${esc(c.n)}</b> · <span class="${c.auto?'ec':'eo'}">${c.auto?(c.semClasse?'classe desconhecida: escolha o tipo':'deduzida da classe, confira'):'escolhida '+quem}</span></p><p>${calTxt(c)[0].toUpperCase()+calTxt(c).slice(1)}.${c.lei?` ${c.lei}.`:''} ${f?`Foro ${p.numero.slice(16)}: ${c.mais.length} dia(s) sem expediente incluído(s)${c.menos.length?` e ${c.menos.length} com expediente`:''}.`:`Nenhum feriado do foro ${p.numero.slice(16)} incluído.`}</p><button class="lk adm" id="aCl">Alterar contagem e feriados do foro</button></div>`};
+function abreCal(p){const c=calDe(p),pr=()=>{const t=$('kt').value,b=t==='pers'?{uteis:$('ku').value==='1',fer:$('kf').checked,rec:$('kr').checked}:TIPOS[t];$('kp').hidden=t!=='pers';$('kx').textContent=calTxt(b)[0].toUpperCase()+calTxt(b).slice(1)+'.'};
+ $('kt').innerHTML=Object.entries(TIPOS).map(([k,t])=>`<option value="${k}">${t.n}</option>`).join('');$('kt').value=c.tipo;$('ku').value=c.uteis?'1':'0';$('kf').checked=c.fer;$('kr').checked=c.rec;
+ $('km').value=lista(c.mais);$('kn').value=lista(c.menos);$('ke').textContent='';$('kfo').textContent=`Valem para todos os processos cadastrados do foro ${p.numero.slice(16)}. Escreva um por linha: 13/06 para todo ano ou 14/06/2027 para uma data só.`;pr();$('kF').onchange=pr;
+ $('kF').onsubmit=e=>{e.preventDefault();const m=leDias($('km').value),n=leDias($('kn').value),er=[...m.e,...n.e];if(er.length){$('ke').textContent='Não entendi: '+er.join(', ')+'. Use dia/mês ou dia/mês/ano.';return}
+  const cal={tipo:$('kt').value,uteis:$('ku').value==='1',fer:$('kf').checked,rec:$('kr').checked,mais:m.o,menos:n.o};$('dk').close();
+  faz(async()=>{for(const x of P.filter(x=>x.numero.slice(16)===p.numero.slice(16))){const z=copiaZ(x);z.cal=x.numero===p.numero?cal:{...z.cal,mais:m.o,menos:n.o};troca((await api('prazos',{numero:x.numero,prazos:z})).processo)}aviso('Calendário guardado. As datas ainda não confirmadas foram recalculadas.')})};
+ $('dk').showModal()}
+/* aviso em destaque no lugar da informação que faltou: o que falta, por quê e onde ver */
+const LK=n=>({tj:`<a href="${esaj(n)}" target="_blank" rel="noopener">Ver no site do TJSP</a>`,dj:`<a href="${djenUrl(n)}" target="_blank" rel="noopener">Ver no DJEN (CNJ)</a>`});
+const falta=(t,m,l='')=>`<div class="falta" role="note"><b>${t}</b>${m} ${l}</div>`;
+let falhas=LS.get('juridicar_falhas',{});
+const porque={
+ mov:p=>cfg.modo==='visita'?'Os andamentos não são exibidos nesta consulta.':cfg.modo==='local'?'Os andamentos dependem da conexão com a planilha.':falhas[p.numero]?.tj?`A última consulta falhou: ${esc(falhas[p.numero].tj)}.`:p.consultado?'O DataJud não trouxe andamentos deste processo. Ele pode estar atrasado, incompleto ou não incluir o processo.':'O processo ainda não foi consultado. Clique em Atualizar agora.',
+ pub:p=>cfg.modo!=='visita'&&falhas[p.numero]?.dj?`A última consulta falhou: ${esc(falhas[p.numero].dj)}.`:p.consultado?'Não há publicação registrada. Isso não significa que não exista decisão: confira na fonte oficial.':'As publicações ainda não foram consultadas.'};
+const faltas=p=>[p.capas.length?'':'classe e vara',p.movs.length?'':'andamentos',p.pubs.length?'':'publicações',p.pubs.some(x=>!iso(x.data)||x.ficha.semData.length)?'data citada em publicação':''].filter(Boolean);
+const datasPub=(p,x)=>{const d=iso(x.data);if(!d)return'Data de disponibilização não informada';const c=calDe(p),z=prazosDe(x).l[0],k=detalhaPrazo(d,z?z.n:1,z&&z.corridos,c);return`Disponibilizado em <b>${br(d)}</b> · publicado em <b>${br(k.pub)}</b>${z?` · prazo de <b>${br(k.ini)}</b> a <b>${br(k.fim)}</b>`:''}`};
+const linhaData=x=>{const B=(a,t)=>`<button class="lk" data-z="${esc(x.id)}" data-a="${a}">${t}</button>`,e=x.feito?'cumprido':x.estimado?(x.evento?'lida na publicação, a confirmar':'calculada, a confirmar'):x.manual?'incluída '+quem:'confirmada '+quem;
+ return`<div class="dt${x.feito?' f':''}"><p class="dh"><b>${br(x.data)}</b> · ${x.feito?'':quando(x.data)+' · '}<span class="${x.estimado&&!x.feito?'ec':'eo'}">${e}</span></p><p>${esc(x.desc)}</p>${x.oque?`<q><b>O que responder:</b> ${esc(x.oque)}. ${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener">Ler o documento oficial</a>`:''}</q>`:''}${x.varios?'<p class="pz">A publicação cita mais de um prazo. A data usa o menor: veja qual é o seu.</p>':''}
+ ${x.calc?`<small>Disponibilizado em ${br(x.disp)}, publicado em ${br(x.calc.pub)}, contagem de ${br(x.calc.ini)} a ${br(x.calc.fim)}.${x.data!==x.calc.fim?' A data acima foi definida '+quem+'.':''}</small>`:''}${x.nota?`<p><b>Providência:</b> ${esc(x.nota)}</p>`:''}
+ <div class="adm">${x.estimado&&!x.feito?B('cf','Confirmar data'):''}${B('ed','Corrigir data ou anotar providência')}${B('ok',x.feito?'Reabrir':'Marcar como cumprido')}${x.manual?B('ex','Excluir'):''}</div></div>`};
+const djenUrl=n=>`https://comunica.pje.jus.br/consulta?siglaTribunal=TJSP&numeroProcesso=${n}`;
+const esaj=n=>{const m=masc(n);return`https://esaj.tjsp.jus.br/cpopg/search.do?cbPesquisa=NUMPROC&numeroDigitoAnoUnificado=${m.slice(0,15)}&foroNumeroUnificado=${n.slice(16)}&dadosConsulta.valorConsultaNuUnificado=${m}&dadosConsulta.valorConsulta=&dadosConsulta.tipoNuProcesso=UNIFICADO`};
+$('pvB').onclick=()=>{$('pvc').textContent=CONTATO||'contato ainda não informado pelo responsável';$('pv').showModal()};$('pvX').onclick=()=>$('pv').close();
+document.querySelectorAll('[data-tu]').forEach(b=>b.onclick=()=>{$('tu').querySelector('[data-ct]').textContent=CONTATO||'contato ainda não informado';$('tu').showModal();$('tu').scrollTop=0});$('tuX').onclick=()=>$('tu').close();
+$('kX').onclick=()=>$('dk').close();$('zX').onclick=()=>$('dz').close();
+$('pX').onclick=()=>$('dc').close();
+$('pf').onsubmit=()=>{if(fichar($('px').value).sigilo){$('pf').reset();return aviso('A decisão menciona segredo de justiça. '+MSG_SEGREDO+' Nada foi salvo.',1)}const n=sel,x={id:'m'+Date.now(),data:$('pd').value,tipo:'Resumo incluído',documento:$('pt').value,orgao:'',ficha:fichar($('px').value,$('pd').value),link:''};$('pf').reset();faz(async()=>{troca((await api('publicacoes',{numero:n,itens:[x]})).processo);aviso('Resumo guardado. O texto colado foi descartado.')})};
+/* conexão */
+const abre=()=>{$('cu').value=cfg.url||'';$('cs').value=cfg.senha||'';$('cm').textContent='';$('em').textContent='';$('ce').value=email;$('nc').value=$('nm').textContent=$('om').textContent='';$('oa').checked=!!opcoes.andamentos;$('on').checked=opcoes.porNumero!==false;telaAcesso();$('dlg').showModal()}
+const telaAcesso=()=>{const on=cfg.modo==='planilha';$('mail').hidden=$('op').hidden=$('tc').hidden=$('cSair').hidden=!on;$('cuD').hidden=$('cLoc').hidden=$('cDem').hidden=$('cSem').hidden=!!API_URL;$('dt').textContent=on||!API_URL?'Conexão':'Entrar com código';
+ $('ci').textContent=API_URL?'A consulta é aberta. O código libera cadastrar, atualizar, editar e excluir processos.':'Cole o endereço do App da Web do Apps Script e o código de acesso gerado por configurar(). Eles ficam guardados só neste navegador.'};
+$('cfgB').onclick=$('modoB').onclick=abre;$('cX').onclick=()=>$('dlg').close();
+async function entra(c){const a=cfg;cfg=c;try{const r=await api('listar');P=r.processos;email=r.email||'';porNumero=!!r.porNumero;opcoes=r.opcoes||{};C=r.contatos||[];R=r.remetentes||[];modelo=r.modelo||'';whats=r.whats||'';FN=r.financas||[];CL=r.clientes||[];abaFin='';LS.set('acomp_cfg',c);sel=null;pinta();return''}catch(e){cfg=a;return e.message}}
+$('cLoc').onclick=async()=>{await entra({...cfg,modo:'local'});$('dlg').close();aviso('Pronto. Cadastre um processo para consultar o DJEN.')};
+$('cDem').onclick=async()=>{await entra({...cfg,modo:'demo'});$('dlg').close();aviso('')};
+$('cf').onsubmit=async e=>{e.preventDefault();const url=API_URL||$('cu').value.trim(),senha=$('cs').value.trim();
+ if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)){$('cm').textContent='O endereço deve começar com https://script.google.com/macros/s/ e terminar em /exec.';return}
+ if(!senha){$('cm').textContent='Digite o código de acesso.';return}
+ $('cOk').disabled=true;$('cm').textContent='Conectando...';const er=await entra({modo:'planilha',url,senha});$('cOk').disabled=false;if(er)$('cm').textContent=er;else{telaAcesso();$('cm').textContent='Conectado. Se quiser, cadastre abaixo o e-mail dos avisos.';aviso('Conectado à planilha.');if(email)$('dlg').close()}};
+$('cSair').onclick=async()=>{const c=API_URL?{modo:'visita'}:{modo:'demo'};P=[];C=[];FN=[];CL=[];email='';LS.set('acomp_cfg',c);const er=await entra(c);$('dlg').close();aviso(er||'Você saiu. O código foi apagado deste navegador.',er)};
+$('oS').onclick=async()=>{const o={andamentos:$('oa').checked,porNumero:$('on').checked};try{await api('opcoes',{opcoes:o});opcoes=o;$('om').textContent='Opções salvas.'}catch(x){$('om').textContent=x.message}};
+$('cN').onclick=async()=>{const n=$('nc').value.trim();if(n.length<10)return $('nm').textContent='Use pelo menos 10 caracteres.';$('cN').disabled=true;
+ try{await api('codigo',{novo:n});cfg.senha=n;LS.set('acomp_cfg',cfg);$('cs').value=n;$('nc').value='';$('nm').textContent='Código trocado. O anterior não vale mais.'}catch(x){$('nm').textContent=x.message}$('cN').disabled=false};
+$('cE').onclick=async()=>{const e=$('ce').value.trim();if(e&&!$('ce').checkValidity())return $('em').textContent='Confira o e-mail digitado.';$('cE').disabled=true;$('em').textContent='Salvando...';
+ try{await api('email',{email:e});email=e;$('em').textContent=e?'Salvo. Enviei uma mensagem de teste para '+e+'.':'Avisos por e-mail desligados.'}catch(x){$('em').textContent=x.message}$('cE').disabled=false};
+(async()=>{let er=await entra(cfg);if(er&&API_URL&&cfg.modo==='planilha'&&/ódigo/.test(er)){await entra({modo:'visita'})}if(er){aviso(er,1);pinta()}const m=location.hash.match(/^#p=(\d{20})$/);if(m&&P.some(p=>p.numero===m[1]))ir(m[1]);auto();setInterval(auto,6e5)})();
+</script>
+</body>
+</html>
