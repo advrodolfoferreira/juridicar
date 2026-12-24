@@ -1,4 +1,5 @@
-# Juridicar
+# Juridicar (piloto)
+
 Painel para acompanhar processos públicos do TJSP: situação, datas para resposta, calendário, andamentos, decisões e resumo.
 
 > **Aviso legal:** uso apenas informativo. Os dados podem ter erro ou atraso. A plataforma não garante a veracidade deles e, na medida permitida em lei, não responde pelo uso que se faça deles. O correto é consultar os sites oficiais (TJSP e DJEN) e os autos, que prevalecem. Veja [Termo de uso e aviso legal](#termo-de-uso-e-aviso-legal).
@@ -40,6 +41,7 @@ Ao alterar o código depois, use **Implantar > Gerenciar implantações > Editar
 | E-mail, providências, reuniões e decisões resumidas à mão | não | sim |
 | Processos em segredo de justiça | não aparecem | cadastro recusado |
 | Clientes, Contatos e Finanças | não | sim |
+| Processos que a página não conseguiu conferir | não aparecem | aparecem, com o motivo e o botão para liberar |
 | Lista de processos | só digitando o número | sim |
 | Texto das publicações, com nomes | não é guardado: só no link oficial | não é guardado: só no link oficial |
 | Andamentos do DataJud | só se você ligar | sim |
@@ -120,7 +122,7 @@ A aba **Finanças** só aparece para quem entrou com o código, e a planilha con
 | Dado | Fonte | Quem consulta |
 |---|---|---|
 | Andamentos, classe, vara, assunto | API Pública do DataJud (CNJ) | Apps Script |
-| Decisões e intimações, só em resumo | API do DJEN (CNJ) | O seu navegador, porque a API recusa servidores fora do Brasil |
+| Decisões e intimações, só em resumo, e classe | API do DJEN (CNJ) | O seu navegador, porque a API recusa servidores fora do Brasil |
 
 ## Limites
 - O DataJud tem atraso: a página mostra até que data o tribunal enviou dados.
@@ -133,7 +135,7 @@ A aba **Finanças** só aparece para quem entrou com o código, e a planilha con
 - Prazos devem ser conferidos nos autos ou com o advogado.
 
 ## Problemas comuns
-- **"DataJud recusou a chave":** o CNJ trocou a chave pública. Copie a nova em https://datajud-wiki.cnj.jus.br/api-publica/acesso e crie a propriedade `DATAJUD_KEY`.
+- **"DataJud recusou a chave":** o CNJ trocou a chave pública. O script procura a nova sozinho na página do CNJ; se o aviso aparecer mesmo assim, copie a nova em https://datajud-wiki.cnj.jus.br/api-publica/acesso e crie a propriedade `DATAJUD_KEY`.
 - **"O DJEN recusou o acesso (403)":** desligue a VPN.
 - **"Não foi possível falar com o Apps Script":** confira se a implantação está como "Qualquer pessoa".
 
@@ -143,6 +145,7 @@ A aba **Finanças** só aparece para quem entrou com o código, e a planilha con
 - **Se você usou uma versão anterior:** execute **configurar** de novo. Ela troca os textos salvos por resumos. O histórico de versões da planilha ainda pode ter os textos: se for o caso, crie uma planilha nova.
 - **Planilha:** não compartilhe. Ela guarda tudo, inclusive o que é oculto na página.
 - **Segredo de justiça:** a plataforma não trabalha com esses processos. O cadastro é recusado, sem salvar nada, quando há nível de sigilo no DataJud, classe ou assunto de família, infância, crime sexual ou medida protetiva, ou publicação que cita o segredo. Se o sinal surgir depois, as consultas e os avisos param e a página recomenda excluir. A detecção é automática e pode falhar: não cadastre processo que você sabe ser sigiloso.
+- **Processo cadastrado que não aparece na consulta pública:** abra-o com o código. O quadro **Oculto na consulta pública** diz o motivo. O mais comum é o DataJud não ter trazido o processo: sem classe e assunto, a página não confere o sigilo sozinha e não mostra o processo. Clique em **Atualizar agora**; se continuar, confira nos autos e, não havendo segredo, use **Mostrar aos visitantes**. Com sinal de segredo de justiça, não há como liberar.
 - **DataJud:** o termo de uso é não comercial, veda distribuir informações da API (cláusula 3.8) e pede ciência ao CNJ do que for divulgado ao público (3.9). Por isso, os andamentos vêm desligados para visitantes.
 - **Lista de processos:** o Código de Ética da OAB (art. 42, IV) veda divulgar listas de clientes e demandas. Por isso, **Não listar processos** vem ligado: o visitante precisa digitar o número.
 - **Inteligência artificial:** o botão de copiar leva só o resumo e pede confirmação quando pode haver sigilo. Não cole texto sigiloso em ferramenta sem garantia de confidencialidade.

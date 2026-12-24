@@ -333,7 +333,7 @@ function fichar(texto,disp){const dt=achaDatas(texto,iso(disp)),t=sem(String(tex
   pede:/\b(manifest|especifi|providenci|comprov|junte|emend|regulariz|recolh|cumpra|apresent)/.test(t),sigilo:/segredo de justica|sigilo (processual|dos autos|de justica)|tramita(cao)? em sigilo/.test(t)&&!/(indefir\w*|afast\w*|levant\w*|retir\w*|nao (ha|cabe|se justifica|e caso)).{0,60}(segredo|sigilo)/.test(t),datas:dt.datas,semData:dt.semData}}
 // só aceita números, sinais e frases das listas acima: nada escrito por terceiros passa
 function limpaFicha(f){f=f&&typeof f==='object'?f:{};const so=(l,L)=>(Array.isArray(l)?l:[]).filter(x=>L.some(y=>y[1]===x)).slice(0,4);
- return{prazos:(Array.isArray(f.prazos)?f.prazos:[]).filter(x=>x&&x.n>0&&x.n<=120).slice(0,6).map(x=>({n:Math.floor(+x.n),corridos:!!x.corridos,atos:so(x.atos,ATOS)})),horas:!!f.horas,inv:!!f.inv,atos:so(f.atos,ATOS),res:so(f.res,RES),pede:!!f.pede,sigilo:!!f.sigilo,
+ return{prazos:(Array.isArray(f.prazos)?f.prazos:[]).filter(x=>x&&x.n>0&&x.n<=120).slice(0,6).map(x=>({n:Math.floor(+x.n),corridos:!!x.corridos,atos:so(x.atos,ATOS)})),horas:!!f.horas,inv:!!f.inv,atos:so(f.atos,ATOS),res:so(f.res,RES),pede:!!f.pede,sigilo:!!f.sigilo,classe:limpaClasse(f.classe),
   datas:(Array.isArray(f.datas)?f.datas:[]).filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&EVT.some(e=>e[1]===x.t)).slice(0,8).map(x=>({d:x.d,h:/^\d\d:\d\d$/.test(x.h)?x.h:'',t:x.t})),semData:so(f.semData,EVT)}}
 /* Execução invertida: o devedor (INSS ou Fazenda) apresenta os cálculos. Sem prazo escrito, conta 60 dias pelo calendário do processo. */
 const DIAS_INV=60,INV_OQUE='Apresentar os cálculos (execução invertida, a cargo do devedor)';
@@ -346,13 +346,16 @@ function fichaTxt(x){const f=x.ficha,o=[];if(f.res.length)o.push(maiu(listaE(f.r
  if(!f.prazos.length&&f.pede)o.push(`Pede providência${f.atos.length?': '+listaE(f.atos):''}, sem prazo em dias no texto.`);if(f.horas)o.push('Traz prazo em horas.');
  return o.join(' ')||'Sem decisão ou prazo reconhecido automaticamente.'}
 const ehDecisao=x=>/senten|decis|ac[oó]rd|despach/i.test((x.documento||'')+' '+(x.tipo||''))||x.ficha.res.length>0;
-const classes=p=>sem(p.capas.map(c=>[c.classe,...(c.assuntos||[])].join(' ')).join(' '));
+// a classe vem do DataJud e também das publicações do DJEN, que não trazem o assunto
+const classes=p=>sem([...p.capas.map(c=>[c.classe,...(c.assuntos||[])].join(' ')),...p.pubs.map(x=>(x.ficha||{}).classe||'')].join(' '));
+const temClasse=p=>p.capas.some(c=>c.classe)||p.pubs.some(x=>(x.ficha||{}).classe);
+const limpaClasse=t=>String(t||'').replace(/[^A-Za-zÀ-ÿ ,()\/-]/g,' ').replace(/\s+/g,' ').trim().slice(0,90);
 const penal=p=>/penal|criminal|crime|inquerito|habeas|execucao da pena|termo circunstanciado|maria da penha|medidas protetivas/.test(classes(p))||p.pubs.some(x=>{const o=sem(x.orgao||'');return/criminal|\bjuri\b|violencia domestica/.test(o)&&!/civel/.test(o)});
 const jecrim=p=>/termo circunstanciado|sumarissimo/.test(classes(p))||penal(p)&&(p.capas.some(c=>c.grau==='JE'||c.grau==='TR'||/juizado/.test(sem(c.orgao||'')))||p.pubs.some(x=>/juizado especial criminal|jecrim/.test(sem(x.orgao||''))));
 const infancia=p=>/infracion|adocao|poder familiar|acolhimento institucional|infancia/.test(classes(p));
 function calDe(p){ // calendário escolhido pelo usuário ou deduzido da classe do processo
  const z=(p.prazos||{}).cal||{},t=TIPOS[z.tipo]?z.tipo:infancia(p)?'inf':jecrim(p)?'jec':penal(p)?'urg':'civ',b=TIPOS[t];
- return{...b,...(t==='pers'?{uteis:!!z.uteis,fer:!!z.fer,rec:!!z.rec}:{}),tipo:t,auto:!TIPOS[z.tipo]||z.auto===true,semClasse:!p.capas.some(x=>x.classe),mais:z.mais||[],menos:z.menos||[]}}
+ return{...b,...(t==='pers'?{uteis:!!z.uteis,fer:!!z.fer,rec:!!z.rec}:{}),tipo:t,auto:!TIPOS[z.tipo]||z.auto===true,semClasse:!temClasse(p),mais:z.mais||[],menos:z.menos||[]}}
 const calTxt=c=>`${c.uteis?'só dias úteis':'dias corridos'}, ${c.fer?(c.uteis?'sem contar feriados':'sem começar nem vencer em feriado'):'feriados contam como dia comum'}, ${c.rec?'parado de 20/12 a 20/01':'sem parar no fim do ano'}`;
 function datas(p){ // {id,data,desc,estimado,feito,manual}
  const z=p.prazos||{},aj=z.ajustes||{},nt=z.notas||{},ft=z.feitos||[],cal=calDe(p),o=[];if(segredoCerto(p))return o;
@@ -370,17 +373,16 @@ const modificado=p=>[...p.movs,...p.pubs].map(x=>iso(x.data)).sort().pop()||'';
 /* ---------- sigilo ----------
  * segredoCerto(): a plataforma não trabalha com estes: o cadastro é recusado e, se o sinal surgir depois, tudo para
  *   (CPC, art. 189; ECA, art. 143; CP, art. 234-B; nível de sigilo no DataJud; publicação que cita o segredo).
- * segredo(): inclui a classe ainda desconhecida, que não aparece para visitantes.
- * reservado(): inclui também os casos que podem ser sigilosos; o responsável decide depois de conferir. */
+ * reservado(): inclui também os casos que podem ser sigilosos e os que a página não conseguiu conferir (sem classe ou sem assunto).
+ *   Ficam ocultos do visitante e sem avisos até o responsável conferir nos autos e liberar. */
 const segredoCerto=p=>{const t=classes(p);
  return p.capas.some(c=>c.sigilo)?'nível de sigilo informado pelo tribunal':infancia(p)?'infância e juventude':/\balimentos\b|divorcio|separacao (judicial|de corpos|consensual|litigiosa)|\bguarda\b(?! (municipal|civil|metropolitana|portuaria))|uniao estavel|\bcasamento\b|paternidade|filiacao(?! (partidaria|sindical))|regulamentacao de visitas|alienacao parental/.test(t)?'família':
  /dignidade sexual|estupro|importunacao sexual|exploracao sexual|assedio sexual/.test(t)?'crime contra a dignidade sexual':/medidas? protetivas?/.test(t)?'medida protetiva':
  p.pubs.some(x=>x.ficha.sigilo)?'a publicação menciona segredo de justiça':''};
-const segredo=p=>segredoCerto(p)||(!p.capas.some(c=>c.classe)?'classe desconhecida, sem como conferir o sigilo':'');
 const MSG_SEGREDO='A plataforma não trabalha com processos em segredo de justiça.';
-const reservado=p=>segredo(p)||(/arbitra(l|gem)/.test(classes(p))?'arbitragem, que pode ser confidencial':/violencia domestica|maria da penha|interdicao|curatela/.test(classes(p)+' '+sem(p.pubs.map(x=>x.orgao||'').join(' ')))?'pode envolver vítima ou pessoa protegida':/familia|infancia/.test(sem([...p.capas,...p.pubs].map(x=>x.orgao||'').join(' ')))?'vara de família ou infância':'');
-const visivel=p=>{if(segredo(p))return false;const v=(p.prazos||{}).publico;return typeof v==='boolean'?v:!reservado(p)};
-const barrado=p=>segredo(p)||(reservado(p)&&!visivel(p)?reservado(p):'');
+const reservado=p=>segredoCerto(p)||(/arbitra(l|gem)/.test(classes(p))?'arbitragem, que pode ser confidencial':/violencia domestica|maria da penha|interdicao|curatela/.test(classes(p)+' '+sem(p.pubs.map(x=>x.orgao||'').join(' ')))?'pode envolver vítima ou pessoa protegida':/familia|infancia/.test(sem([...p.capas,...p.pubs].map(x=>x.orgao||'').join(' ')))?'vara de família ou infância':!temClasse(p)?'classe não informada pelo DataJud nem pelo DJEN':!p.capas.some(c=>c.classe)?'assunto não informado: o DataJud ainda não trouxe este processo':'');
+const visivel=p=>{if(segredoCerto(p))return false;const v=(p.prazos||{}).publico;return typeof v==='boolean'?v:!reservado(p)};
+const barrado=p=>segredoCerto(p)||(visivel(p)?'':reservado(p));
 // retira documentos e contatos pessoais do texto
 const semDados=t=>String(t||'').replace(/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b(?![\d.-])/g,'[CPF]').replace(/\b(R\.?G\.?|identidade)([^\d]{0,12})[\d.]{5,12}-?[\dXx]?\b/gi,'$1$2[documento]').replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g,'[e-mail]').replace(/\(?\b\d{2}\)?[ -]?9?\d{4}-\d{4}\b/g,'[telefone]');
 let quem='por você';
@@ -490,7 +492,7 @@ async function api(acao,d={}){
  if(acao==='remover')L=L.filter(x=>x!==p);
  if(acao==='lido')p.lido=h;
  if(acao==='andamentos')return{processo:p,pulou:true};
- if(acao==='publicacoes'){const t=new Set(p.pubs.map(x=>x.id));for(const x of d.itens)if(!t.has(x.id))p.pubs.push({...x,visto:h});else if(x.ficha.inv)p.pubs.find(y=>y.id===x.id).ficha=x.ficha;p.consultado=h}
+ if(acao==='publicacoes'){const t=new Set(p.pubs.map(x=>x.id));for(const x of d.itens)if(!t.has(x.id))p.pubs.push({...x,visto:h});else if(x.ficha.inv||x.ficha.classe){const y=p.pubs.find(y=>y.id===x.id);y.ficha={...x.ficha,sigilo:x.ficha.sigilo||y.ficha.sigilo}}p.consultado=h}
  if(!demo)LS.set('acomp_proc',L);return{processo:acao==='remover'?null:p}}
 
 /* DJEN: consulta direta do navegador, porque a API recusa servidores fora do Brasil */
@@ -505,7 +507,7 @@ async function djen(n){
   if(!r.ok)throw Error('DJEN indisponível (código '+r.status+')');
   const j=await r.json(),l=j.items||[];o.push(...l.filter(x=>!x.motivo_cancelamento));
   if(!l.length||g*50>=(j.count||0))break;await espera(1100)}
- return o.map(x=>({id:String(x.id||x.hash),data:String(x.data_disponibilizacao||''),tipo:x.tipoComunicacao||'',documento:x.tipoDocumento||'',orgao:x.nomeOrgao||'',ficha:fichar(limpa(x.texto),x.data_disponibilizacao),link:/^https:\/\//.test(x.link||'')?x.link:''}))}
+ return o.map(x=>({id:String(x.id||x.hash),data:String(x.data_disponibilizacao||''),tipo:x.tipoComunicacao||'',documento:x.tipoDocumento||'',orgao:x.nomeOrgao||'',ficha:{...fichar(limpa(x.texto),x.data_disponibilizacao),classe:limpaClasse(x.nomeClasse)},link:/^https:\/\//.test(x.link||'')?x.link:''}))}
 
 /* modo claro ou escuro: segue o aparelho até a pessoa escolher */
 const escuro=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
@@ -715,7 +717,7 @@ function pintaCli(){const f=$('clb')?$('clb').value:'',so=P.filter(p=>!donos(p.n
  const S=$('cli'),L=(k,g)=>S.querySelectorAll('[data-'+k+']').forEach(b=>b.onclick=()=>g(b.dataset[k],b));
  $('clNovo').onclick=()=>editaL();if($('clb')){const q=()=>{const v=sem($('clb').value.trim());S.querySelectorAll('[data-q]').forEach(r=>{r.hidden=!r.dataset.q.includes(v)})};$('clb').value=f;$('clb').oninput=q;q()}
  L('ln',n=>editaL(null,n));L('le',id=>editaL(CL.find(x=>x.id===id)));L('lv',n=>{vista='proc';abrir(n)});
- L('la',n=>{if(cfg.modo==='demo')return exemplo();faz(async()=>{const er=await registra(n);if(er)aviso(er.length?`Processo no acompanhamento, com consulta parcial: ${er.join('; ')}.`:'Processo no acompanhamento.',er.length)})});
+ L('la',n=>{if(cfg.modo==='demo')return exemplo();faz(async()=>{const er=await registra(n);if(er)aviso(er.length?`Processo no acompanhamento, com consulta parcial: ${er.join('; ')}.${avisoOculto(n)}`:'Processo no acompanhamento.'+avisoOculto(n),er.length)})});
  L('lx',(id,b)=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmar exclusão';return}faz(async()=>{CL=(await api('clienteRemover',{id})).clientes;aviso('Cliente excluído. O processo, o contato e os lançamentos continuam nas outras abas.')})})}
 function editaL(x,n){$('clG').reset();$('clE').textContent='';$('dlt').textContent=x?'Editar cliente':'Novo cliente';
  $('cltl').innerHTML=[...new Set([...CL.map(y=>y.tipo).filter(Boolean),...TIPOS_ACAO])].map(y=>`<option value="${esc(y)}">`).join('');if(n)$('clR').value=masc(n);
@@ -725,7 +727,7 @@ function editaL(x,n){$('clG').reset();$('clE').textContent='';$('dlt').textConte
   const p=P.find(q=>q.numero===v.numero),er=erroCliente(v,CL)||(p&&segredoCerto(p)?MSG_SEGREDO:'');if(er){$('clE').textContent=er;return}
   $('dl').close();if(!p&&cfg.modo==='demo')return exemplo();
   faz(async()=>{let fa=[];if(!p){fa=await registra(v.numero);if(!fa)return}
-   const r=await api('cliente',{item:v});CL=r.clientes;C=r.contatos;FN=r.financas;aviso(p?'Cliente guardado.':fa.length?`Cliente guardado e processo cadastrado, com consulta parcial: ${fa.join('; ')}.`:'Cliente guardado e processo consultado.',fa.length)})};$('dl').showModal()}
+   const r=await api('cliente',{item:v});CL=r.clientes;C=r.contatos;FN=r.financas;aviso(p?'Cliente guardado.':fa.length?`Cliente guardado e processo cadastrado, com consulta parcial: ${fa.join('; ')}.${avisoOculto(v.numero)}`:'Cliente guardado e processo consultado.'+avisoOculto(v.numero),fa.length)})};$('dl').showModal()}
 $('clX').onclick=()=>$('dl').close();$('nvB').onclick=()=>editaL();$('abL').onclick=()=>{vista='cli';pinta()};
 
 /* ================= finanças: só com o código ================= */
@@ -777,10 +779,10 @@ function pinta(){
  if(cfg.modo==='visita'&&porNumero)M[0]='<b>Consulta aberta.</b> Digite o número do processo para consultar.';$('modoT').innerHTML=M[0];$('busca').hidden=!(cfg.modo==='visita'&&porNumero);$('modoB').textContent=M[1];
  if(!V.some(p=>p.numero===sel))sel=V[0]?.numero||null;
  $('lista').innerHTML=`<div class="topo"><h2>Processos (${V.length<P.length?V.length+' de ':''}${P.length})</h2>${P.length?'<button class="bt g adm" onclick="todos()">Atualizar todos</button>':''}</div>`+V.map(p=>{if(segredoCerto(p))return`<button class="pst" aria-current="${p.numero===sel}" onclick="abrir('${p.numero}')"><b>${esc(titP(p))}</b><span class="mono">${masc(p.numero)}</span><span class="fl">! Segredo de justiça: não atendido</span></button>`;const s=situacao(p),u=modificado(p),n=novos(p),z=proxima(p);
-  return`<button class="pst" aria-current="${p.numero===sel}" onclick="abrir('${p.numero}')"><b>${esc(titP(p))}</b><span class="mono">${masc(p.numero)}</span><span class="st">${esc(s.s)}${s.concluso?' (concluso)':''}</span><span>${u?`Modificado em ${br(u)}`:'Ainda sem registros'}</span>${z?`<span class="pz">Resposta: ${br(z.data)} (${quando(z.data)})${z.estimado?', a confirmar':''}</span>`:''}${!u?'<span class="fl">! Sem informações disponíveis</span>':p.movs.length?'':'<span class="fl">! Andamentos indisponíveis</span>'}${n?`<span class="nv">${n} ${n>1?'novidades':'novidade'}</span>`:''}</button>`}).join('');
+  return`<button class="pst" aria-current="${p.numero===sel}" onclick="abrir('${p.numero}')"><b>${esc(titP(p))}</b><span class="mono">${masc(p.numero)}</span><span class="st">${esc(s.s)}${s.concluso?' (concluso)':''}</span><span>${u?`Modificado em ${br(u)}`:'Ainda sem registros'}</span>${z?`<span class="pz">Resposta: ${br(z.data)} (${quando(z.data)})${z.estimado?', a confirmar':''}</span>`:''}${!u?'<span class="fl">! Sem informações disponíveis</span>':p.movs.length?'':'<span class="fl">! Andamentos indisponíveis</span>'}${cfg.modo!=='visita'&&!visivel(p)?'<span class="fl">! Oculto na consulta pública</span>':''}${n?`<span class="nv">${n} ${n>1?'novidades':'novidade'}</span>`:''}</button>`}).join('');
  const p=P.find(x=>x.numero===sel);
  if(!p&&P.length){$('det').innerHTML='<h2>Nenhum processo com esses filtros</h2>'+falta('Nada a mostrar aqui','Mude ou limpe os filtros acima.');return}
- if(!p){$('det').innerHTML=`<h2>Nenhum processo ${cfg.modo==='visita'?'disponível para consulta':'cadastrado'}</h2>${cfg.modo==='visita'?(semP?falta('Informação não disponível nesta consulta','Este número não está disponível aqui. Consulte a fonte oficial.',LK(semP).tj+LK(semP).dj):porNumero?'<p>Digite o número do processo acima.</p>':''):'<p>Clique em Novo cliente e processo para começar.</p>'}`;return}
+ if(!p){$('det').innerHTML=`<h2>Nenhum processo ${cfg.modo==='visita'?'disponível para consulta':'cadastrado'}</h2>${cfg.modo==='visita'?(semP?falta('Informação não disponível nesta consulta','Esta página não pesquisa todo o TJSP: mostra só parte dos processos acompanhados pela equipe. Confira o número ou consulte a fonte oficial.',LK(semP).tj+LK(semP).dj):porNumero?'<p>Digite o número do processo acima. A consulta mostra só parte dos processos acompanhados pela equipe, e não todos os do TJSP.</p>':''):'<p>Clique em Novo cliente e processo para começar.</p>'}`;return}
  if(segredoCerto(p)){ // só chega aqui quem tem o código: visitante nunca recebe este processo
   $('det').innerHTML=`<h2>${esc(titP(p))}</h2><p class="mono" style="margin:6px 0 14px">${masc(p.numero)}</p>${falta('Processo em segredo de justiça',`${MSG_SEGREDO} Sinal encontrado: ${esc(segredoCerto(p))}. As consultas, as datas e os avisos deste processo foram interrompidos. Recomendo excluir o registro.`,`<a href="https://esaj.tjsp.jus.br/cpopg/open.do" target="_blank" rel="noopener">Site do TJSP</a>`)}<div class="ac"><button class="bt" id="aEx">Excluir registro</button></div>`;
   $('aEx').onclick=e=>excluir(p.numero,e.target);return}
@@ -789,7 +791,7 @@ function pinta(){
  $('det').innerHTML=`<h2>${esc(titP(p))}</h2><p style="margin:6px 0 0"><span class="mono">${masc(p.numero)}</span> · <a href="${esaj(p.numero)}" target="_blank" rel="noopener">Abrir no site do TJSP</a> · <a href="${djenUrl(p.numero)}" target="_blank" rel="noopener">Publicações no DJEN (CNJ)</a></p>
  <div class="sit"><div class="${m.length?'p':'fx'}"><small>Situação deduzida</small><strong>${m.length?esc(s.s):'Indisponível'}</strong>${m.length?'':'<small>faltam os andamentos</small>'}</div><div class="${m.length?'':'fx'}"><small>Com o juiz para decidir</small><strong>${s.concluso?'Sim, '+ha(dias(s.concluso.data)):m.length?'Não consta':'Indisponível'}</strong>${m.length?'':'<small>faltam os andamentos</small>'}</div><div class="${modificado(p)?'':'fx'}"><small>Última modificação</small><strong>${modificado(p)?br(modificado(p)):'Indisponível'}</strong><small>${modificado(p)?ha(dias(modificado(p))):'sem andamento nem publicação'}</small></div><div class="${z?'':'fx'}"><small>Data para resposta</small><strong>${z?br(z.data):'Não identificada'}</strong>${!z?'<small>confira na fonte oficial</small>':''}${z?`<small>${quando(z.data)}${z.estimado?', a confirmar':z.manual?'':', confirmada'}</small>`:''}</div></div>
  ${p.capas.length?'':falta('Classe, vara e assunto indisponíveis',porque.mov(p).replace('Os andamentos não são exibidos','Estes dados não são exibidos').replace('Os andamentos dependem','Estes dados dependem').replace('não trouxe andamentos deste processo','não trouxe estes dados'),LK(p.numero).tj)}<div class="res">${resumo(p).map(x=>`<p>${esc(x).replace(/^([^:]{3,50}:)/,'<b>$1</b>')}</p>`).join('')}<p class="mut">${p.consultado?`Consultado em ${new Date(p.consultado).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}.`:'Ainda não consultado.'}${at?` O tribunal enviou dados ao DataJud até ${br(at)}.`:''}</p></div>
- <p class="adm">Consulta aberta: <b>${visivel(p)?'visível para quem tem o link':'oculto para visitantes'}</b>${!visivel(p)&&reservado(p)?` (${reservado(p)})`:''}. ${segredo(p)?'':`<button class="lk" id="aVi">${visivel(p)?'Ocultar dos visitantes':'Mostrar aos visitantes'}</button>`}</p>
+ ${consultaAberta(p)}
  <div class="ac"><button class="bt adm" id="aAt">Atualizar agora</button>${novos(p)?'<button class="bt g adm" id="aLi">Marcar como lido</button>':''}<button class="bt g" id="aCo">Copiar resumo para o Claude</button><button class="bt g adm" id="aRs">Enviar resumo</button><button class="bt g adm" id="aPa">Resumir decisão</button>${self===top?'<button class="bt g" onclick="print()">Imprimir</button>':''}<button class="bt g adm" id="aEx">Excluir</button></div>
  ${Object.keys(s.graus).length>1?`<h3>Por instância</h3>${Object.entries(s.graus).map(([g,x])=>`<p style="margin:0 0 4px"><b>${esc(GR[g]||g)}:</b> ${g!=='G1'&&g!=='JE'&&x.s==='Arquivado'?'baixado, com devolução à origem':esc(x.s.toLowerCase())}${x.concluso?', concluso':''}</p>`).join('')}`:''}
  <h3>Prazos e datas</h3>${blocoCal(p)}${D.filter(x=>x.manual||x.data>=soma(hj,-30)).map(linhaData).join('')||falta('Nenhum prazo recente identificado','Isso não quer dizer que não haja prazo correndo. '+(b.length?'As publicações guardadas não trazem prazo recente em dias.':porque.pub(p)),LK(p.numero).dj+LK(p.numero).tj)}${(v=>v.length?`<details><summary>Prazos mais antigos (${v.length})</summary>${v.map(linhaData).join('')}</details>`:'')(D.filter(x=>!x.manual&&x.data<soma(hj,-30)))}
@@ -806,6 +808,12 @@ function pinta(){
 const lista=l=>(l||[]).map(d=>d.length>5?br(d):d.slice(3)+'/'+d.slice(0,2)).join('\n');
 function leDias(t){const o=[],e=[];for(const x of t.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean)){const m=x.match(/^(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?$/),d=m&&`${m[3]||'2028'}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
  if(!m||isNaN(Date.parse(d+'T12:00:00Z'))||soma(d,0)!==d)e.push(x);else o.push(m[3]?d:d.slice(5))}return{o:[...new Set(o)],e}}
+/* por que o processo não aparece na consulta pública e o que fazer; só para quem tem o código */
+const consultaAberta=p=>{if(cfg.modo==='visita')return'';const v=visivel(p),r=reservado(p),b=`<button class="lk adm" id="aVi">${v?'Ocultar dos visitantes':'Mostrar aos visitantes'}</button>`;
+ if(v)return`<p class="adm">Consulta pública: <b>visível para quem digita o número</b>. ${b}</p>`;
+ const semDado=!p.capas.some(c=>c.classe),fa=(falhas[p.numero]||{}).tj;
+ return falta('Oculto na consulta pública',r?`Motivo: ${esc(r)}. ${semDado&&fa?`Última consulta ao DataJud: ${esc(fa.replace(/\.$/,''))}. `:''}${semDado?'Sem esse dado, a página não consegue conferir sozinha se há segredo de justiça. Clique em <b>Atualizar agora</b>. Se o aviso continuar, confira':'Confira'} nos autos. Se o processo não corre em segredo, clique em <b>Mostrar aos visitantes</b> e confirme. Enquanto estiver oculto, os avisos deste processo ficam bloqueados.`:'A equipe ocultou este processo dos visitantes.',b)};
+const avisoOculto=n=>{const p=P.find(x=>x.numero===n);return p&&cfg.modo==='planilha'&&!visivel(p)?' O processo ainda não aparece na consulta pública: abra-o em Processos para ver o motivo e liberar.':''};
 const blocoCal=p=>{const c=calDe(p),f=c.mais.length+c.menos.length;return`<div class="cl"><p><b>Contagem: ${esc(c.n)}</b> · <span class="${c.auto?'ec':'eo'}">${c.auto?(c.semClasse?'classe desconhecida: escolha o tipo':'deduzida da classe, confira'):'escolhida '+quem}</span></p><p>${calTxt(c)[0].toUpperCase()+calTxt(c).slice(1)}.${c.lei?` ${c.lei}.`:''} ${f?`Foro ${p.numero.slice(16)}: ${c.mais.length} dia(s) sem expediente incluído(s)${c.menos.length?` e ${c.menos.length} com expediente`:''}.`:`Nenhum feriado do foro ${p.numero.slice(16)} incluído.`}</p><button class="lk adm" id="aCl">Alterar contagem e feriados do foro</button></div>`};
 function abreCal(p){const c=calDe(p),pr=()=>{const t=$('kt').value,b=t==='pers'?{uteis:$('ku').value==='1',fer:$('kf').checked,rec:$('kr').checked}:TIPOS[t];$('kp').hidden=t!=='pers';$('kx').textContent=calTxt(b)[0].toUpperCase()+calTxt(b).slice(1)+'.'};
  $('kt').innerHTML=Object.entries(TIPOS).map(([k,t])=>`<option value="${k}">${t.n}</option>`).join('');$('kt').value=c.tipo;$('ku').value=c.uteis?'1':'0';$('kf').checked=c.fer;$('kr').checked=c.rec;
@@ -819,8 +827,8 @@ const LK=n=>({tj:`<a href="${esaj(n)}" target="_blank" rel="noopener">Ver no sit
 const falta=(t,m,l='')=>`<div class="falta" role="note"><b>${t}</b>${m} ${l}</div>`;
 let falhas=LS.get('juridicar_falhas',{});
 const porque={
- mov:p=>cfg.modo==='visita'?'Os andamentos não são exibidos nesta consulta.':cfg.modo==='local'?'Os andamentos dependem da conexão com a planilha.':falhas[p.numero]?.tj?`A última consulta falhou: ${esc(falhas[p.numero].tj)}.`:p.consultado?'O DataJud não trouxe andamentos deste processo. Ele pode estar atrasado, incompleto ou não incluir o processo.':'O processo ainda não foi consultado. Clique em Atualizar agora.',
- pub:p=>cfg.modo!=='visita'&&falhas[p.numero]?.dj?`A última consulta falhou: ${esc(falhas[p.numero].dj)}.`:p.consultado?'Não há publicação registrada. Isso não significa que não exista decisão: confira na fonte oficial.':'As publicações ainda não foram consultadas.'};
+ mov:p=>cfg.modo==='visita'?'Os andamentos não são exibidos nesta consulta.':cfg.modo==='local'?'Os andamentos dependem da conexão com a planilha.':falhas[p.numero]?.tj?`A última consulta falhou: ${esc(falhas[p.numero].tj.replace(/\.$/,''))}.`:p.consultado?'O DataJud não trouxe andamentos deste processo. Ele pode estar atrasado, incompleto ou não incluir o processo.':'O processo ainda não foi consultado. Clique em Atualizar agora.',
+ pub:p=>cfg.modo!=='visita'&&falhas[p.numero]?.dj?`A última consulta falhou: ${esc(falhas[p.numero].dj.replace(/\.$/,''))}.`:p.consultado?'Não há publicação registrada. Isso não significa que não exista decisão: confira na fonte oficial.':'As publicações ainda não foram consultadas.'};
 const faltas=p=>[p.capas.length?'':'classe e vara',p.movs.length?'':'andamentos',p.pubs.length?'':'publicações',p.pubs.some(x=>!iso(x.data)||x.ficha.semData.length)?'data citada em publicação':''].filter(Boolean);
 const datasPub=(p,x)=>{const d=iso(x.data);if(!d)return'Data de disponibilização não informada';const c=calDe(p),z=prazosDe(x).l[0],k=detalhaPrazo(d,z?z.n:1,z&&z.corridos,c);return`Disponibilizado em <b>${br(d)}</b> · publicado em <b>${br(k.pub)}</b>${z?` · prazo de <b>${br(k.ini)}</b> a <b>${br(k.fim)}</b>`:''}`};
 const linhaData=x=>{const B=(a,t)=>`<button class="lk" data-z="${esc(x.id)}" data-a="${a}">${t}</button>`,e=x.feito?'cumprido':x.estimado?(x.evento?'lida na publicação, a confirmar':'calculada, a confirmar'):x.manual?'incluída '+quem:'confirmada '+quem;
