@@ -1,5 +1,4 @@
-# Juridicar (piloto)
-
+# Juridicar
 Painel para acompanhar processos públicos do TJSP: situação, datas para resposta, calendário, andamentos, decisões e resumo.
 
 > **Aviso legal:** uso apenas informativo. Os dados podem ter erro ou atraso. A plataforma não garante a veracidade deles e, na medida permitida em lei, não responde pelo uso que se faça deles. O correto é consultar os sites oficiais (TJSP e DJEN) e os autos, que prevalecem. Veja [Termo de uso e aviso legal](#termo-de-uso-e-aviso-legal).
