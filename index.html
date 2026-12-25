@@ -78,7 +78,7 @@ footer{border-top:1px solid var(--lin);padding-block:18px 34px;font-size:14px;co
 [hidden],.visita .adm,.carrega #abas,.carrega #filtros,.carrega #area{display:none!important}
 #abas{display:flex;flex-wrap:wrap;gap:4px;border-bottom:3px solid var(--bord);margin-top:10px}#abas button{background:var(--pasta);border:0;border-radius:5px 5px 0 0;min-height:44px;padding:9px 20px;font-weight:600;cursor:pointer}#abas button[aria-current=true]{background:var(--bord);color:var(--on)}
 #filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 12px;align-items:end;padding-block:16px 4px}
-.falta{border:2px solid var(--al);border-left-width:8px;background:var(--sf);padding:10px 14px;margin:0 0 12px;max-width:76ch}.falta b{display:block;color:var(--al)}.falta b::before{content:'! ';font-weight:700}.falta a{margin-right:14px}.sit .fx{box-shadow:inset 0 0 0 2px var(--al)}.sit .fx strong{color:var(--al)}.pst .fl{color:var(--al);font-weight:600}
+.falta{border:2px solid var(--al);border-left-width:8px;background:var(--sf);padding:10px 14px;margin:0 0 12px;max-width:76ch}.falta>b:first-child{display:block;color:var(--al)}.falta>b:first-child::before{content:'! ';font-weight:700}.falta a{margin-right:14px}.sit .fx{box-shadow:inset 0 0 0 2px var(--al)}.sit .fx strong{color:var(--al)}.pst .fl{color:var(--al);font-weight:600}
 .cl{background:var(--sf);padding:10px 14px 2px;margin-bottom:12px}.cl p{margin:0 0 4px}#dk h3{font-size:19px;margin:22px 0 6px}
 #pv h3{margin-top:16px}
 #avl{border-bottom:2px solid var(--bord);font-size:14px}#avl .in{padding-block:9px}#avl .lk{padding:0;margin:0 0 0 4px}#tu h3{margin-top:16px}#recusa{margin-top:10px}#ctt{padding-block:18px 40px}#ctt h2{font-size:24px}#ctt h3{font-size:20px;margin:26px 0 8px}#dw label,#dm label,#dr label,#dg label,#dq label{margin-top:12px}#dw h3{font-size:19px;margin:20px 0 4px}#dw .ck,#ctt .ck{margin-top:4px}
@@ -584,17 +584,39 @@ async function registra(n){aviso('Conferindo o sigilo e consultando. O DataJud p
  const er=[],F={tj:'',dj:''};let L=null;try{L=await djen(n)}catch(e){er.push(F.dj=e.message)}
  const nega=()=>{$('recusa').innerHTML=falta('Processo não cadastrado',MSG_SEGREDO+' Nada foi salvo. Consulte os autos no site do tribunal, com o seu acesso.',`<a href="https://esaj.tjsp.jus.br/cpopg/open.do" target="_blank" rel="noopener">Site do TJSP</a>`);aviso('');return null};
  if(L&&segredoCerto({capas:[],pubs:L}))return nega();
- const viz=P.find(x=>x.numero.slice(16)===n.slice(16)&&x.prazos?.cal),c=await api('cadastrar',{numero:n,apelido:''});
+ const viz=P.find(x=>x.numero.slice(16)===n.slice(16)&&x.prazos?.cal);let c;
+ try{c=await api('cadastrar',{numero:n,apelido:'',rapido:true})}
+ catch(e){ // a resposta pode se perder depois de a planilha já ter salvo: confere antes de desistir
+  const p=cfg.modo==='planilha'&&(await api('listar')).processos.find(x=>x.numero===n);if(!p)throw e;c={processo:p}}
  if(c.recusado)return nega();
- troca(c.processo);if(cfg.modo==='planilha'){if(c.falha)er.push(F.tj=c.falha);else if(!c.encontrado)er.push(F.tj='processo não encontrado no DataJud')}
+ troca(c.processo);const tj=t=>{F.tj=t;falhas[n]=F;LS.set('juridicar_falhas',falhas)};tj('');
  if(viz)troca((await api('prazos',{numero:n,prazos:{cal:{mais:viz.prazos.cal.mais||[],menos:viz.prazos.cal.menos||[]}}})).processo);
- if(L)troca((await api('publicacoes',{numero:n,itens:L})).processo);falhas[n]=F;LS.set('juridicar_falhas',falhas);sel=n;return er}
+ if(L)troca((await api('publicacoes',{numero:n,itens:L})).processo);
+ if(cfg.modo==='planilha'){
+  if(c.falha)er.push(c.falha),tj(c.falha);
+  else if(c.encontrado===undefined){ // o DataJud é consultado à parte: se demorar, o cadastro segue e a resposta entra quando chegar
+   const q=fundo(n),v=await Promise.race([q,espera(ESPERA_TJ).then(()=>'demora')]);
+   if(v==='demora'){q.then(m=>chegou(n,m));er.push('o DataJud está demorando. Os andamentos entram sozinhos quando ele responder')}
+   else if(segredoCerto(P.find(x=>x.numero===n))){await api('remover',{numero:n});P=P.filter(p=>p.numero!==n);return nega()}
+   else if(v)er.push(v===NAO_TJ?v:v+'. A página tenta de novo sozinha')}
+  else if(!c.encontrado)er.push(NAO_TJ),tj(NAO_TJ)}
+ sel=n;return er}
+/* Andamentos do DataJud sem travar a página. Devolve o motivo da falha, ou '' se deu certo. */
+const NAO_TJ='processo não encontrado no DataJud',indo={},tentou={};let ESPERA_TJ=25000;
+function fundo(n){return indo[n]=indo[n]||(async()=>{let m='';tentou[n]=(tentou[n]||0)+1;
+ try{const r=await api('andamentos',{numero:n});if(P.some(x=>x.numero===n))troca(r.processo);if(!r.encontrado)m=NAO_TJ}catch(e){m=e.message}
+ falhas[n]={dj:'',...falhas[n],tj:m};LS.set('juridicar_falhas',falhas);delete indo[n];return m})()}
+// processo cadastrado que ainda não recebeu os dados do DataJud
+const incompleto=p=>cfg.modo==='planilha'&&!segredoCerto(p)&&!p.capas.length;
+async function completa(){for(const p of P.filter(incompleto)){const n=p.numero;if(indo[n]||(tentou[n]||0)>=6||tentou[n]&&falhas[n]?.tj===NAO_TJ)continue;
+ chegou(n,await fundo(n))}}
+const chegou=(n,m)=>{if(ocup||document.querySelector('dialog[open]'))return;pinta();if(!m)aviso(`Os andamentos do processo ${masc(n)} chegaram.`)};
 const exemplo=()=>{aviso('Você está vendo exemplos. Escolha a conexão para cadastrar processos reais.',1);abre()};
 function todos(){faz(async()=>{let f=0;for(const[i,p]of P.filter(p=>!segredoCerto(p)).entries()){aviso(`Consultando ${i+1} de ${P.length}...`);const r=await consultar(p.numero);if(r[1])f++;if(cfg.modo!=='demo')await espera(1100)}aviso(f?`Consulta terminada. ${f} com falha total ou parcial: abra e atualize um a um para ver o motivo.`:cfg.modo==='demo'?'Exemplo: consulta simulada.':'Todos foram consultados.',f)})}
 /* com a página aberta: busca as publicações a cada 8 horas (os andamentos ficam com a planilha) */
 let refez=false;
-function auto(){if(cfg.modo==='demo'||cfg.modo==='visita'||self!==top||ocup||!P.length||document.querySelector('dialog[open]'))return;
- if(Date.now()-LS.get('acomp_auto',0)<288e5){const l=refez?[]:P.filter(p=>!segredoCerto(p)&&pubsFalta(p).length);refez=true;if(!l.length)return;
+function auto(){if(cfg.modo==='demo'||cfg.modo==='visita'||self!==top||ocup||!P.length||document.querySelector('dialog[open]'))return;completa();
+ if(Date.now()-LS.get('acomp_auto',0)<288e5){const l=refez?[]:P.filter(p=>!segredoCerto(p)&&(pubsFalta(p).length||!p.consultado));refez=true;if(!l.length)return;
   return faz(async()=>{let f=0;for(const p of l){aviso('Buscando de novo as publicações que faltam...');if((await consultar(p.numero,true))[1])f++;await espera(1100)}aviso(f?`${f} processo${f>1?'s continuam':' continua'} sem as publicações do DJEN. Abra o processo para ver o motivo.`:'As publicações que faltavam foram carregadas.',f)})}
  refez=true;
  LS.set('acomp_auto',Date.now());faz(async()=>{let f=0;if(cfg.modo==='planilha')P=(await api('listar')).processos;
@@ -839,7 +861,7 @@ function editaL(x,n,m){$('clG').reset();$('clE').textContent='';$('dlt').textCon
   const p=P.find(q=>q.numero===v.numero),av={canais:[...($('caW').checked?['whats']:[]),...($('caE').checked?['email']:[])],autorizado:au()?$('caD').value:'',como:au()?tx('caC'):''},mais=e.submitter===$('clU');let feito=false;
   const er=erroCliente(v,CL)||(p&&segredoCerto(p)?MSG_SEGREDO:'')||(av.canais.includes('whats')&&!v.telefone?'Falta o telefone para os avisos por WhatsApp.':av.canais.includes('email')&&!v.email?'Falta o e-mail para os avisos por e-mail.':au()&&(!av.autorizado||av.autorizado>hojeIso())?'Confira a data da autorização.':'');if(er){$('clE').textContent=er;return}
   $('dl').close();if(!p&&cfg.modo==='demo')return exemplo();
-  faz(async()=>{let fa=[];if(!p){fa=await registra(v.numero);if(!fa)return}
+  faz(async()=>{let fa=[];if(!p){fa=await registra(v.numero);if(!fa)return}else if(cfg.modo!=='demo'&&!p.consultado){aviso('Consultando o processo...');await consultar(v.numero,true);completa()}
    const de=q=>q.numero===v.numero&&nomeChave(q.advogado)===nomeChave(v.advogado)&&nomeChave(q.cliente)===nomeChave(v.cliente),tinha=FN.some(de),nfa=FN.length,outras=outrasFichas(x,v),salva=async q=>{const r=await api('cliente',{item:q});CL=r.clientes;C=r.contatos;FN=r.financas};await salva(v);for(const o of outras)await salva(o);
    const c=contatoFicha(v);if(c&&(canais(c).join()!==av.canais.join()||(c.autorizado||'')!==av.autorizado||(c.como||'')!==av.como))C=(await api('contato',{contato:{...c,...av}})).contatos;feito=true;
    if(v.advogado&&(CL.find(y=>y.id===v.id)||{}).advogado===undefined)return aviso('Cliente guardado, mas sem o advogado: a planilha ainda usa o Codigo.gs antigo. Atualize o código no Apps Script.',1);
@@ -956,7 +978,7 @@ const LK=n=>({tj:`<a href="${esaj(n)}" target="_blank" rel="noopener">Ver no sit
 const falta=(t,m,l='')=>`<div class="falta" role="note"><b>${t}</b>${m} ${l}</div>`;
 let falhas=LS.get('juridicar_falhas',{});
 const porque={
- mov:p=>cfg.modo==='visita'?'Os andamentos não são exibidos nesta consulta.':cfg.modo==='local'?'Os andamentos dependem da conexão com a planilha.':falhas[p.numero]?.tj?`A última consulta falhou: ${esc(falhas[p.numero].tj.replace(/\.$/,''))}.`:p.consultado?'O DataJud não trouxe andamentos deste processo. Ele pode estar atrasado, incompleto ou não incluir o processo.':'O processo ainda não foi consultado. Clique em Atualizar agora.',
+ mov:p=>cfg.modo==='visita'?'Os andamentos não são exibidos nesta consulta.':cfg.modo==='local'?'Os andamentos dependem da conexão com a planilha.':falhas[p.numero]?.tj?`A última consulta falhou: ${esc(falhas[p.numero].tj.replace(/\.$/,''))}.${falhas[p.numero].tj===NAO_TJ?'':' A página e a planilha tentam de novo sozinhas.'}`:indo[p.numero]?'Esperando a resposta do DataJud, que está demorando. Os dados entram sozinhos.':p.consultado?'O DataJud não trouxe andamentos deste processo. Ele pode estar atrasado, incompleto ou não incluir o processo.':'O processo ainda não foi consultado. A página tenta sozinha, ou clique em Atualizar agora.',
  pub:p=>cfg.modo!=='visita'&&falhas[p.numero]?.dj?`A última consulta falhou: ${esc(falhas[p.numero].dj.replace(/\.$/,''))}.`:cfg.modo!=='visita'&&pubsFalta(p).length?`O DataJud registra ${pubsFalta(p).length} publicação(ões), a última em ${br(pubsFalta(p)[0].data)}, mas nenhuma foi carregada do DJEN. Clique em Atualizar agora. Enquanto isso, o visitante vê o processo sem linha do tempo.`:p.consultado?'Não há publicação registrada. Isso não significa que não exista decisão: confira na fonte oficial.':'As publicações ainda não foram consultadas.'};
 const faltas=p=>[p.capas.length?'':'classe e vara',p.movs.length?'':'andamentos',p.pubs.length?'':'publicações',p.pubs.some(x=>!iso(x.data)||x.ficha.semData.length)?'data citada em publicação':''].filter(Boolean);
 const datasPub=(p,x)=>{const d=iso(x.data);if(!d)return'Data de disponibilização não informada';const c=calDe(p),z=prazosDe(x).l[0],k=detalhaPrazo(d,z?z.n:1,z&&z.corridos,c);return`Disponibilizado em <b>${br(d)}</b> · publicado em <b>${br(k.pub)}</b>${z?` · prazo de <b>${br(k.ini)}</b> a <b>${br(k.fim)}</b>`:''}`};
