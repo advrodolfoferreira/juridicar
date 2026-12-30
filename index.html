@@ -28,6 +28,7 @@ button,input,textarea,select{font:inherit;color:inherit}input{accent-color:var(-
 .bt.g{background:none;color:var(--ink);border-color:var(--lin)}.bt.g:hover{background:var(--sf);filter:none}.bt:disabled{opacity:.5;cursor:wait}
 .mut{color:var(--mut)}.mono{font-family:'IBM Plex Mono',monospace;font-size:.92em}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.kl{display:flex;gap:12px;flex-wrap:wrap}.kl>div{flex:1 1 150px}.kl select{width:100%}
 </style>
 </head>
 <body class="visita carrega">
@@ -134,7 +135,11 @@ footer{border-top:1px solid var(--lin);padding-block:18px 34px;font-size:14px;co
 <p id="cm" role="alert" style="margin-top:12px;font-weight:500"></p>
 <div class="ac"><button class="bt" id="cOk" value="x">Entrar</button><button class="bt g" type="button" id="cSair">Sair deste navegador</button><button class="bt g" type="button" id="cLoc">Usar sem planilha</button><button class="bt g" type="button" id="cDem">Ver exemplos</button><button class="bt g" type="button" id="cX">Fechar</button></div>
 <div id="mail"><h3>Aviso por e-mail</h3><p>A planilha consulta os andamentos a cada 8 horas, mesmo com esta página fechada, e avisa quando a situação de um processo mudar.</p>
-<label for="ce">E-mail que recebe os avisos</label><input id="ce" type="email" autocomplete="email" placeholder="nome@exemplo.com"><div class="ac"><button class="bt g" type="button" id="cE">Salvar e enviar teste</button></div><p id="em" role="status" style="margin-top:10px;font-weight:500"></p></div>
+<label for="ce">E-mail que recebe os avisos</label><input id="ce" type="email" autocomplete="email" placeholder="nome@exemplo.com"><div class="ac"><button class="bt g" type="button" id="cE">Salvar e enviar teste</button></div><p id="em" role="status" style="margin-top:10px;font-weight:500"></p>
+<h3>Calendário semanal para imprimir</h3><p>O mesmo e-mail recebe, toda semana, uma folha A4 com os prazos e as datas em aberto da semana atual e das quatro seguintes. A folha traz nomes de clientes.</p>
+<div id="cal_kSim"><label class="ck"><input type="checkbox" id="cal_kL"> Enviar toda semana</label>
+<div class="kl"><div><label for="cal_kD">Dia</label><select id="cal_kD"><option value="1">Segunda-feira</option><option value="2">Terça-feira</option><option value="3">Quarta-feira</option><option value="4">Quinta-feira</option><option value="5">Sexta-feira</option><option value="6">Sábado</option><option value="0">Domingo</option></select></div><div><label for="cal_kH">Horário de Brasília</label><select id="cal_kH"></select></div></div>
+<div class="ac"><button class="bt g" type="button" id="cal_kS">Salvar calendário</button><button class="bt g" type="button" id="cal_kE">Enviar agora</button></div></div><p id="cal_km" role="status" style="margin-top:10px;font-weight:500"></p></div>
 <div id="op"><h3>Consulta aberta</h3><label class="ck"><input type="checkbox" id="oa"> Mostrar aos visitantes os andamentos do DataJud</label><p class="mut" style="font-size:14px">O termo de uso do DataJud veda distribuir informações da API. Ligue só se tiver o aval do CNJ ou parecer nesse sentido.</p>
 <label class="ck"><input type="checkbox" id="on"> Não listar processos: o visitante precisa digitar o número</label><p class="mut" style="font-size:14px">Ligado de início porque o responsável é advogado: o Código de Ética da OAB (art. 42, IV) veda divulgar listas de clientes e demandas.</p>
 <label class="ck"><input type="checkbox" id="of"> Na busca por CPF, pedir também os 4 últimos números do telefone</label><p class="mut" style="font-size:14px">Ligado de início: muita gente conhece o CPF de outra pessoa. Sem o telefone, quem tiver o CPF descobre que ela é cliente e quais são os processos.</p>
@@ -996,11 +1001,16 @@ $('kX').onclick=()=>$('dk').close();$('zX').onclick=()=>$('dz').close();
 $('pX').onclick=()=>$('dc').close();
 $('pf').onsubmit=()=>{if(fichar($('px').value).sigilo){$('pf').reset();return aviso('A decisão menciona segredo de justiça. '+MSG_SEGREDO+' Nada foi salvo.',1)}const n=sel,x={id:'m'+Date.now(),data:$('pd').value,tipo:'Resumo incluído',documento:$('pt').value,orgao:'',ficha:fichar($('px').value,$('pd').value),link:''};$('pf').reset();faz(async()=>{troca((await api('publicacoes',{numero:n,itens:[x]})).processo);aviso('Resumo guardado. O texto colado foi descartado.')})};
 /* conexão */
+let calend=null;$('cal_kH').innerHTML=Array.from({length:24},(_,i)=>`<option value="${i}">${i}h</option>`).join('');
+const poeCal=()=>{const c=calend||{ligado:true,dia:1,hora:8};$('cal_kL').checked=c.ligado;$('cal_kD').value=c.dia;$('cal_kH').value=c.hora;$('cal_kSim').hidden=!calend;$('cal_km').textContent=calend?'':'Para usar, instale o Codigo.gs novo na planilha e crie uma nova versão da implantação.'};
+$('cal_kS').onclick=async()=>{$('cal_kS').disabled=true;$('cal_km').textContent='Salvando...';
+ try{calend=(await api('calendario',{calendario:{ligado:$('cal_kL').checked,dia:+$('cal_kD').value,hora:+$('cal_kH').value}})).calendario;$('cal_km').textContent=!calend.ligado?'Envio semanal desligado.':email?`Salvo. Vai para ${email}, por volta das ${calend.hora}h.`:'Salvo, mas falta preencher e salvar o e-mail acima.'}catch(x){$('cal_km').textContent=x.message}$('cal_kS').disabled=false};
+$('cal_kE').onclick=async()=>{$('cal_kE').disabled=true;$('cal_km').textContent='Enviando...';try{await api('calendario',{enviar:true});$('cal_km').textContent=`Enviado para ${email}. Veja o anexo em PDF.`}catch(x){$('cal_km').textContent=x.message}$('cal_kE').disabled=false};
 const abre=()=>{$('cu').value=cfg.url||'';$('cs').value=cfg.senha||'';$('cm').textContent='';$('em').textContent='';$('ce').value=email;$('nc').value=$('nm').textContent=$('om').textContent='';$('oa').checked=!!opcoes.andamentos;$('on').checked=opcoes.porNumero!==false;$('of').checked=opcoes.cpfFone!==false;telaAcesso();$('dlg').showModal()}
-const telaAcesso=()=>{const on=cfg.modo==='planilha';$('mail').hidden=$('op').hidden=$('tc').hidden=$('cSair').hidden=!on;$('cuD').hidden=$('cLoc').hidden=$('cDem').hidden=$('cSem').hidden=!!API_URL;$('dt').textContent=on||!API_URL?'Conexão':'Entrar com código';
+const telaAcesso=()=>{poeCal();const on=cfg.modo==='planilha';$('mail').hidden=$('op').hidden=$('tc').hidden=$('cSair').hidden=!on;$('cuD').hidden=$('cLoc').hidden=$('cDem').hidden=$('cSem').hidden=!!API_URL;$('dt').textContent=on||!API_URL?'Conexão':'Entrar com código';
  $('ci').textContent=API_URL?'A consulta é aberta. O código libera cadastrar, atualizar, editar e excluir processos.':'Cole o endereço do App da Web do Apps Script e o código de acesso gerado por configurar(). Eles ficam guardados só neste navegador.'};
 $('cfgB').onclick=$('modoB').onclick=abre;$('cX').onclick=()=>$('dlg').close();
-async function entra(c){const a=cfg;cfg=c;try{const r=await api('listar');P=r.processos;email=r.email||'';porNumero=!!r.porNumero;cpfFone=(r.opcoes||r).cpfFone!==false;pintaBusca();opcoes=r.opcoes||{};C=r.contatos||[];R=r.remetentes||[];modelo=r.modelo||'';whats=r.whats||'';FN=r.financas||[];CL=r.clientes||[];abaFin='';LS.set('acomp_cfg',c);sel=null;pinta();return''}catch(e){cfg=a;return e.message}}
+async function entra(c){const a=cfg;cfg=c;try{const r=await api('listar');P=r.processos;email=r.email||'';calend=r.calendario||null;porNumero=!!r.porNumero;cpfFone=(r.opcoes||r).cpfFone!==false;pintaBusca();opcoes=r.opcoes||{};C=r.contatos||[];R=r.remetentes||[];modelo=r.modelo||'';whats=r.whats||'';FN=r.financas||[];CL=r.clientes||[];abaFin='';LS.set('acomp_cfg',c);sel=null;pinta();return''}catch(e){cfg=a;return e.message}}
 $('cLoc').onclick=async()=>{await entra({...cfg,modo:'local'});$('dlg').close();aviso('Pronto. Cadastre um processo para consultar o DJEN.')};
 $('cDem').onclick=async()=>{await entra({...cfg,modo:'demo'});$('dlg').close();aviso('')};
 $('cf').onsubmit=async e=>{e.preventDefault();const url=API_URL||$('cu').value.trim(),senha=$('cs').value.trim();
