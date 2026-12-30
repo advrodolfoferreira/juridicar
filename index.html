@@ -29,6 +29,21 @@ button,input,textarea,select{font:inherit;color:inherit}input{accent-color:var(-
 .mut{color:var(--mut)}.mono{font-family:'IBM Plex Mono',monospace;font-size:.92em}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .kl{display:flex;gap:12px;flex-wrap:wrap}.kl>div{flex:1 1 150px}.kl select{width:100%}
+:root{--g1:light-dark(#2a6fbb,#5b9bdf);--g2:light-dark(#b8691a,#c9812f)}
+.semfin #abF,.semfin #cli .tb :is(th,td):is(:nth-child(3),:nth-child(4)),.semfin :is(#clV,#clP,label[for=clV],label[for=clP],#aCx),.semexc :is([data-lx],[data-fx],[data-cx],#aEx,.exc){display:none!important}
+#esc{padding-block:18px 40px}#esc h2{font-size:24px}#esc h3{font-size:19px;margin:24px 0 8px}#dx label,#dd label{margin-top:12px}#dx .ck{margin-top:8px}#dx small{display:block;color:var(--mut);font-size:14px;margin-top:3px}#dd{width:min(760px,96vw)}#ddx{font-family:'IBM Plex Serif',Georgia,serif;line-height:1.6}
+#acs{border-top:1px solid var(--lin);margin-top:22px;padding-top:16px}#acs h3{font-size:19px;margin-bottom:8px}
+.fr{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin:12px 0}.fr>div{flex:0 1 240px}.fr label{margin-bottom:4px}
+.kb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;margin-top:14px}.kc{background:var(--sf);border-top:4px solid var(--bord);padding:12px;min-height:140px}.kc h3{margin:0 0 8px!important}.kc.so{outline:3px dashed var(--bord);outline-offset:-3px}
+.kt{background:var(--bg);border:1px solid var(--lin);border-left:5px solid var(--pasta2);padding:10px 12px;margin-top:10px;overflow-wrap:anywhere}.kt[draggable]{cursor:grab}.kt.at{border-left-color:var(--al)}.kt .tt{background:none;border:0;padding:0;text-align:left;font-weight:600;cursor:pointer;display:block;width:100%;min-height:28px}.kt .tt:hover{text-decoration:underline}.kt small{display:block;font-size:14px;color:var(--mut)}.kt .lk{padding:6px 0;margin-right:12px;font-size:15px}
+.li{border-top:1px solid var(--lin);padding:12px 0;overflow-wrap:anywhere}.li p{margin:0 0 4px}.li small{display:block;font-size:14px;color:var(--mut)}.li .pre{white-space:pre-wrap;max-width:76ch}
+.nus{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--lin);border:1px solid var(--lin);margin:14px 0}.nus>*{background:var(--sf);padding:12px 14px;border:0;text-align:left;color:inherit}.nus button{cursor:pointer}.nus button:hover strong{text-decoration:underline}.nus small{display:block;color:var(--mut);font-size:14px}.nus strong{display:block;font:600 22px/1.3 'IBM Plex Serif',serif}.nus .al strong{color:var(--al)}
+.grs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:8px 40px}
+.gl{display:grid;grid-template-columns:minmax(90px,38%) minmax(0,1fr);gap:4px 12px;align-items:center;font-size:15px}.gl>span{overflow-wrap:anywhere}.bf{display:flex;align-items:center;gap:8px;min-height:24px}.bf i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--g1);flex:0 0 auto}.bf.b i{background:var(--g2)}.bf b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lgd{display:flex;gap:18px;font-size:14px;margin:0 0 8px}.lgd i{display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--g1);margin-right:6px}.lgd span+span i{background:var(--g2)}
+#abas button{padding:9px 13px;font-size:15px}.mt::first-letter{text-transform:uppercase}
+.ev.tar{background:var(--bg);border:1px solid var(--g1);border-left:4px solid var(--g1)}
+@media(max-width:860px){.kb{grid-template-columns:minmax(0,1fr)}.kc{min-height:0}.ev.tar{background:var(--g1)}}
 </style>
 </head>
 <body class="visita carrega">
@@ -111,7 +126,7 @@ footer{border-top:1px solid var(--lin);padding-block:18px 34px;font-size:14px;co
 </style>
 <form id="busca" hidden><div><label for="bp">Pesquisar por</label><select id="bp"><option value="num">Número do processo</option><option value="cpf">CPF</option></select></div><div><label for="bn" id="bnl">Número do processo</label><input id="bn" class="mono" inputmode="numeric" autocomplete="off" placeholder="0000000-00.0000.8.26.0000"></div><div id="bfd" hidden><label for="bf">4 últimos números do telefone</label><input id="bf" class="mono" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0000"></div><button class="bt">Consultar</button><p id="bh" class="mut" hidden style="flex:1 0 100%;margin:0;font-size:14px"></p></form>
 <div id="recusa" class="adm" aria-live="assertive"></div>
-<nav id="abas" aria-label="Telas"><button id="abL" class="adm">Clientes</button><button id="abP">Processos</button><button id="abC" class="adm">Calendário</button><button id="abT" class="adm">Contatos</button><button id="abF" class="adm">Finanças</button></nav>
+<nav id="abas" aria-label="Telas"><button data-vs="pai" class="adm">Painel</button><button id="abL" class="adm">Clientes</button><button id="abP">Processos</button><button data-vs="tar" class="adm">Tarefas</button><button id="abC" class="adm">Calendário</button><button data-vs="ate" class="adm">Atendimentos</button><button id="abT" class="adm">Contatos</button><button data-vs="doc" class="adm">Documentos</button><button data-vs="hor" class="adm">Horas</button><button id="abF" class="adm">Finanças</button></nav>
 <form id="filtros" aria-label="Filtros" onsubmit="return false">
 <div><label for="fb">Buscar</label><input id="fb" type="search" placeholder="Número, nome, vara ou assunto" autocomplete="off"></div>
 <div><label for="fs">Situação</label><select id="fs"></select></div>
@@ -123,6 +138,7 @@ footer{border-top:1px solid var(--lin);padding-block:18px 34px;font-size:14px;co
 <section id="ctt" class="adm" hidden aria-label="Contatos"></section>
 <section id="cli" class="adm" hidden aria-label="Clientes"></section>
 <section id="fin" class="adm" hidden aria-label="Finanças"></section>
+<section id="esc" class="adm" hidden aria-label="Escritório"></section>
 <section id="cal" hidden aria-label="Calendário"></section>
 <div id="area"><section id="lista" aria-label="Processos cadastrados"></section><section id="det" aria-live="polite"></section></div>
 </main>
@@ -144,7 +160,8 @@ footer{border-top:1px solid var(--lin);padding-block:18px 34px;font-size:14px;co
 <label class="ck"><input type="checkbox" id="on"> Não listar processos: o visitante precisa digitar o número</label><p class="mut" style="font-size:14px">Ligado de início porque o responsável é advogado: o Código de Ética da OAB (art. 42, IV) veda divulgar listas de clientes e demandas.</p>
 <label class="ck"><input type="checkbox" id="of"> Na busca por CPF, pedir também os 4 últimos números do telefone</label><p class="mut" style="font-size:14px">Ligado de início: muita gente conhece o CPF de outra pessoa. Sem o telefone, quem tiver o CPF descobre que ela é cliente e quais são os processos.</p>
 <div class="ac"><button class="bt g" type="button" id="oS">Salvar opções</button></div><p id="om" role="status" style="margin-top:10px;font-weight:500"></p></div>
-<div id="tc"><h3>Trocar o código</h3><label for="nc">Código novo (pelo menos 10 caracteres)</label><input id="nc" type="password" autocomplete="new-password"><div class="ac"><button class="bt g" type="button" id="cN">Trocar código</button></div><p id="nm" role="status" style="margin-top:10px;font-weight:500"></p></div>
+<div id="acs"><h3>Pessoas com acesso</h3><p>Cada pessoa da equipe entra com o próprio código. Você escolhe se ela vê as finanças e se pode excluir. As configurações desta tela ficam só com você.</p><div id="acsL"></div><div class="ac"><button class="bt g" type="button" id="acsN">Incluir pessoa</button></div><p id="acsM" role="status" style="margin-top:10px;font-weight:500;overflow-wrap:anywhere"></p></div>
+<div id="tc"><h3>Trocar o seu código</h3><label for="nc">Código novo (pelo menos 10 caracteres)</label><input id="nc" type="password" autocomplete="new-password"><div class="ac"><button class="bt g" type="button" id="cN">Trocar código</button></div><p id="nm" role="status" style="margin-top:10px;font-weight:500"></p></div>
 <p id="cSem" class="mut" style="margin-top:16px;font-size:14px">Sem planilha, não há aviso por e-mail: os processos ficam neste navegador e só as publicações do DJEN são consultadas: os andamentos do DataJud dependem do Apps Script.</p></form></dialog>
 <dialog id="dk" aria-labelledby="dkt"><form id="kF"><h2 id="dkt">Contagem dos prazos</h2>
 <label for="kt">Tipo de processo</label><select id="kt"></select><p id="kx" class="mut" style="margin:8px 0 0"></p>
@@ -176,6 +193,8 @@ footer{border-top:1px solid var(--lin);padding-block:18px 34px;font-size:14px;co
 <div id="cad"><label for="caD">Data da autorização</label><input id="caD" type="date"><label for="caC">Como autorizou</label><input id="caC" maxlength="120" placeholder="Mensagem, contrato, termo assinado"></div>
 <p class="mut" style="font-size:14px;margin:12px 0 0">Ao guardar, o processo é consultado. Processo em segredo de justiça não é aceito.</p>
 <p id="clE" class="pz" role="alert" style="margin-top:10px"></p><div class="ac"><button class="bt">Guardar</button><button class="bt g" id="clU">Guardar e incluir outro processo</button><button class="bt g" type="button" id="clX">Cancelar</button></div></form></dialog>
+<dialog id="dx" aria-labelledby="dxt"><form id="xF" novalidate><h2 id="dxt"></h2><div id="xC"></div><p id="xE" class="pz" role="alert" style="margin-top:10px"></p><div class="ac"><button class="bt" id="xO">Guardar</button><button class="bt g" type="button" id="xR">Excluir</button><button class="bt g" type="button" id="xX">Cancelar</button></div></form></dialog>
+<dialog id="dd" aria-labelledby="ddt"><h2 id="ddt">Documento</h2><p id="ddf" class="mut"></p><label for="ddx">Texto</label><textarea id="ddx" rows="18"></textarea><p id="ddm" role="status" style="margin-top:8px"></p><div class="ac"><button class="bt" type="button" id="ddP">Imprimir ou salvar em PDF</button><button class="bt g" type="button" id="ddW">Baixar para o Word</button><button class="bt g" type="button" id="ddC">Copiar</button><button class="bt g" type="button" id="ddX">Fechar</button></div></dialog>
 <dialog id="df" aria-labelledby="dft"><form id="fF" novalidate><h2 id="dft">Novo lançamento</h2>
 <label for="fa">Advogado</label><input id="fa" list="fal" maxlength="80" autocomplete="off"><datalist id="fal"></datalist>
 <label for="fn">Número do processo</label><input id="fn" class="mono" list="fnl" inputmode="numeric" autocomplete="off" placeholder="0000000-00.0000.8.26.0000"><datalist id="fnl"></datalist><p class="mut" style="font-size:14px;margin:4px 0 0">Se o processo está em Clientes, o nome, o valor e a porcentagem vêm preenchidos.</p><label for="fc">Nome do cliente</label><input id="fc" maxlength="120" autocomplete="off">
@@ -212,7 +231,8 @@ footer{border-top:1px solid var(--lin);padding-block:18px 34px;font-size:14px;co
 <h3>Contatos que recebem avisos</h3><p>Nome, telefone, e-mail, autorização e processos vinculados de quem aceitou receber avisos. Só o responsável vê. O envio passa pelo WhatsApp ou pelo Gmail, e a pessoa pode parar de receber quando quiser.</p>
 <h3>Busca por CPF</h3><p>O CPF digitado serve só para achar os processos do próprio cliente. Ele vai para a planilha do responsável, é comparado com o cadastro e não fica guardado no navegador. Depois de várias tentativas sem resultado, a busca daquele CPF fica bloqueada por 30 minutos.</p>
 <h3>Clientes</h3><p>Nome, CPF, processo, advogado e OAB, tipo de ação, valor da causa, porcentagem cobrada, telefone e e-mail, para a equipe acompanhar o processo e falar com o cliente. Só quem tem o código vê, e nada disso aparece na consulta aberta. O CPF e o fim do telefone servem também para o cliente achar os próprios processos.</p>
-<h3>Finanças</h3><p>Nome do advogado e do cliente, número do processo e valores de honorários, para controle interno da equipe. Só quem tem o código vê, e nada disso aparece na consulta aberta nem nos avisos.</p>
+<h3>Finanças</h3><p>Nome do advogado e do cliente, número do processo, valores de honorários, parcelas, recebimentos e despesas, para controle interno da equipe. Só quem tem o código e a permissão vê, e nada disso aparece na consulta aberta nem nos avisos.</p>
+<h3>Tarefas, atendimentos, documentos e horas</h3><p>Registros internos da equipe, com nome do cliente, número do processo e anotações. Só quem tem código vê. O documento preenchido é montado no navegador e não é guardado: a planilha guarda só o modelo.</p>
 <h3>Onde ficam</h3><p>Na planilha Google do responsável, até ele excluir o processo. O código de acesso e o tema ficam só no navegador. A página não usa cookies de publicidade nem conta visitas. As fontes de letra vêm do Google, que recebe o endereço IP de quem abre a página.</p>
 <h3>Seus direitos</h3><p>Para pedir confirmação, correção ou retirada de dados: <b id="pvc"></b>. Para corrigir o processo em si, procure a vara.</p>
 <div class="ac"><button class="bt" type="button" id="pvX">Fechar</button></div></dialog>
@@ -425,6 +445,29 @@ function duracao(p,ajuiz){const d=iso((p.prazos||{}).inicio)||(ajuiz?iso((p.capa
 const ROTULO=/\*([^*\n]{1,60}:)\*/g;
 const semNegrito=t=>t.replace(ROTULO,'$1');
 const paraHtml=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(ROTULO,'<b>$1</b>').replace(/https:\/\/[^\s<]+/g,u=>`<a href="${u}">${u}</a>`).replace(/\n/g,'<br>');
+/* ================= escritório: tarefas, sequências, atendimentos, modelos, recebimentos e horas =================
+ * tipo de cada campo: número = texto de uma linha com esse limite; negativo = texto com várias linhas; 'd' data; 'n' processo; 'v' inteiro; lista = uma das opções */
+const REG={
+ tarefas:{aba:'Tarefas',ob:{titulo:'o que fazer'},c:{titulo:120,numero:'n',cliente:80,responsavel:60,prazo:'d',situacao:['fazer','fazendo','feito'],alta:['','sim'],nota:-1000,criada:'d',feita:'d'}},
+ fluxos:{aba:'Sequencias',ob:{nome:'o nome',passos:'as tarefas'},c:{nome:80,passos:-4000}},
+ atendimentos:{aba:'Atendimentos',ob:{data:'a data',cliente:'o cliente',assunto:'o assunto'},c:{data:'d',hora:5,cliente:80,telefone:20,numero:'n',canal:['Presencial','WhatsApp','Telefone','E-mail','Vídeo'],assunto:120,nota:-4000,responsavel:60}},
+ modelos:{aba:'Modelos',ob:{nome:'o nome',texto:'o texto'},c:{nome:80,texto:-40000}},
+ caixa:{aba:'Caixa',ob:{descricao:'a descrição',vencimento:'o vencimento',valor:'o valor'},c:{tipo:['receita','despesa'],descricao:120,cliente:80,numero:'n',valor:'v',vencimento:'d',pago:'d',parcela:9,grupo:40}},
+ horas:{aba:'Horas',ob:{data:'a data',pessoa:'quem trabalhou',minutos:'o tempo'},c:{data:'d',pessoa:60,cliente:80,numero:'n',minutos:'v',descricao:200}}};
+function limpaReg(k,x){const R=REG[k];x=x||{};if(!R)return{erro:'Registro inválido.'};
+ const o={id:String(x.id||'').replace(/[^\w-]/g,'').slice(0,40)};if(!o.id)return{erro:'Registro inválido.'};
+ for(const[c,t]of Object.entries(R.c)){let v=x[c];
+  if(Array.isArray(t))v=t.includes(v)?v:t[0];
+  else if(t==='d'){v=String(v||'');if(v&&(!/^20\d\d-\d\d-\d\d$/.test(v)||isNaN(Date.parse(v))||new Date(v+'T12:00:00Z').toISOString().slice(0,10)!==v))return{erro:'Confira a data.'}}
+  else if(t==='n'){v=dig(v);const e=v&&erroNumero(v);if(e)return{erro:e}}
+  else if(t==='v'){v=Number(v||0);if(!Number.isInteger(v)||v<0||v>1e12)return{erro:'Confira o número digitado.'}}
+  else if(t<0)v=String(v||'').replace(/\r/g,'').trim().slice(0,-t);
+  else v=String(v||'').replace(/\s+/g,' ').trim().slice(0,t);
+  if(R.ob[c]&&!v)return{erro:`Preencha ${R.ob[c]}.`};o[c]=v}
+ return{o}}
+// sequência: uma tarefa por linha, com os dias a partir do início ("3: Protocolar"). Data em dia sem expediente passa para o próximo dia útil
+const passosDe=t=>String(t||'').split('\n').map(l=>{const m=l.trim().match(/^(\d{1,3})\s*(?:dias?)?\s*[:;)-]\s*(.+)$/);return m?{dias:+m[1],titulo:m[2].trim().slice(0,120)}:l.trim()?{dias:0,titulo:l.trim().slice(0,120)}:null}).filter(Boolean).slice(0,60);
+const diaUtil=d=>{for(let i=0;i<40&&!util(d);i++)d=soma(d,1);return d};
 /* Finanças: valores em centavos e percentuais em centésimos, sempre inteiros, para a soma não ter erro de arredondamento.
  * Honorários = valor da causa x %. Sucumbência = valor da causa x % (o tipo 'reais' só existe em lançamento antigo). Total a receber = honorários + sucumbência. */
 function contaFin(x){const v=+x.valor||0,h=Math.round(v*(+x.perc||0)/10000),s=x.sucTipo==='reais'?+x.suc||0:x.sucTipo==='perc'?Math.round(v*(+x.suc||0)/10000):0;return{hon:h,suc:s,total:h+s}}
@@ -517,7 +560,7 @@ const LS={get(k,v){try{return JSON.parse(localStorage.getItem(k))??v}catch(e){re
 const API_URL='https://script.google.com/macros/s/AKfycbwgQXGt58D4XcRYs0j0whRBWIrgl0QGljaEUDmeLtsXce19xjRuLR6CAMRg-1n_tJQ/exec';
 /* Contato para pedidos sobre dados pessoais (LGPD, arts. 9º e 18). Aparece no aviso de privacidade. */
 const CONTATO='adv_rodolfoferreira@hotmail.com';
-let pronto,cfg=LS.get('acomp_cfg',{modo:'demo'}),P=[],sel=null,soRel=true,ocup=false,vista='proc',mes=hojeIso().slice(0,7),diaSel=hojeIso(),email='',porNumero=false,cpfFone=true,semP='',opcoes={},C=[],R=[],modelo='',whats='',FN=[],CL=[],abaFin='',ver={prazo:true,pub:true,mov:true};
+let pronto,cfg=LS.get('acomp_cfg',{modo:'demo'}),P=[],sel=null,soRel=true,ocup=false,vista='proc',mes=hojeIso().slice(0,7),diaSel=hojeIso(),email='',porNumero=false,cpfFone=true,semP='',opcoes={},C=[],R=[],modelo='',whats='',FN=[],CL=[],abaFin='',ver={prazo:true,tar:true,pub:true,mov:true};
 {const L0=LS.get('acomp_proc',[]);if(L0.some(p=>p.pubs.some(x=>!x.ficha))){for(const p of L0)p.pubs=p.pubs.map(({texto,...x})=>({...x,ficha:x.ficha||fichar(texto,x.data)}));LS.set('acomp_proc',L0)}}
 if(API_URL&&cfg.modo!=='planilha')cfg={modo:'visita'};
 const espera=ms=>new Promise(r=>setTimeout(r,ms));
@@ -528,10 +571,11 @@ async function api(acao,d={}){
   catch(e){throw Error('Não foi possível falar com o Apps Script. Confira o endereço e se a implantação permite “Qualquer pessoa”.')}
   if(!r.ok)throw Error(r.erro||'Erro no Apps Script.');return r}
  const demo=cfg.modo==='demo';let L=demo?P:LS.get('acomp_proc',[]),p=L.find(x=>x.numero===d.numero),h=new Date().toISOString();
- if(acao==='listar')return{processos:demo?EX():L,contatos:demo?EXC():LS.get('juridicar_contatos',[]),remetentes:demo?[{id:'r1',nome:'Nome do Advogado (exemplo)',funcao:'Advogado responsável',oab:'OAB/SP 000.000'}]:LS.get('juridicar_rem',[]),modelo:demo?'':LS.get('juridicar_modelo',''),whats:demo?'5511900000000':LS.get('juridicar_whats',''),financas:demo?EXF():LS.get('juridicar_fin',[]),clientes:demo?EXL():LS.get('juridicar_cli',[])};
+ if(acao==='listar')return{processos:demo?EX():L,contatos:demo?EXC():LS.get('juridicar_contatos',[]),remetentes:demo?[{id:'r1',nome:'Nome do Advogado (exemplo)',funcao:'Advogado responsável',oab:'OAB/SP 000.000'}]:LS.get('juridicar_rem',[]),modelo:demo?'':LS.get('juridicar_modelo',''),whats:demo?'5511900000000':LS.get('juridicar_whats',''),financas:demo?EXF():LS.get('juridicar_fin',[]),regs:demo?EXR():{...RG0(),...LS.get('juridicar_regs',{})},clientes:demo?EXL():LS.get('juridicar_cli',[])};
  if(acao==='cliente'){const x=d.item,v=CL.find(y=>y.id===x.id),c=contatoDe(C,x,v),m=new Map(financasDe(FN,x,v).map(q=>[q.id,q])),o={clientes:[...CL.filter(y=>y.id!==x.id),x],contatos:c?[...C.filter(y=>y.id!==c.id),c]:C,financas:[...FN.map(q=>m.get(q.id)||q),...[...m.values()].filter(q=>!FN.some(y=>y.id===q.id))]};if(!demo){LS.set('juridicar_cli',o.clientes);LS.set('juridicar_contatos',o.contatos);LS.set('juridicar_fin',o.financas)}return o}
  if(acao==='clienteRemover'){const k=CL.filter(y=>y.id!==d.id);if(!demo)LS.set('juridicar_cli',k);return{clientes:k}}
  if(acao==='financa'||acao==='financaRemover'){const id=acao==='financa'?d.item.id:d.id,k=FN.filter(x=>x.id!==id);if(acao==='financa')k.push(d.item);if(!demo)LS.set('juridicar_fin',k);return{financas:k}}
+ if(acao==='reg'||acao==='regRemover'){const ids=acao==='reg'?d.itens.map(x=>x.id):[d.id],k=(RG[d.k]||[]).filter(x=>!ids.includes(x.id));if(acao==='reg')for(const x of d.itens){const q=limpaReg(d.k,x);if(q.erro)throw Error(q.erro);k.push(q.o)}if(!demo)LS.set('juridicar_regs',{...RG,[d.k]:k});return{regs:{[d.k]:k}}}
  if(acao==='envio'){if(!demo){LS.set('juridicar_rem',d.remetentes);LS.set('juridicar_modelo',d.modelo);LS.set('juridicar_whats',d.whats)}return{remetentes:d.remetentes,modelo:d.modelo,whats:d.whats}}
  if(acao==='contato'||acao==='contatoRemover'){const id=acao==='contato'?d.contato.id:d.id,k=C.filter(x=>x.id!==id);if(acao==='contato')k.push(d.contato);if(!demo)LS.set('juridicar_contatos',k);return{contatos:k}}
  if(acao==='cadastrar'){if(p)p.apelido=d.apelido;else L.push(p={numero:d.numero,apelido:d.apelido,criado:h,consultado:'',lido:'',capas:[],movs:[],pubs:[]})}
@@ -665,8 +709,9 @@ function eventos(){const o=[];for(const p of P){if(segredoCerto(p))continue;
  if(ver.prazo)for(const x of datas(p))o.push({p,data:x.data,t:x.manual?'data':x.estimado&&!x.feito?'calc':'prazo',txt:x.desc+(x.estimado?' – a confirmar':''),feito:x.feito,nota:x.nota},...(x.ate>x.data?[{p,data:x.ate,t:x.estimado&&!x.feito?'calc':'prazo',txt:'Fim: '+x.desc+(x.estimado?' – a confirmar':''),feito:x.feito,nota:x.nota}]:[]));
  if(ver.pub)for(const x of p.pubs)o.push({p,data:iso(x.data),t:'pub',txt:'Publicação: '+(x.documento||x.tipo||'comunicação')});
  if(ver.mov)for(const x of p.movs)if(relevante(x))o.push({p,data:iso(x.data),t:'mov',txt:'Andamento: '+nomeC(x)})}
- const k={prazo:0,calc:0,data:1,pub:2,mov:3};return o.filter(e=>e.data).sort((a,b)=>a.data.localeCompare(b.data)||k[a.t]-k[b.t])}
-const elo=(e,c='')=>`<a class="${c}" href="#p=${e.p.numero}" title="${esc(nomeP(e.p)+' – '+e.txt)}" onclick="event.preventDefault();event.stopPropagation();ir('${e.p.numero}')">${esc(nomeP(e.p))}</a>`;
+ if(ver.tar&&RG)for(const t of RG.tarefas){const p=P.find(p=>p.numero===t.numero);if(t.prazo&&!(p&&segredoCerto(p)))o.push({tar:t,p,data:t.prazo,t:'tar',txt:'Tarefa: '+t.titulo+(t.responsavel?` (${t.responsavel})`:''),feito:t.situacao==='feito',nota:''})}
+ const k={prazo:0,calc:0,data:1,tar:1.5,pub:2,mov:3};return o.filter(e=>e.data).sort((a,b)=>a.data.localeCompare(b.data)||k[a.t]-k[b.t])}
+const elo=(e,c='')=>e.tar?`<a class="${c}" href="#" title="${esc(e.txt)}" onclick="event.preventDefault();event.stopPropagation();editaTar('${e.tar.id}')">${esc(e.tar.titulo)}</a>`:`<a class="${c}" href="#p=${e.p.numero}" title="${esc(nomeP(e.p)+' – '+e.txt)}" onclick="event.preventDefault();event.stopPropagation();ir('${e.p.numero}')">${esc(nomeP(e.p))}</a>`;
 function ir(n){vista='proc';if(!filtrados().some(p=>p.numero===n))$('filtros').reset();abrir(n);if(innerWidth>860)$('abas').scrollIntoView()}
 const mudaMes=n=>{const[y,m]=mes.split('-').map(Number);mes=new Date(Date.UTC(y,m-1+n,1)).toISOString().slice(0,7);pinta()};
 const verDia=d=>{diaSel=d;mes=d.slice(0,7);pinta();if(innerWidth<861)$('pn').scrollIntoView({behavior:'smooth',block:'nearest'})};
@@ -677,7 +722,7 @@ function pintaCal(){
  const it=(e,c)=>`<div class="it">${elo(e)}<small>${c?`<b class="pz">${br(e.data)}, ${quando(e.data)}</b> · `:''}${esc(e.txt)}${e.feito?' (cumprido)':''}${e.nota?`<br>Providência: ${esc(e.nota)}`:''}</small></div>`;
  const px=P.flatMap(p=>datas(p).filter(x=>!x.feito&&(x.ate||x.data)>=h).map(x=>({p,data:x.data,txt:x.desc+(x.estimado?' – a confirmar':''),nota:x.nota}))).sort((a,b)=>a.data.localeCompare(b.data)).slice(0,10),L=dd[diaSel]||[];
  $('cal').innerHTML=`<div><div class="cb"><h2>${new Date(ini+'T12:00:00Z').toLocaleDateString('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'})}</h2><button class="bt g" onclick="mudaMes(-1)">Anterior</button><button class="bt g" onclick="verDia(hojeIso())">Hoje</button><button class="bt g" onclick="mudaMes(1)">Próximo</button></div>
- <div class="lg">${[['prazo','Prazos e datas'],['pub','Publicações'],['mov','Andamentos']].map(([k,t])=>`<label class="ck"><input type="checkbox" ${ver[k]?'checked':''} onchange="ver.${k}=this.checked;pinta()"> ${t}</label>`).join('')}</div>
+ <div class="lg">${[['prazo','Prazos e datas'],['tar','Tarefas'],['pub','Publicações'],['mov','Andamentos']].map(([k,t])=>`<label class="ck"><input type="checkbox" ${ver[k]?'checked':''} onchange="ver.${k}=this.checked;pinta()"> ${t}</label>`).join('')}</div>
  <p class="mut" style="font-size:14px;margin:0 0 8px">Borda tracejada: data calculada, a confirmar. Fundo cheio: data confirmada ou incluída ${quem}.</p><div class="gd">${['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(x=>`<span>${x}</span>`).join('')}${g}</div></div>
  <div id="pn"><section aria-live="polite"><h3>${br(diaSel)}</h3>${L.length?L.map(e=>it(e)).join(''):'<p class="mut">Nada registrado neste dia.</p>'}</section>${(f=>f.length?`<section><h3>Informações que faltam</h3>${falta('O calendário pode estar incompleto',`Nestes processos, falta alguma informação:`)}${f.map(p=>`<div class="it">${elo({p,txt:'ver o que falta'})}<small>Falta: ${faltas(p).join(', ')}</small></div>`).join('')}</section>`:'')(P.filter(p=>!segredoCerto(p)&&faltas(p).length))}<section><h3>Próximas datas</h3>${px.length?px.map(e=>it(e,1)).join(''):falta('Nenhuma data futura identificada','Pode haver prazo ou audiência que a página não reconheceu. Confira nos processos.')}</section></div>`}
 $('filtros').oninput=()=>pinta();$('fl').onclick=()=>{$('filtros').reset();pinta()};
@@ -872,7 +917,7 @@ function editaL(x,n,m){$('clG').reset();$('clE').textContent='';$('dlt').textCon
    const de=q=>q.numero===v.numero&&nomeChave(q.advogado)===nomeChave(v.advogado)&&nomeChave(q.cliente)===nomeChave(v.cliente),tinha=FN.some(de),nfa=FN.length,outras=outrasFichas(x,v),salva=async q=>{const r=await api('cliente',{item:q});CL=r.clientes;C=r.contatos;FN=r.financas};await salva(v);for(const o of outras)await salva(o);
    const c=contatoFicha(v);if(c&&(canais(c).join()!==av.canais.join()||(c.autorizado||'')!==av.autorizado||(c.como||'')!==av.como))C=(await api('contato',{contato:{...c,...av}})).contatos;feito=true;
    if(v.advogado&&(CL.find(y=>y.id===v.id)||{}).advogado===undefined)return aviso('Cliente guardado, mas sem o advogado: a planilha ainda usa o Codigo.gs antigo. Atualize o código no Apps Script.',1);
-   const nf=!v.advogado?'':!FN.some(de)?` Nas Finanças, este processo já tem lançamento de ${listaE([...new Set(FN.filter(q=>q.numero===v.numero).map(q=>q.advogado))])||'outro cliente'}, e nenhum outro foi criado. Confira lá.`:tinha?'':FN.length>nfa?' Processo incluído nas Finanças.':' Lançamento atualizado nas Finanças.';
+   const nf=!v.advogado||!eu.fin?'':!FN.some(de)?` Nas Finanças, este processo já tem lançamento de ${listaE([...new Set(FN.filter(q=>q.numero===v.numero).map(q=>q.advogado))])||'outro cliente'}, e nenhum outro foi criado. Confira lá.`:tinha?'':FN.length>nfa?' Processo incluído nas Finanças.':' Lançamento atualizado nas Finanças.';
    aviso((p?'Cliente guardado.':fa.length?`Cliente guardado e processo cadastrado, com consulta parcial: ${fa.join('; ')}.${avisoOculto(v.numero)}`:'Cliente guardado e processo consultado.'+avisoOculto(v.numero))+(outras.length?` Dados pessoais corrigidos também em ${outras.length>1?`outras ${outras.length} fichas`:'outra ficha'} deste cliente.`:'')+nf,fa.length)}).then(()=>{if(mais&&feito)editaL(null,'',v)})};$('dl').showModal()}
 $('clX').onclick=()=>$('dl').close();$('nvB').onclick=()=>editaL();$('abL').onclick=()=>{vista='cli';pinta()};
 
@@ -894,8 +939,9 @@ function pintaFin(){const G=grupos(),g=G.find(x=>x.k===abaFin),so=k=>G.reduce((s
  const td=(l,v,c='nu')=>`<td data-l="${l}" class="${c}">${v}</td>`,th=(...l)=>`<thead><tr>${l.map((x,i)=>`<th${i?' class="nu"':''}>${x}</th>`).join('')}</tr></thead>`;
  const procs=()=>`<table class="tb"><thead><tr><th>Cliente</th><th>Processo</th><th class="nu">Valor da causa</th><th class="nu">Sucumbência</th><th class="nu">Total do processo</th><th><span class="mut">Ações</span></th></tr></thead><tbody>${[...g.l].sort((a,b)=>a.cliente.localeCompare(b.cliente,'pt-BR')).map(x=>`<tr>${td('Cliente',esc(x.cliente),'')}${td('Processo',masc(x.numero),'mono')}${td('Valor da causa',x.valor?rs(x.valor):'não informado')}${td('Sucumbência',x.sucTipo?`<span>${rs(x.c.suc)}<small>${x.sucTipo==='perc'?pc(x.suc)+' do valor da causa':''}</small></span>`:`<button class="lk" data-fs="${esc(x.id)}">Incluir sucumbência</button>`)}${td('Total do processo',`<span><b>${rs(x.c.total)}</b><small>${det(x)}</small></span>`)}<td class="at"><button class="lk" data-fe="${esc(x.id)}">Editar</button><button class="lk" data-fx="${esc(x.id)}">Excluir</button></td></tr>`).join('')}</tbody></table>`;
  const conta=l=>`<table class="tb ct2"><tbody>${l.slice(0,-1).map(([a,b])=>`<tr><td>${a}</td><td class="nu">${b}</td></tr>`).join('')}</tbody><tfoot><tr><td>${l.at(-1)[0]}</td><td class="nu">${l.at(-1)[1]}</td></tr></tfoot></table>`;
+ if(ladoFin==='cx')return pintaCaixa();
  $('fin').innerHTML=`<div class="topo"><h2>Finanças</h2><button class="bt" id="fNovo">Novo lançamento</button></div>
- <p class="mut" style="max-width:76ch">Visível só com o código. Os processos entram aqui sozinhos quando a ficha do cliente tem o advogado. Total do processo = honorários + sucumbência, os dois em % do valor da causa. Metade do total de cada advogado vai para ${TITULAR}. É uma previsão: não considera impostos, custas nem pagamentos já feitos.</p>
+ <p class="mut" style="max-width:76ch">Visível só com o código. Os processos entram aqui sozinhos quando a ficha do cliente tem o advogado. Total do processo = honorários + sucumbência, os dois em % do valor da causa. Metade do total de cada advogado vai para ${TITULAR}. É uma previsão: não considera impostos, custas nem pagamentos já feitos.</p>${ladosFin()}
  ${G.length?`<div class="sa" role="group" aria-label="Advogados"><button data-f="" aria-current="${!g}">Resultado geral</button>${G.map(x=>`<button data-f="${esc(x.k)}" aria-current="${x===g}">${esc(x.nome)}</button>`).join('')}</div>
  ${g?`<h3>${esc(g.nome)}${oa(g.nome)?`, ${esc(oa(g.nome))}`:''}</h3>${g.l.length?procs():''}${g.titular?`<h3>Resultado</h3>${conta([['Processos próprios',rs(g.total)],...g.de.map(x=>[`Metade de ${esc(x.nome)}`,rs(x.parte)]),['Total a receber',rs(g.liquido)]])}`:`<h3>Resultado</h3>${conta([['Total dos processos',rs(g.total)],[`Metade de ${TITULAR}`,'− '+rs(g.parte)],['Total a receber',rs(g.liquido)]])}`}`
  :`<table class="tb">${th('Nome','Processos','Valor das causas','Total dos processos',`Metade de ${TITULAR}`,'Total a receber')}<tbody>${G.map(x=>`<tr${x.titular?' class="ti"':''}>${td('Nome',`<button class="lk" data-f="${esc(x.k)}">${esc(x.nome)}</button>`,'')}${td('Processos',x.l.length)}${td('Valor das causas',rs(x.valor))}${td('Total dos processos',rs(x.total))}${td(`Metade de ${TITULAR}`,(x.titular?'+ ':'− ')+rs(x.parte))}${td('Total a receber',`<b>${rs(x.liquido)}</b>`)}</tr>`).join('')}</tbody><tfoot><tr>${td('','Total geral','')}${td('Processos',FN.length)}${td('Valor das causas',rs(so('valor')))}${td('Total dos processos',rs(so('total')))}<td class="at"></td>${td('Total a receber',rs(so('liquido')))}</tr></tfoot></table>`}`
@@ -913,13 +959,231 @@ function editaF(x,adv){$('fF').reset();$('fe').textContent='';$('dft').textConte
   $('df').close();faz(async()=>{FN=(await api('financa',{item:v})).financas;abaFin=nomeChave(v.advogado);aviso('Lançamento guardado.')})};$('df').showModal()}
 $('fX').onclick=()=>$('df').close();$('abF').onclick=()=>{vista='fin';pinta()};
 
+/* ================= escritório: painel, tarefas, atendimentos, documentos, horas e caixa. Só com o código ================= */
+const TITU={nome:'',titular:true,fin:true,exc:true},RG0=()=>Object.fromEntries(Object.keys(REG).map(k=>[k,[]]));
+let eu=TITU,PS=[],RG=null,ladoFin='hon',mesCx=hojeIso().slice(0,7),mesHo=hojeIso().slice(0,7),fResp='',buAte='',docN='';
+const VS={pai:()=>pintaPainel(),tar:()=>pintaTar(),ate:()=>pintaAte(),doc:()=>pintaDoc(),hor:()=>pintaHor()};
+const EXR=()=>{const h=hojeIso(),a=num('0000101','2025'),b=num('0000202','2023'),c=num('0000404','2026'),A='Advogado A (exemplo)',B='Advogada B (exemplo)',m=h.slice(0,7);
+ return{tarefas:[['t1','Redigir a réplica',c,'Cliente fictício 3',B,soma(h,6),'fazendo','sim'],['t2','Pedir recibos ao cliente',c,'Cliente fictício 3','Estagiário (exemplo)',soma(h,-1),'fazer',''],['t3','Conferir o laudo pericial',a,'Cliente fictício 1',A,soma(h,3),'fazer',''],['t4','Atualizar a procuração',b,'Cliente fictício 2',A,soma(h,-4),'feito','']].map(([id,titulo,numero,cliente,responsavel,prazo,situacao,alta])=>({id,titulo,numero,cliente,responsavel,prazo,situacao,alta,nota:'',criada:soma(h,-8),feita:situacao==='feito'?soma(h,-3):''})),fluxos:[],modelos:[],
+ atendimentos:[{id:'a1',data:soma(h,-2),hora:'10:00',cliente:'Cliente fictício 3',telefone:'',numero:c,canal:'Presencial',assunto:'Documentos para a réplica',nota:'O cliente vai trazer os recibos.',responsavel:B}],
+ caixa:[['x1','receita','Honorários iniciais, parcela 1','Cliente fictício 1',a,150000,soma(h,-40),soma(h,-38),'1/3'],['x2','receita','Honorários iniciais, parcela 2','Cliente fictício 1',a,150000,soma(h,-10),'','2/3'],['x3','receita','Honorários iniciais, parcela 3','Cliente fictício 1',a,150000,soma(h,20),'','3/3'],['x4','despesa','Custas de diligência','Cliente fictício 2',b,12000,m+'-05',m+'-05',''],['x5','receita','Consulta','Cliente fictício 3',c,35000,m+'-03',m+'-03','']].map(([id,tipo,descricao,cliente,numero,valor,vencimento,pago,parcela])=>({id,tipo,descricao,cliente,numero,valor,vencimento,pago,parcela,grupo:parcela?'g1':''})),
+ horas:[['h1',-1,B,'Cliente fictício 3',c,90,'Estudo da contestação'],['h2',-2,A,'Cliente fictício 1',a,45,'Leitura do laudo']].map(([id,d,pessoa,cliente,numero,minutos,descricao])=>({id,data:soma(h,d),pessoa,cliente,numero,minutos,descricao}))}};
+const nid=k=>k[0]+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const atrasada=t=>t.situacao!=='feito'&&!!t.prazo&&t.prazo<hojeIso();
+const gente=()=>[...new Map([eu.nome,...PS.map(p=>p.nome),...R.map(q=>q.nome),...advs().values()].map(q=>q&&q.nome?q.nome:q).concat(RG?[...RG.tarefas.map(t=>t.responsavel),...RG.horas.map(t=>t.pessoa)]:[]).filter(Boolean).map(n=>[nomeChave(n),n])).values()].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+const minTxt=m=>`${Math.floor(m/60)}h${String(m%60).padStart(2,'0')}`,mesTxt=m=>new Date(m+'-01T12:00:00Z').toLocaleDateString('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'}),somaMes=(m,n)=>{const[y,q]=m.split('-').map(Number);return new Date(Date.UTC(y,q-1+n,1)).toISOString().slice(0,7)};
+const refer=x=>[x.cliente&&esc(x.cliente),x.numero&&(P.some(p=>p.numero===x.numero)?`<a class="mono" href="#p=${x.numero}" onclick="event.preventDefault();ir('${x.numero}')">${masc(x.numero)}</a>`:`<span class="mono">${masc(x.numero)}</span>`)].filter(Boolean).join(' · ');
+const semNovo=()=>falta('Falta atualizar a planilha','Esta tela precisa do Codigo.gs novo. Cole o código no Apps Script e crie uma nova versão da implantação.');
+const guardaReg=(k,itens,msg)=>faz(async()=>{RG={...RG,...(await api('reg',{k,itens})).regs};aviso(msg)});
+const tiraReg=(k,id,msg)=>faz(async()=>{RG={...RG,...(await api('regRemover',{k,id})).regs};aviso(msg)});
+/* formulário único. campo: [nome, rótulo, tipo, opções]. tipos: text, area, date, time, din, num, sel, list, proc, ck */
+function ficha(tit,C0,x,ok,tira){
+ $('dxt').textContent=tit;$('xE').textContent='';const id=n=>'x_'+n,pr=P.filter(p=>!segredoCerto(p)).sort((a,b)=>nomeP(a).localeCompare(nomeP(b),'pt-BR'));
+ $('xC').innerHTML=C0.map(([n,r,t,o={}])=>{const v=x[n]??'',i=id(n),h=o.dica?`<small>${o.dica}</small>`:'';
+  if(t==='ck')return`<label class="ck"><input type="checkbox" id="${i}" ${v?'checked':''}> ${r}</label>${h}`;
+  return`<label for="${i}">${r}</label>`+(t==='area'?`<textarea id="${i}" rows="${o.linhas||4}">${esc(v)}</textarea>`:t==='sel'?`<select id="${i}">${o.op.map(([a,b])=>`<option value="${esc(a)}"${a===v?' selected':''}>${esc(b)}</option>`).join('')}</select>`
+   :t==='proc'?`<select id="${i}"><option value="">Nenhum</option>${v&&!pr.some(p=>p.numero===v)?`<option value="${v}" selected>${masc(v)}</option>`:''}${pr.map(p=>`<option value="${p.numero}"${p.numero===v?' selected':''}>${esc(nomeP(p)===masc(p.numero)?'':nomeP(p)+' – ')}${masc(p.numero)}</option>`).join('')}</select>`
+   :`<input id="${i}" type="${{date:'date',time:'time'}[t]||'text'}"${t==='din'||t==='num'?' inputmode="decimal"':''}${t==='list'?` list="${i}l"`:''} autocomplete="off" maxlength="${o.max||120}" placeholder="${esc(o.ph||'')}" value="${esc(t==='din'?v?dec(v):'':v)}">${t==='list'?`<datalist id="${i}l">${o.op.map(q=>`<option value="${esc(q)}">`).join('')}</datalist>`:''}`)+h}).join('');
+ if(C0.some(c=>c[2]==='proc')&&$('x_cliente')){let auto='';$('x_numero').onchange=()=>{const d=donos($('x_numero').value)[0],c=$('x_cliente');if(d&&(!c.value.trim()||c.value===auto))c.value=auto=d.cliente}}
+ $('xR').hidden=!tira;$('xR').className='bt g'+(tira&&tira.exc?' exc':'');$('xR').textContent='Excluir';$('xR').onclick=()=>{if($('xR').textContent==='Excluir'){$('xR').textContent='Confirmar exclusão';return}$('dx').close();tira.f()};
+ $('xF').onsubmit=e=>{e.preventDefault();const v={...x};for(const[n,,t]of C0){const q=$(id(n));v[n]=t==='ck'?q.checked:t==='din'?(q.value.trim()?lerNum(q.value):0):q.value.trim()}
+  const er=ok(v);if(er){$('xE').textContent=er;return}$('dx').close()};
+ $('dx').showModal()}
+$('xX').onclick=()=>$('dx').close();
+document.querySelectorAll('[data-vs]').forEach(b=>b.onclick=()=>{vista=b.dataset.vs;pinta()});
+function pintaEsc(){$('esc').innerHTML=RG?VS[vista]():semNovo();liga($('esc'))}
+// ações dos botões: data-a="nome" data-i="id"
+const ACOES={};
+function liga(S){S.querySelectorAll('[data-a2]').forEach(b=>{const f=ACOES[b.dataset.a2];b[b.tagName==='SELECT'||b.type==='month'?'onchange':'onclick']=()=>{if('conf'in b.dataset&&!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmar exclusão';return}f(b.dataset.i,b)}});
+ S.querySelectorAll('.kt[draggable]').forEach(c=>{c.ondragstart=e=>{e.dataTransfer.setData('text/plain',c.dataset.t);e.dataTransfer.effectAllowed='move'}});
+ S.querySelectorAll('.kc').forEach(c=>{c.ondragover=e=>{e.preventDefault();c.classList.add('so')};c.ondragleave=()=>c.classList.remove('so');c.ondrop=e=>{e.preventDefault();c.classList.remove('so');const t=RG.tarefas.find(t=>t.id===e.dataTransfer.getData('text/plain'));if(t&&t.situacao!==c.dataset.c)moveTar(t,c.dataset.c)}})}
+const bA=(a,i,t,c='lk')=>`<button type="button" class="${c}" data-a2="${a}" data-i="${esc(i)}">${t}</button>`;
+
+/* ---------- tarefas ---------- */
+const COL=[['fazer','A fazer'],['fazendo','Fazendo'],['feito','Feito']];
+const FLUXOS=[{id:'fx1',nome:'Cliente novo',passos:'0: Conferir documentos e dados do cliente\n1: Enviar procuração e contrato para assinatura\n3: Cobrar assinaturas e documentos que faltam\n7: Redigir a petição inicial\n10: Protocolar e avisar o cliente'},{id:'fx2',nome:'Audiência marcada',passos:'0: Avisar o cliente da data e do local ou link\n1: Definir testemunhas e conferir a forma de intimação\n5: Separar os documentos\n7: Reunião de preparação com o cliente'},{id:'fx3',nome:'Sentença publicada',passos:'0: Ler a sentença e conferir o prazo de recurso\n1: Explicar o resultado ao cliente\n2: Decidir com o cliente se haverá recurso\n5: Redigir a peça'}];
+const fluxos=()=>[...FLUXOS.filter(f=>!RG.fluxos.some(x=>x.id===f.id)),...RG.fluxos];
+const cartao=t=>{const i=COL.findIndex(c=>c[0]===t.situacao);return`<div class="kt${atrasada(t)?' at':''}" draggable="true" data-t="${esc(t.id)}"><button type="button" class="tt" data-a2="tEd" data-i="${esc(t.id)}">${esc(t.titulo)}</button>${refer(t)?`<small>${refer(t)}</small>`:''}<small>${esc(t.responsavel||'Sem responsável')}${t.situacao==='feito'?t.feita?` · feita em ${br(t.feita)}`:'':t.prazo?` · <span class="${atrasada(t)?'pz':''}">${atrasada(t)?'atrasada, era ':'até '}${br(t.prazo)} (${quando(t.prazo).replace('venceu ','')})</span>`:' · sem prazo'}</small>${t.alta&&t.situacao!=='feito'?'<small class="pz">Prioridade alta</small>':''}<div>${i>0?bA('tVo',t.id,'Voltar para '+COL[i-1][1]):''}${i<2?bA('tAv',t.id,i?'Concluir':'Começar'):''}</div></div>`};
+const ordTar=(a,b)=>(a.prazo||'9').localeCompare(b.prazo||'9')||(b.alta?1:0)-(a.alta?1:0);
+function pintaTar(){const G=gente(),L=RG.tarefas.filter(t=>!fResp||(fResp==='-'?!t.responsavel:nomeChave(t.responsavel)===nomeChave(fResp)));
+ return`<div class="topo"><h2>Tarefas</h2><div class="hb">${bA('tNo','','Nova tarefa','bt')}${bA('fAp','','Usar sequência','bt g')}</div></div>
+ <div class="fr"><div><label for="tR">Responsável</label><select id="tR" data-a2="tFi"><option value="">Todos</option>${G.map(n=>`<option${n===fResp?' selected':''}>${esc(n)}</option>`).join('')}<option value="-"${fResp==='-'?' selected':''}>Sem responsável</option></select></div>${bA('fLi','','Editar sequências')}</div>
+ <p class="mut" style="font-size:14px;margin:0">No computador, você também pode arrastar o cartão de uma coluna para outra. As tarefas com prazo aparecem no Calendário e na folha semanal.</p>
+ <div class="kb">${COL.map(([k,n])=>{let l=L.filter(t=>t.situacao===k);const q=l.length;l=k==='feito'?l.sort((a,b)=>(b.feita||'').localeCompare(a.feita||'')).slice(0,15):l.sort(ordTar);return`<div class="kc" data-c="${k}"><h3>${n} (${q})</h3>${l.map(cartao).join('')||'<p class="mut" style="margin:0">Nada aqui.</p>'}${q>l.length?`<p class="mut" style="margin:10px 0 0">Mais ${q-l.length} na planilha, aba Tarefas.</p>`:''}</div>`}).join('')}</div>`}
+const moveTar=(t,s)=>guardaReg('tarefas',[{...t,situacao:s,feita:s==='feito'?hojeIso():''}],s==='feito'?'Tarefa concluída.':'Tarefa movida.');
+function editaTar(id,base={}){if(!RG)return aviso('Atualize o Codigo.gs na planilha para usar as tarefas.',1);const t=RG.tarefas.find(t=>t.id===id),x=t||{id:nid('t'),titulo:'',numero:'',cliente:'',responsavel:eu.nome,prazo:'',situacao:'fazer',alta:'',nota:'',criada:hojeIso(),feita:'',...base};
+ ficha(t?'Editar tarefa':'Nova tarefa',[['titulo','O que fazer','text'],['numero','Processo','proc'],['cliente','Cliente','list',{op:nomesCli(),max:80}],['responsavel','Responsável','list',{op:gente(),max:60}],['prazo','Prazo','date'],['situacao','Situação','sel',{op:COL}],['alta','Prioridade alta','ck'],['nota','Anotação','area']],x,
+  v=>{v.alta=v.alta?'sim':'';v.feita=v.situacao==='feito'?v.feita||hojeIso():'';const q=limpaReg('tarefas',v);if(q.erro)return q.erro;guardaReg('tarefas',[q.o],'Tarefa guardada.')},t&&{f:()=>tiraReg('tarefas',t.id,'Tarefa excluída.')})}
+const nomesCli=()=>[...new Set(CL.map(c=>c.cliente))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+function usaFluxo(base={}){const F=fluxos();ficha('Usar sequência de tarefas',[['fluxo','Sequência','sel',{op:F.map(f=>[f.id,f.nome])}],['numero','Processo','proc'],['cliente','Cliente','list',{op:nomesCli(),max:80}],['responsavel','Responsável','list',{op:gente(),max:60}],['inicio','Começa em','date',{dica:'Cada tarefa recebe a data deste dia mais os dias da sequência. Se cair em dia sem expediente, passa para o próximo dia útil.'}]],{fluxo:F[0].id,numero:'',cliente:'',responsavel:eu.nome,inicio:hojeIso(),...base},
+  v=>{if(!v.inicio)return'Preencha a data de início.';const ps=passosDe(F.find(f=>f.id===v.fluxo).passos),L=[];for(const p of ps){const q=limpaReg('tarefas',{id:nid('t'),titulo:p.titulo,numero:v.numero,cliente:v.cliente,responsavel:v.responsavel,prazo:diaUtil(soma(v.inicio,p.dias)),situacao:'fazer',criada:hojeIso()});if(q.erro)return q.erro;L.push(q.o)}guardaReg('tarefas',L,`${L.length} tarefas criadas.`)})}
+function editaFluxo(id){const f=fluxos().find(f=>f.id===id),salvo=RG.fluxos.some(x=>x.id===id),orig=FLUXOS.some(x=>x.id===id);
+ ficha(f?'Editar sequência':'Nova sequência',[['nome','Nome','text',{max:80}],['passos','Tarefas, uma por linha','area',{linhas:9,dica:'Comece cada linha com os dias a partir do início. Exemplo: 3: Protocolar a petição'}]],f||{id:nid('f'),nome:'',passos:''},v=>{const q=limpaReg('fluxos',v);if(q.erro)return q.erro;guardaReg('fluxos',[q.o],'Sequência guardada.')},salvo&&{exc:1,f:()=>tiraReg('fluxos',id,orig?'A sequência voltou ao texto original.':'Sequência excluída.')})}
+Object.assign(ACOES,{tNo:()=>editaTar(),tEd:i=>editaTar(i),tFi:(i,b)=>{fResp=b.value;pinta()},tAv:i=>{const t=RG.tarefas.find(t=>t.id===i);moveTar(t,t.situacao==='fazer'?'fazendo':'feito')},tVo:i=>{const t=RG.tarefas.find(t=>t.id===i);moveTar(t,t.situacao==='feito'?'fazendo':'fazer')},fAp:()=>usaFluxo(),
+ fLi:()=>{$('esc').innerHTML=`<div class="topo"><h2>Sequências de tarefas</h2><div class="hb">${bA('fNo','','Nova sequência','bt')}${bA('volta','','Voltar às tarefas','bt g')}</div></div>${fluxos().map(f=>`<div class="li"><p><b>${esc(f.nome)}</b></p><p class="pre">${esc(f.passos)}</p>${bA('fEd',f.id,'Editar')}</div>`).join('')}`;liga($('esc'))},fNo:()=>editaFluxo(),fEd:i=>editaFluxo(i),volta:()=>pinta()});
+
+/* ---------- atendimentos ---------- */
+const linhaAte=(a,curto)=>`<div class="li"><p><b>${esc(a.assunto)}</b></p><small>${br(a.data)}${a.hora?', '+esc(a.hora):''} · ${esc(a.canal)}${a.responsavel?' · com '+esc(a.responsavel):''}</small>${curto?'':`<small>${refer(a)}${a.telefone?' · '+esc(a.telefone):''}</small>`}${a.nota?`<p class="pre" style="margin-top:6px">${esc(a.nota)}</p>`:''}${bA('aEd',a.id,'Editar')}${bA('aTa',a.id,'Criar tarefa')}</div>`;
+const ordAte=(a,b)=>(b.data+b.hora).localeCompare(a.data+a.hora);
+function pintaAte(){const q=sem(buAte),L=RG.atendimentos.filter(a=>!q||sem([a.cliente,a.assunto,a.nota,a.responsavel,masc(a.numero||''),a.numero].join(' ')).includes(q)).sort(ordAte);
+ return`<div class="topo"><h2>Atendimentos (${RG.atendimentos.length})</h2>${bA('aNo','','Registrar atendimento','bt')}</div><p class="mut" style="max-width:76ch">Conversas com clientes e com quem ainda não é cliente. Não registre aqui dados de processo em segredo de justiça.</p>
+ <div class="fr"><div><label for="aB">Buscar</label><input id="aB" type="search" value="${esc(buAte)}" placeholder="Cliente, assunto ou número" autocomplete="off"></div></div><div id="aL">${L.slice(0,80).map(a=>linhaAte(a)).join('')||'<p class="mut">Nenhum atendimento encontrado.</p>'}${L.length>80?`<p class="mut">Mostrando 80 de ${L.length}. Use a busca.</p>`:''}</div>`}
+$('esc').addEventListener('change',e=>{if(e.target.id==='aB'){buAte=e.target.value.trim();pinta()}});$('esc').addEventListener('keydown',e=>{if(e.target.id==='aB'&&e.key==='Enter'){buAte=e.target.value.trim();pinta()}});
+function editaAte(id,base={}){const a=RG.atendimentos.find(a=>a.id===id),x=a||{id:nid('a'),data:hojeIso(),hora:new Date().toTimeString().slice(0,5),cliente:'',telefone:'',numero:'',canal:'Presencial',assunto:'',nota:'',responsavel:eu.nome,...base};
+ ficha(a?'Editar atendimento':'Registrar atendimento',[['numero','Processo (se houver)','proc'],['cliente','Cliente ou interessado','list',{op:nomesCli(),max:80}],['telefone','Telefone (se ainda não for cliente)','text',{max:20}],['data','Data','date'],['hora','Hora','time'],['canal','Como foi','sel',{op:REG.atendimentos.c.canal.map(c=>[c,c])}],['assunto','Assunto','text'],['nota','O que foi tratado','area',{linhas:6}],['responsavel','Quem atendeu','list',{op:gente(),max:60}]],x,
+  v=>{const q=limpaReg('atendimentos',v);if(q.erro)return q.erro;guardaReg('atendimentos',[q.o],'Atendimento guardado.')},a&&{exc:1,f:()=>tiraReg('atendimentos',a.id,'Atendimento excluído.')})}
+Object.assign(ACOES,{aNo:()=>editaAte(),aEd:i=>editaAte(i),aTa:i=>{const a=RG.atendimentos.find(a=>a.id===i);editaTar('',{titulo:a.assunto,numero:a.numero,cliente:a.cliente})}});
+
+/* ---------- documentos: o texto preenchido fica só no navegador ---------- */
+const MODELOS=[{id:'md1',nome:'Procuração',texto:`PROCURAÇÃO
+
+Outorgante: {cliente}, [nacionalidade], [estado civil], [profissão], CPF {cpf}, residente em [endereço completo], e-mail {email}, telefone {telefone}.
+
+Outorgado: {advogado}, inscrito na {oab}, com escritório em [endereço do escritório].
+
+Poderes: pelo presente instrumento, o outorgante nomeia o outorgado seu procurador, com os poderes da cláusula para o foro em geral, para representá-lo em qualquer juízo, instância ou tribunal, no processo {processo}.
+
+Poderes especiais (apague os que não se aplicam): receber citação, confessar, reconhecer a procedência do pedido, transigir, desistir, renunciar ao direito sobre o qual se funda a ação, receber, dar quitação, firmar compromisso e assinar declaração de hipossuficiência econômica.
+
+[cidade], {data_extenso}.
+
+
+______________________________
+{cliente}`},{id:'md2',nome:'Contrato de honorários',texto:`CONTRATO DE HONORÁRIOS ADVOCATÍCIOS
+
+Contratante: {cliente}, CPF {cpf}, residente em [endereço completo].
+
+Contratado: {advogado}, inscrito na {oab}, com escritório em [endereço do escritório].
+
+1. Objeto. O contratado prestará serviços advocatícios ao contratante na ação de {tipo_acao}, processo {processo}, até [fase ou instância].
+
+2. Honorários. O contratante pagará ao contratado {porcentagem} sobre [base de cálculo], em [forma e data de pagamento].
+
+3. Sucumbência. Os honorários de sucumbência pertencem ao advogado e não se compensam com os honorários deste contrato.
+
+4. Despesas. Custas, perícias, cópias e deslocamentos correm por conta do contratante, com comprovação.
+
+5. Obrigação de meio. O contratado se obriga a atuar com zelo e técnica, sem garantia de resultado.
+
+6. Rescisão. [condições e honorários devidos em caso de rescisão, revogação ou substabelecimento].
+
+7. Foro. Fica eleito o foro de [comarca].
+
+[cidade], {data_extenso}.
+
+
+______________________________
+{cliente}
+
+
+______________________________
+{advogado}, {oab}`},{id:'md3',nome:'Declaração de hipossuficiência',texto:`DECLARAÇÃO DE HIPOSSUFICIÊNCIA ECONÔMICA
+
+Eu, {cliente}, [nacionalidade], [estado civil], [profissão], CPF {cpf}, residente em [endereço completo], declaro, para os fins dos arts. 98 e 99 do Código de Processo Civil, que não tenho recursos para pagar as custas, as despesas processuais e os honorários advocatícios sem prejuízo do meu sustento e do sustento da minha família.
+
+Declaro ser verdadeira a informação e estar ciente da responsabilidade por declaração falsa.
+
+[cidade], {data_extenso}.
+
+
+______________________________
+{cliente}`},{id:'md4',nome:'Recibo de honorários',texto:`RECIBO
+
+Recebi de {cliente}, CPF {cpf}, a quantia de R$ [valor] ([valor por extenso]), referente a [descrição], no processo {processo}.
+
+[cidade], {data_extenso}.
+
+
+______________________________
+{advogado}, {oab}`}];
+const CAMPOS={cliente:'nome do cliente',cpf:'CPF',telefone:'telefone',email:'e-mail',processo:'número do processo',tipo_acao:'tipo de ação',valor_causa:'valor da causa',porcentagem:'porcentagem',advogado:'advogado',oab:'OAB',vara:'vara',data:'data',data_extenso:'data por extenso'};
+const modelos=()=>[...MODELOS.filter(f=>!RG.modelos.some(x=>x.id===f.id)),...RG.modelos];
+function preenche(t,c){const p=c&&P.find(p=>p.numero===c.numero),h=hojeIso(),v=c?{cliente:c.cliente,cpf:c.cpf&&cpfTxt(c.cpf),telefone:c.telefone&&foneTxt(c.telefone),email:c.email,processo:masc(c.numero),tipo_acao:c.tipo,valor_causa:c.valor&&rs(c.valor),porcentagem:c.perc&&pc(c.perc),advogado:c.advogado,oab:c.oab,vara:p&&[...p.capas.map(k=>k.orgao),...p.pubs.map(x=>x.orgao)].filter(Boolean).pop()}:{};
+ v.data=br(h);v.data_extenso=new Date(h+'T12:00:00Z').toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});return t.replace(/\{(\w+)\}/g,(m,k)=>k in CAMPOS?v[k]||`[${CAMPOS[k]}]`:m)}
+function pintaDoc(){return`<div class="topo"><h2>Documentos</h2>${bA('dNo','','Novo modelo','bt')}</div><p class="mut" style="max-width:76ch">Escolha o cliente e o modelo. O cadastro preenche o texto, e o que faltar aparece entre colchetes. Os modelos são básicos: revise antes de usar e ajuste ao seu padrão. O documento preenchido não fica guardado aqui.</p>
+ <div class="fr"><div style="flex:1 1 320px"><label for="dC">Cliente e processo</label><select id="dC" data-a2="dCl"><option value="">Sem preencher</option>${[...CL].sort((a,b)=>a.cliente.localeCompare(b.cliente,'pt-BR')).map(c=>`<option value="${esc(c.id)}"${c.id===docN?' selected':''}>${esc(c.cliente)} – ${masc(c.numero)}</option>`).join('')}</select></div></div>
+ ${modelos().map(m=>`<div class="li"><p><b>${esc(m.nome)}</b></p>${bA('dGe',m.id,'Gerar documento')}${bA('dEd',m.id,'Editar modelo')}</div>`).join('')}`}
+function geraDoc(id){const m=modelos().find(m=>m.id===id),c=CL.find(c=>c.id===docN);$('ddt').textContent=m.nome;$('ddx').value=preenche(m.texto,c);$('ddm').textContent='';
+ const at=()=>{const n=($('ddx').value.match(/\[[^\]\n]{2,}\]/g)||[]).length;$('ddf').innerHTML=(c?`Para ${esc(c.cliente)}. `:'')+(n?`<span class="pz">${n>1?`Faltam ${n} trechos`:'Falta 1 trecho'} entre colchetes.</span>`:'Tudo preenchido.')+' Revise antes de assinar.'};$('ddx').oninput=at;at();$('dd').dataset.n=m.nome;$('dd').showModal();$('ddx').scrollTop=0}
+// linha inteira em maiúsculas vira título
+const docHtml=(t,n)=>`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${esc(n)}</title><style>@page{size:A4;margin:25mm 20mm 20mm 30mm}body{font:12pt/1.5 'Times New Roman',serif;color:#000}p{margin:0;text-align:justify;min-height:1.5em}h1{font-size:14pt;text-align:center;margin:0 0 1em}</style></head><body>${t.split('\n').map(l=>/[A-ZÀ-Ý]{4}/.test(l)&&l===l.toUpperCase()&&!/[_{[]/.test(l)?`<h1>${esc(l)}</h1>`:`<p>${esc(l)||'&nbsp;'}</p>`).join('')}</body></html>`;
+$('ddX').onclick=()=>$('dd').close();$('ddC').onclick=async()=>{try{await navigator.clipboard.writeText($('ddx').value);$('ddm').textContent='Texto copiado.'}catch(e){$('ddx').select();$('ddm').textContent='Selecione e copie com Ctrl+C.'}};
+$('ddP').onclick=()=>{const q=document.createElement('iframe');q.style.cssText='position:fixed;width:0;height:0;border:0';q.srcdoc=docHtml($('ddx').value,$('dd').dataset.n);q.onload=()=>{q.contentWindow.focus();q.contentWindow.print();setTimeout(()=>q.remove(),6e4)};document.body.append(q)};
+$('ddW').onclick=()=>{const u=URL.createObjectURL(new Blob(['\ufeff'+docHtml($('ddx').value,$('dd').dataset.n)],{type:'application/msword'})),a=document.createElement('a');a.href=u;a.download=sem($('dd').dataset.n).replace(/[^a-z0-9]+/g,'-')+'.doc';a.click();setTimeout(()=>URL.revokeObjectURL(u),5e3);$('ddm').textContent='Arquivo baixado. Ele abre no Word e no Google Docs.'};
+function editaMod(id){const m=modelos().find(m=>m.id===id),orig=MODELOS.some(x=>x.id===id);ficha(m?'Editar modelo':'Novo modelo',[['nome','Nome','text',{max:80}],['texto','Texto','area',{linhas:14,dica:'Campos que o cadastro preenche: '+Object.keys(CAMPOS).map(k=>`{${k}}`).join(', ')+'. O que você preenche à mão vai entre [colchetes].'}]],m||{id:nid('m'),nome:'',texto:''},v=>{const q=limpaReg('modelos',v);if(q.erro)return q.erro;guardaReg('modelos',[q.o],'Modelo guardado.')},RG.modelos.some(x=>x.id===id)&&{exc:1,f:()=>tiraReg('modelos',id,orig?'O modelo voltou ao texto original.':'Modelo excluído.')})}
+Object.assign(ACOES,{dCl:(i,b)=>{docN=b.value},dGe:i=>geraDoc(i),dNo:()=>editaMod(),dEd:i=>editaMod(i)});
+
+/* ---------- horas ---------- */
+const lerMin=t=>{t=String(t).trim().toLowerCase();let m=t.match(/^(\d{1,3})\s*(?:h|:)\s*(\d{1,2})?\s*(?:m|min)?$/);if(m)return +m[1]*60+ +(m[2]||0);m=t.match(/^(\d{1,4})\s*(?:m|min|minutos)?$/);return m?+m[1]:NaN};
+const crono=()=>LS.get('juridicar_crono',null);
+const somaPor=(L,f,v)=>{const m=new Map;for(const x of L){const n=f(x)||'Sem nome',k=nomeChave(n);m.set(k,{n:m.get(k)?.n||n,v:(m.get(k)?.v||0)+v(x)})}return[...m.values()].filter(x=>x.v).sort((a,b)=>b.v-a.v)};
+const navMes=(m,a)=>`<div class="cb" style="margin:14px 0 0"><h3 style="margin:0;flex:0 1 220px" class="mt">${mesTxt(m)}</h3>${bA(a,'-1','Anterior','bt g')}${bA(a,'0','Mês atual','bt g')}${bA(a,'1','Próximo','bt g')}</div>`;
+function pintaHor(){const c=crono(),L=RG.horas.filter(h=>h.data.startsWith(mesHo)).sort((a,b)=>b.data.localeCompare(a.data)),T=L.reduce((s,h)=>s+h.minutos,0);
+ return`<div class="topo"><h2>Horas trabalhadas</h2><div class="hb">${c?bA('hPa','','Parar e guardar','bt'):bA('hIn','','Iniciar cronômetro','bt')}${bA('hNo','','Lançar horas','bt g')}</div></div>
+ ${c?`<p role="status" style="font-weight:600;margin:12px 0 0">Cronômetro rodando: <span id="hRe" class="mono"></span>${refer(c)?' · '+refer(c):''} ${bA('hDe','','Descartar')}</p>`:''}${navMes(mesHo,'hMe')}
+ <div class="nus"><div><small>Total do mês</small><strong>${minTxt(T)}</strong></div><div><small>Lançamentos</small><strong>${L.length}</strong></div></div>
+ ${L.length?`<div class="grs"><div><h3>Por pessoa</h3>${barras(somaPor(L,h=>h.pessoa,h=>h.minutos),minTxt)}</div><div><h3>Por cliente</h3>${barras(somaPor(L,h=>h.cliente||(h.numero?masc(h.numero):'Escritório'),h=>h.minutos),minTxt)}</div></div><h3>Lançamentos</h3>${L.map(h=>`<div class="li"><p><b>${minTxt(h.minutos)}</b> · ${esc(h.descricao||'Sem descrição')}</p><small>${br(h.data)} · ${esc(h.pessoa)}${refer(h)?' · '+refer(h):''}</small>${bA('hEd',h.id,'Editar')}</div>`).join('')}`:'<p class="mut">Nenhum lançamento neste mês.</p>'}`}
+function editaHor(id,base={},fim){const h=RG.horas.find(h=>h.id===id),x=h?{...h,tempo:minTxt(h.minutos)}:{id:nid('h'),data:hojeIso(),pessoa:eu.nome,cliente:'',numero:'',tempo:'',descricao:'',...base};
+ ficha(h?'Editar horas':'Lançar horas',[['tempo','Tempo','text',{ph:'1h30',max:12,dica:'Exemplos: 1h30, 2h, 45 min.'}],['data','Data','date'],['pessoa','Quem trabalhou','list',{op:gente(),max:60}],['numero','Processo','proc'],['cliente','Cliente','list',{op:nomesCli(),max:80}],['descricao','O que foi feito','text',{max:200}]],x,
+  v=>{v.minutos=lerMin(v.tempo);if(!(v.minutos>0&&v.minutos<=1440))return'Confira o tempo: use 1h30, 2h ou 45 min, até 24 horas.';const q=limpaReg('horas',v);if(q.erro)return q.erro;if(fim)LS.set('juridicar_crono',null);guardaReg('horas',[q.o],'Horas guardadas.')},h&&{exc:1,f:()=>tiraReg('horas',h.id,'Lançamento excluído.')})}
+Object.assign(ACOES,{hNo:()=>editaHor(),hEd:i=>editaHor(i),hMe:i=>{mesHo=+i?somaMes(mesHo,+i):hojeIso().slice(0,7);pinta()},hDe:()=>{LS.set('juridicar_crono',null);pinta()},
+ hIn:()=>ficha('Iniciar cronômetro',[['numero','Processo','proc'],['cliente','Cliente','list',{op:nomesCli(),max:80}],['descricao','O que você vai fazer','text',{max:200}]],{numero:'',cliente:'',descricao:''},v=>{LS.set('juridicar_crono',{ini:Date.now(),...v});pinta()}),
+ hPa:()=>{const c=crono();if(!c)return pinta();const m=Math.min(1440,Math.max(1,Math.round((Date.now()-c.ini)/6e4)));editaHor('',{tempo:minTxt(m),numero:c.numero,cliente:c.cliente,descricao:c.descricao},1)}});
+{const tique=()=>{const c=$('hRe')&&crono();if(c){const s=Math.floor((Date.now()-c.ini)/1000);$('hRe').textContent=`${Math.floor(s/3600)}:${String(Math.floor(s/60)%60).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}};setInterval(tique,1000);new MutationObserver(tique).observe($('esc'),{childList:true})}
+
+/* ---------- recebimentos e despesas ---------- */
+const ladosFin=()=>`<div class="sa" role="group" aria-label="Partes das finanças"><button type="button" aria-current="${ladoFin==='hon'}" onclick="ladoFin='hon';pinta()">Honorários por advogado</button><button type="button" aria-current="${ladoFin==='cx'}" onclick="ladoFin='cx';pinta()">Recebimentos e despesas</button></div>`;
+const linhaCx=x=>{const v=!x.pago&&x.vencimento<hojeIso();return`<tr><td data-l="Vencimento">${br(x.vencimento)}</td><td data-l="Descrição"><span>${esc(x.descricao)}${x.parcela?` <span class="mut">(${esc(x.parcela)})</span>`:''}<small>${refer(x)}</small></span></td><td data-l="Valor" class="nu">${x.tipo==='despesa'?'− ':''}${rs(x.valor)}</td><td data-l="Situação">${x.pago?`${x.tipo==='receita'?'Recebido':'Pago'} em ${br(x.pago)}`:v?'<span class="pz">Vencido</span>':'Em aberto'}</td><td class="at">${x.pago?bA('cDe',x.id,'Desfazer'):bA('cPa',x.id,x.tipo==='receita'?'Recebi hoje':'Paguei hoje')}${bA('cEd',x.id,'Editar')}</td></tr>`};
+const tabCx=l=>`<table class="tb"><thead><tr><th>Vencimento</th><th>Descrição</th><th class="nu">Valor</th><th>Situação</th><th><span class="mut">Ações</span></th></tr></thead><tbody>${l.map(linhaCx).join('')}</tbody></table>`;
+const somaV=l=>l.reduce((s,x)=>s+x.valor,0);
+function pintaCaixa(){if(!RG){$('fin').innerHTML=`<h2>Finanças</h2>${ladosFin()}${semNovo()}`;return}
+ const h=hojeIso(),X=[...RG.caixa].sort((a,b)=>a.vencimento.localeCompare(b.vencimento)),no=(t,c)=>X.filter(x=>x.tipo===t&&x[c].startsWith(mesCx)),rec=no('receita','pago'),des=no('despesa','pago'),ab=X.filter(x=>x.tipo==='receita'&&!x.pago&&x.vencimento.startsWith(mesCx)),at=X.filter(x=>!x.pago&&x.vencimento<h),atR=at.filter(x=>x.tipo==='receita'),L=X.filter(x=>!at.includes(x)&&(x.vencimento.startsWith(mesCx)||x.pago.startsWith(mesCx)));
+ $('fin').innerHTML=`<div class="topo"><h2>Finanças</h2>${bA('cNo','','Novo lançamento','bt')}</div>${ladosFin()}<p class="mut" style="max-width:76ch;margin-top:0">Controle interno do que entra e sai, com parcelas. Não emite boleto, Pix nem nota fiscal, e não se mistura com a previsão de honorários por advogado.</p>${navMes(mesCx,'cMe')}
+ <div class="nus"><div><small>Recebido no mês</small><strong>${rs(somaV(rec))}</strong></div><div><small>Pago no mês</small><strong>${rs(somaV(des))}</strong></div><div><small>Saldo do mês</small><strong>${rs(somaV(rec)-somaV(des))}</strong></div><div><small>Ainda a receber no mês</small><strong>${rs(somaV(ab))}</strong></div><div class="${atR.length?'al':''}"><small>Recebimentos vencidos, todos os meses</small><strong>${rs(somaV(atR))}</strong></div></div>
+ ${at.length?`<h3>Vencidos (${at.length})</h3>${tabCx(at)}`:''}<h3>Lançamentos do mês</h3>${L.length?tabCx(L):'<p class="mut">Nenhum outro lançamento neste mês.</p>'}`;liga($('fin'))}
+const maisMeses=(d,n)=>{const m=somaMes(d.slice(0,7),n),u=new Date(Date.UTC(+m.slice(0,4),+m.slice(5),0)).getUTCDate();return m+'-'+String(Math.min(+d.slice(8),u)).padStart(2,'0')};
+function editaCx(id,base={}){if(!RG)return aviso('Atualize o Codigo.gs na planilha para usar os recebimentos.',1);const c=RG.caixa.find(c=>c.id===id),x=c||{id:nid('x'),tipo:'receita',descricao:'',cliente:'',numero:'',valor:0,vencimento:hojeIso(),pago:'',parcela:'',grupo:'',vezes:'1',...base};
+ ficha(c?'Editar lançamento':'Novo lançamento',[['tipo','Tipo','sel',{op:[['receita','Recebimento'],['despesa','Despesa']]}],['descricao','Descrição','text',{ph:'Honorários iniciais'}],['numero','Processo','proc'],['cliente','Cliente','list',{op:nomesCli(),max:80}],['valor',c?'Valor (R$)':'Valor total (R$)','din',{ph:'1.500,00'}],...(c?[]:[['vezes','Número de parcelas','num',{max:3,dica:'O valor total é dividido, e cada parcela vence um mês depois da anterior.'}]]),['vencimento',c?'Vencimento':'Vencimento da primeira parcela','date'],['pago',c?'Pago em (vazio se em aberto)':'Já pago em (só para parcela única)','date']],x,
+  v=>{const n=c?1:/^\d+$/.test(v.vezes)?+v.vezes:0;if(n<1||n>60)return'Use de 1 a 60 parcelas.';if(!Number.isInteger(v.valor)||v.valor<n)return'Confira o valor.';if(n>1&&v.pago)return'Para mais de uma parcela, deixe a data de pagamento vazia e marque cada uma depois.';if(v.pago>hojeIso())return'A data de pagamento não pode ser futura.';
+   const L=[],g=n>1?nid('g'):v.grupo,b=Math.floor(v.valor/n),s=v.valor-b*n;if(!v.vencimento)return'Preencha o vencimento.';
+   for(let i=0;i<n;i++){const q=limpaReg('caixa',{...v,id:i?nid('x'):v.id,valor:b+(i<s?1:0),vencimento:maisMeses(v.vencimento,i),parcela:n>1?`${i+1}/${n}`:v.parcela,grupo:g});if(q.erro)return q.erro;L.push(q.o)}
+   vista==='fin'&&(ladoFin='cx');guardaReg('caixa',L,n>1?`${n} parcelas criadas.`:'Lançamento guardado.')},c&&{exc:1,f:()=>tiraReg('caixa',c.id,'Lançamento excluído.')})}
+Object.assign(ACOES,{cNo:()=>editaCx(),cEd:i=>editaCx(i),cMe:i=>{mesCx=+i?somaMes(mesCx,+i):hojeIso().slice(0,7);pinta()},cPa:i=>guardaReg('caixa',[{...RG.caixa.find(x=>x.id===i),pago:hojeIso()}],'Pagamento registrado.'),cDe:i=>guardaReg('caixa',[{...RG.caixa.find(x=>x.id===i),pago:''}],'Lançamento reaberto.')});
+
+/* ---------- painel ---------- */
+// barras de uma cor só, com o valor escrito ao lado
+function barras(L,tx=v=>v,mx=8){if(!L.length)return'<p class="mut">Sem dados.</p>';const R=L.slice(mx).reduce((s,x)=>s+x.v,0),l=L.slice(0,mx).concat(R?[{n:'Outros',v:R}]:[]),M=Math.max(...l.map(x=>x.v),1);return`<div class="gl">${l.map(x=>`<span>${esc(x.n)}</span><div class="bf" title="${esc(x.n)}: ${tx(x.v)}"><i style="width:calc(${(x.v/M).toFixed(3)} * (100% - 104px))"></i><b>${tx(x.v)}</b></div>`).join('')}</div>`}
+function pintaPainel(){const h=hojeIso(),V=P.filter(p=>!segredoCerto(p)),T=RG.tarefas,ab=T.filter(t=>t.situacao!=='feito'),at=T.filter(atrasada),pz=V.flatMap(p=>datas(p)).filter(x=>!x.feito&&(x.ate||x.data)>=h&&x.data<=soma(h,7)),cx=RG.caixa,vr=cx.filter(x=>x.tipo==='receita'&&!x.pago&&x.vencimento<h),m0=h.slice(0,7),H=RG.horas.filter(x=>x.data.startsWith(m0));
+ const ms=[5,4,3,2,1,0].map(i=>somaMes(m0,-i)),val=(t,m)=>somaV(cx.filter(x=>x.tipo===t&&x.pago.startsWith(m))),fx=ms.map(m=>[m,val('receita',m),val('despesa',m)]),M=Math.max(...fx.flatMap(x=>[x[1],x[2]]),1),bf=(v,c,t)=>`<div class="bf ${c}" title="${t}: ${rs(v)}"><i style="width:calc(${(v/M).toFixed(3)} * (100% - 130px))"></i><b>${rs(v)}</b></div>`;
+ const bt=(a,l,v,s,c='')=>`<button type="button" class="${c}" data-a2="vai" data-i="${a}"><small>${l}</small><strong>${v}</strong><small>${s}</small></button>`;
+ return`<h2>Painel</h2><div class="nus">${bt('proc','Processos acompanhados',V.length,'abrir processos')}${bt('cal','Prazos e datas em 7 dias',pz.length,'abrir calendário')}${bt('tar','Tarefas em aberto',ab.length,at.length?`${at.length} atrasada${at.length>1?'s':''}`:'nenhuma atrasada',at.length?'al':'')}${eu.fin?bt('cx','Recebimentos vencidos',rs(somaV(vr)),vr.length+(vr.length===1?' lançamento':' lançamentos'),vr.length?'al':''):''}${bt('hor','Horas neste mês',minTxt(H.reduce((s,x)=>s+x.minutos,0)),'abrir horas')}</div>
+ <div class="grs"><div><h3>Processos por situação</h3>${barras(somaPor(V,p=>situacao(p).s,()=>1))}</div><div><h3>Processos por tipo de ação</h3>${barras(somaPor(CL.filter((c,i)=>CL.findIndex(q=>q.numero===c.numero)===i),c=>c.tipo||'Não informado',()=>1))}</div>
+ <div><h3>Tarefas em aberto por responsável</h3>${barras(somaPor(ab,t=>t.responsavel||'Sem responsável',()=>1))}</div><div><h3>Horas por pessoa neste mês</h3>${barras(somaPor(H,x=>x.pessoa,x=>x.minutos),minTxt)}</div>
+ ${eu.fin?`<div><h3>Recebido e pago, últimos 6 meses</h3>${cx.some(x=>x.pago)?`<div class="lgd"><span><i></i>Recebido</span><span><i></i>Pago</span></div><div class="gl">${fx.map(([m,a,b])=>`<span>${m.slice(5)}/${m.slice(0,4)}</span><div>${bf(a,'','Recebido')}${bf(b,'b','Pago')}</div>`).join('')}</div>`:'<p class="mut">Sem dados.</p>'}</div>`:''}</div>`}
+ACOES.vai=i=>{if(i==='cx'){ladoFin='cx';i='fin'}vista=i;pinta()};
+
+/* ---------- dentro do processo ---------- */
+function blocoEsc(p){if(!RG||cfg.modo==='visita')return'';const n=p.numero,T=RG.tarefas.filter(t=>t.numero===n&&t.situacao!=='feito').sort(ordTar),A=RG.atendimentos.filter(a=>a.numero===n).sort(ordAte),X=eu.fin?RG.caixa.filter(x=>x.numero===n&&x.tipo==='receita'):[],H=RG.horas.filter(x=>x.numero===n).reduce((s,x)=>s+x.minutos,0),b=(f,t,i='')=>`<button type="button" class="bt g"${i} onclick="doProc('${f}','${n}')">${t}</button>`;
+ return`<div class="adm"><h3>Escritório</h3>${T.map(t=>`<div class="li"><p><button type="button" class="lk" style="padding:4px 0;font-weight:600;text-align:left" onclick="editaTar('${esc(t.id)}')">${esc(t.titulo)}</button></p><small>Tarefa · ${esc(t.responsavel||'sem responsável')}${t.prazo?` · <span class="${atrasada(t)?'pz':''}">até ${br(t.prazo)}</span>`:''}${t.situacao==='fazendo'?' · em andamento':''}</small></div>`).join('')||'<p class="mut">Nenhuma tarefa em aberto.</p>'}
+ ${A.length?`<div class="li"><p>Último atendimento em ${br(A[0].data)}: ${esc(A[0].assunto)}</p><small>${A.length>1?`${A.length} atendimentos no total`:''}</small></div>`:''}${H?`<div class="li"><p>Horas lançadas: ${minTxt(H)}</p></div>`:''}${X.length?`<div class="li"><p>Recebido: ${rs(somaV(X.filter(x=>x.pago)))} · em aberto: ${rs(somaV(X.filter(x=>!x.pago)))}</p></div>`:''}
+ <div class="ac">${b('tar','Nova tarefa')}${b('flu','Usar sequência')}${b('ate','Registrar atendimento')}${b('doc','Gerar documento')}${b('hor','Lançar horas')}${b('cx','Lançar recebimento',' id="aCx"')}</div></div>`}
+function doProc(f,n){const c=donos(n)[0],b={numero:n,cliente:c?c.cliente:''},z=proxima(P.find(p=>p.numero===n));
+ if(f==='tar')editaTar('',{...b,prazo:z&&z.data>=hojeIso()?z.data:''});if(f==='flu')usaFluxo(b);if(f==='ate')editaAte('',b);if(f==='hor')editaHor('',b);if(f==='cx')editaCx('',b);if(f==='doc'){docN=c?c.id:'';vista='doc';pinta();$('abas').scrollIntoView();if(!c)aviso('Este processo não tem cliente cadastrado: o documento sai sem os dados.',1)}}
+
+/* ---------- pessoas com acesso ---------- */
+function pintaGente(){$('acsM').textContent='';$('acsL').innerHTML=PS.map(p=>`<div class="li"><p><b>${esc(p.nome)}</b></p><small>${p.fin?'Vê as finanças':'Não vê as finanças'} · ${p.exc?'pode excluir':'não pode excluir'}</small><button type="button" class="lk" data-g="${esc(p.id)}">Editar</button><button type="button" class="lk" data-gn="${esc(p.id)}">Gerar código novo</button><button type="button" class="lk" data-gx="${esc(p.id)}">Retirar acesso</button></div>`).join('')||'<p class="mut">Só você tem acesso.</p>';
+ const L=(k,f)=>$('acsL').querySelectorAll(`[data-${k}]`).forEach(b=>b.onclick=()=>f(PS.find(p=>p.id===b.dataset[k]),b));L('g',p=>editaGente(p));L('gn',(p,b)=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmar: o código atual deixa de valer';return}salvaGente({...p,novoCodigo:true})});
+ L('gx',async(p,b)=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmar retirada';return}try{PS=(await api('pessoaRemover',{id:p.id})).pessoas;pintaGente();$('acsM').textContent='Acesso retirado. O código não vale mais.'}catch(e){$('acsM').textContent=e.message}})}
+async function salvaGente(v){$('acsM').textContent='Salvando...';try{const r=await api('pessoa',{item:v});PS=r.pessoas;pintaGente();$('acsM').innerHTML=r.codigo?`Código de ${esc(v.nome)}: <span class="mono">${esc(r.codigo)}</span><br>Anote agora: ele não aparece de novo. Entregue só a essa pessoa.`:'Salvo.'}catch(e){$('acsM').textContent=e.message}}
+const editaGente=p=>ficha(p?'Editar acesso':'Incluir pessoa',[['nome','Nome','text',{max:60}],['fin','Pode ver e editar as finanças','ck'],['exc','Pode excluir registros','ck']],p||{nome:'',fin:false,exc:false},v=>{if(!v.nome)return'Digite o nome da pessoa.';salvaGente(v)});
+
 /* ================= telas ================= */
 function pinta(){{const n=pendWhats().length;$('abT').textContent='Contatos'+(n?` (${n})`:'')}
- if(['ctt','fin','cli','cal'].includes(vista)&&cfg.modo==='visita')vista='proc';if(vista!=='cli')$('cli').innerHTML='';$('cli').hidden=vista!=='cli';$('abL').setAttribute('aria-current',vista==='cli');$('form').hidden=vista!=='proc';if(vista!=='fin')$('fin').innerHTML='';$('fin').hidden=vista!=='fin';$('abF').setAttribute('aria-current',vista==='fin');$('ctt').hidden=vista!=='ctt';$('abT').setAttribute('aria-current',vista==='ctt');
+ if(vista!=='proc'&&cfg.modo==='visita'||vista==='fin'&&!eu.fin)vista='proc';document.body.classList.toggle('semfin',!eu.fin);document.body.classList.toggle('semexc',!eu.exc);{const n=RG?RG.tarefas.filter(t=>atrasada(t)).length:0;document.querySelectorAll('[data-vs]').forEach(b=>b.setAttribute('aria-current',b.dataset.vs===vista));document.querySelector('[data-vs=tar]').textContent='Tarefas'+(n?` (${n})`:'')}$('esc').hidden=!VS[vista];if(!VS[vista])$('esc').innerHTML='';if(vista!=='cli')$('cli').innerHTML='';$('cli').hidden=vista!=='cli';$('abL').setAttribute('aria-current',vista==='cli');$('form').hidden=vista!=='proc';if(vista!=='fin')$('fin').innerHTML='';$('fin').hidden=vista!=='fin';$('abF').setAttribute('aria-current',vista==='fin');$('ctt').hidden=vista!=='ctt';$('abT').setAttribute('aria-current',vista==='ctt');
  $('abP').setAttribute('aria-current',vista==='proc');$('abC').setAttribute('aria-current',vista==='cal');
  $('area').hidden=vista!=='proc';$('filtros').hidden=vista!=='proc'||!P.length||cfg.modo==='visita'&&porNumero;$('cal').hidden=vista!=='cal';
  const so=$('fs').value,ss=[...new Set(P.map(p=>situacao(p).s))].sort();$('fs').innerHTML='<option value="">Todas</option>'+ss.map(x=>`<option>${esc(x)}</option>`).join('');$('fs').value=ss.includes(so)?so:'';
- if(vista==='cal')pintaCal();if(vista==='ctt')pintaContatos();if(vista==='fin')pintaFin();if(vista==='cli')pintaCli();const V=filtrados();
+ if(vista==='cal')pintaCal();if(vista==='ctt')pintaContatos();if(vista==='fin')pintaFin();if(vista==='cli')pintaCli();if(VS[vista])pintaEsc();const V=filtrados();
  document.body.classList.toggle('visita',cfg.modo==='visita');quem=cfg.modo==='visita'?'pelo responsável':'por você';$('cfgB').textContent=cfg.modo==='visita'?'Entrar com código':'Conexão';
  const M={visita:['<b>Consulta aberta.</b> Para cadastrar ou alterar processos, é preciso o código.','Entrar com código'],demo:['<b>Exemplos fictícios.</b> Nenhum processo real está sendo consultado.','Conectar para usar de verdade'],local:['<b>Sem planilha.</b> Dados neste navegador; só publicações do DJEN.','Conectar a planilha'],planilha:['<b>Conectado à planilha.</b>','Alterar conexão']}[cfg.modo];
  if(cfg.modo==='visita'&&porNumero)M[0]='<b>Consulta aberta.</b> Digite o número do processo ou o CPF para consultar.';$('modoT').innerHTML=M[0];$('busca').hidden=!(cfg.modo==='visita'&&porNumero);$('modoB').textContent=M[1];
@@ -946,6 +1210,7 @@ function pinta(){{const n=pendWhats().length;$('abT').textContent='Contatos'+(n?
  ${b.some(x=>iso(x.data)>=soma(hj,-15)&&x.ficha.horas)?falta('Prazo em horas não calculado','Uma publicação recente fala em prazo contado em horas. Leia o documento oficial.',LK(p.numero).dj):''}
  ${semPrazo(p).map(x=>`<div class="falta"><b>Prazo não calculado: ${esc(x.documento||x.tipo)} de ${br(x.data)}</b><p style="margin:0">A publicação não traz o prazo em dias, mas a lei pode fixá-lo, como em recurso, embargos ou manifestação. Confira no documento oficial.</p>${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener">Ler o documento oficial</a>`:LK(p.numero).dj}<button class="lk adm" data-z="" data-a="ed">Incluir data</button><button class="lk adm" data-z="${esc(x.id)}" data-a="vi">Já verifiquei</button></div>`).join('')}
  <p class="mut" style="font-size:14px;max-width:72ch">As datas calculadas partem do prazo escrito na publicação e seguem o calendário acima. Não consideram prazo em dobro nem a quem o prazo se dirige.</p><button class="bt g adm" id="aDt">Incluir data</button>
+ ${blocoEsc(p)}
  <h3>Decisões e publicações</h3><p class="mut" style="font-size:14px">Resumos automáticos e padronizados. O texto completo, com nomes e detalhes, fica só no site oficial.</p>${b.length?b.map(x=>`<div class="pub"><b>${esc(x.documento||x.tipo||'Publicação')}</b> · ${br(x.data)} ${novo(p,x)?N:''}<div class="mut" style="font-size:14px">${esc([x.tipo,x.orgao].filter(Boolean).join(' · '))}</div><div style="font-size:14px">${datasPub(p,x)}</div>${/^Sem decisão ou prazo/.test(fichaTxt(x))?falta('Resumo indisponível','Nenhuma decisão ou prazo foi reconhecido nesta publicação. Leia o documento oficial.'):`<q>${esc(fichaTxt(x))}</q>`}<a href="${esc(x.link||djenUrl(p.numero))}" target="_blank" rel="noopener">${x.link?'Ler o documento no site oficial':'Procurar no DJEN (CNJ)'}</a></div>`).join(''):falta('Publicações indisponíveis',porque.pub(p),LK(p.numero).dj)}
  <h3>Linha do tempo</h3>${m.length?`<label class="ck"><input type="checkbox" id="rl" ${soRel?'checked':''}> Mostrar só os andamentos relevantes (${m.filter((x,i)=>!i||relevante(x)).length} de ${m.length})</label><ul class="tl">${lm.map(x=>`<li class="${regra(x)||DEC.test(sem(x.nome))?'im':''}"><b>${esc(nomeC(x))}</b> ${novo(p,x)?N:''}<span>${br(x.data)} · ${esc(GR[x.grau]||x.grau)}</span></li>`).join('')}</ul>`:falta('Andamentos indisponíveis',porque.mov(p),LK(p.numero).tj)}`;
  $('aAt').onclick=()=>faz(async()=>{aviso('Consultando. O DataJud pode levar até um minuto...');aviso(...await consultar(p.numero))});
@@ -1007,10 +1272,10 @@ $('cal_kS').onclick=async()=>{$('cal_kS').disabled=true;$('cal_km').textContent=
  try{calend=(await api('calendario',{calendario:{ligado:$('cal_kL').checked,dia:+$('cal_kD').value,hora:+$('cal_kH').value}})).calendario;$('cal_km').textContent=!calend.ligado?'Envio semanal desligado.':email?`Salvo. Vai para ${email}, por volta das ${calend.hora}h.`:'Salvo, mas falta preencher e salvar o e-mail acima.'}catch(x){$('cal_km').textContent=x.message}$('cal_kS').disabled=false};
 $('cal_kE').onclick=async()=>{$('cal_kE').disabled=true;$('cal_km').textContent='Enviando...';try{await api('calendario',{enviar:true});$('cal_km').textContent=`Enviado para ${email}. Veja o anexo em PDF.`}catch(x){$('cal_km').textContent=x.message}$('cal_kE').disabled=false};
 const abre=()=>{$('cu').value=cfg.url||'';$('cs').value=cfg.senha||'';$('cm').textContent='';$('em').textContent='';$('ce').value=email;$('nc').value=$('nm').textContent=$('om').textContent='';$('oa').checked=!!opcoes.andamentos;$('on').checked=opcoes.porNumero!==false;$('of').checked=opcoes.cpfFone!==false;telaAcesso();$('dlg').showModal()}
-const telaAcesso=()=>{poeCal();const on=cfg.modo==='planilha';$('mail').hidden=$('op').hidden=$('tc').hidden=$('cSair').hidden=!on;$('cuD').hidden=$('cLoc').hidden=$('cDem').hidden=$('cSem').hidden=!!API_URL;$('dt').textContent=on||!API_URL?'Conexão':'Entrar com código';
+const telaAcesso=()=>{poeCal();const on=cfg.modo==='planilha';$('mail').hidden=$('op').hidden=$('tc').hidden=$('acs').hidden=!on||!eu.titular;$('cSair').hidden=!on;pintaGente();$('cuD').hidden=$('cLoc').hidden=$('cDem').hidden=$('cSem').hidden=!!API_URL;$('dt').textContent=on||!API_URL?'Conexão':'Entrar com código';
  $('ci').textContent=API_URL?'A consulta é aberta. O código libera cadastrar, atualizar, editar e excluir processos.':'Cole o endereço do App da Web do Apps Script e o código de acesso gerado por configurar(). Eles ficam guardados só neste navegador.'};
 $('cfgB').onclick=$('modoB').onclick=abre;$('cX').onclick=()=>$('dlg').close();
-async function entra(c){const a=cfg;cfg=c;try{const r=await api('listar');P=r.processos;email=r.email||'';calend=r.calendario||null;porNumero=!!r.porNumero;cpfFone=(r.opcoes||r).cpfFone!==false;pintaBusca();opcoes=r.opcoes||{};C=r.contatos||[];R=r.remetentes||[];modelo=r.modelo||'';whats=r.whats||'';FN=r.financas||[];CL=r.clientes||[];abaFin='';LS.set('acomp_cfg',c);sel=null;pinta();return''}catch(e){cfg=a;return e.message}}
+async function entra(c){const a=cfg;cfg=c;try{const r=await api('listar');P=r.processos;email=r.email||'';calend=r.calendario||null;eu=r.eu||TITU;PS=r.pessoas||[];RG=cfg.modo==='visita'?null:r.regs||null;porNumero=!!r.porNumero;cpfFone=(r.opcoes||r).cpfFone!==false;pintaBusca();opcoes=r.opcoes||{};C=r.contatos||[];R=r.remetentes||[];modelo=r.modelo||'';whats=r.whats||'';FN=r.financas||[];CL=r.clientes||[];abaFin='';LS.set('acomp_cfg',c);sel=null;pinta();return''}catch(e){cfg=a;return e.message}}
 $('cLoc').onclick=async()=>{await entra({...cfg,modo:'local'});$('dlg').close();aviso('Pronto. Cadastre um processo para consultar o DJEN.')};
 $('cDem').onclick=async()=>{await entra({...cfg,modo:'demo'});$('dlg').close();aviso('')};
 $('cf').onsubmit=async e=>{e.preventDefault();const url=API_URL||$('cu').value.trim(),senha=$('cs').value.trim();
@@ -1019,6 +1284,7 @@ $('cf').onsubmit=async e=>{e.preventDefault();const url=API_URL||$('cu').value.t
  $('cOk').disabled=true;$('cm').textContent='Conectando...';const er=await entra({modo:'planilha',url,senha});$('cOk').disabled=false;if(er)$('cm').textContent=er;else{telaAcesso();$('cm').textContent='Conectado. Se quiser, cadastre abaixo o e-mail dos avisos.';aviso('Conectado à planilha.');if(email)$('dlg').close()}};
 $('cSair').onclick=async()=>{const c=API_URL?{modo:'visita'}:{modo:'demo'};P=[];C=[];FN=[];CL=[];email='';LS.set('acomp_cfg',c);const er=await entra(c);$('dlg').close();aviso(er||'Você saiu. O código foi apagado deste navegador.',er)};
 $('oS').onclick=async()=>{const o={andamentos:$('oa').checked,porNumero:$('on').checked,cpfFone:$('of').checked};try{await api('opcoes',{opcoes:o});opcoes=o;cpfFone=o.cpfFone;pinta();$('om').textContent='Opções salvas.'}catch(x){$('om').textContent=x.message}};
+$('acsN').onclick=()=>editaGente();
 $('cN').onclick=async()=>{const n=$('nc').value.trim();if(n.length<10)return $('nm').textContent='Use pelo menos 10 caracteres.';$('cN').disabled=true;
  try{await api('codigo',{novo:n});cfg.senha=n;LS.set('acomp_cfg',cfg);$('cs').value=n;$('nc').value='';$('nm').textContent='Código trocado. O anterior não vale mais.'}catch(x){$('nm').textContent=x.message}$('cN').disabled=false};
 $('cE').onclick=async()=>{const e=$('ce').value.trim();if(e&&!$('ce').checkValidity())return $('em').textContent='Confira o e-mail digitado.';$('cE').disabled=true;$('em').textContent='Salvando...';
